@@ -8,60 +8,102 @@
     :root { --bg:#f6f5f1; --surface:#fff; --ink:#14161b; --muted:#6b6f78; --line:#e6e3dc; --accent:#1d4ed8; --accent-soft:#dbeafe; }
     * { box-sizing:border-box }
     body { margin:0; font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif; background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased }
-    .wrap { max-width:920px; margin:0 auto; padding:24px 18px 48px }
-    header { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:18px }
-    h1 { margin:0; font-size:clamp(24px,4vw,32px); letter-spacing:-.02em }
+    .wrap { max-width:920px; margin:0 auto; padding:22px 18px 48px }
+    header { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:16px }
+    h1 { margin:0; font-size:clamp(24px,4vw,30px); letter-spacing:-.02em }
     .meta { font-size:13px; color:var(--muted) }
-    .search { width:100%; padding:12px 16px; border:1.5px solid var(--line); border-radius:14px; background:var(--surface); font:16px inherit; margin-bottom:22px; outline:none }
+    .search { width:100%; padding:12px 16px; border:1.5px solid var(--line); border-radius:14px; background:var(--surface); font:16px inherit; margin-bottom:20px; outline:none }
     .search:focus { border-color:var(--accent) }
-    section { margin-bottom:24px }
-    h2 { margin:0 0 10px; font-size:14px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); display:flex; align-items:center; gap:8px }
-    h2 span { font-size:12px; padding:2px 8px; border-radius:99px; background:var(--accent-soft); color:var(--accent) }
+    .nav-bar { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px }
+    .back { border:1px solid var(--line); background:var(--surface); color:var(--ink); border-radius:12px; padding:8px 14px; font:600 14px inherit; cursor:pointer }
+    .back:hover { border-color:var(--accent); color:var(--accent) }
+    .sub-title { margin:0; font-size:20px; font-weight:700; letter-spacing:-.01em }
     .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:12px }
-    a.card { display:flex; flex-direction:column; gap:6px; padding:16px 18px; border-radius:16px; background:var(--surface); border:1px solid var(--line); text-decoration:none; color:inherit; box-shadow:0 2px 8px rgba(20,22,27,.04) }
-    a.card:hover { border-color:var(--accent); transform:translateY(-1px) }
-    a.card strong { font-size:16px; line-height:1.3 }
-    a.card small { font-size:12.5px; color:var(--muted) }
-    .empty { color:var(--muted); text-align:center; padding:32px 0; display:none }
+    .card { display:flex; flex-direction:column; gap:6px; padding:18px; border-radius:16px; background:var(--surface); border:1px solid var(--line); text-decoration:none; color:inherit; text-align:left; cursor:pointer; font:inherit; box-shadow:0 2px 8px rgba(20,22,27,.04) }
+    .card:hover { border-color:var(--accent); transform:translateY(-1px) }
+    .card-top { display:flex; align-items:center; justify-content:space-between; gap:10px }
+    .badge { font-size:12px; font-weight:700; padding:3px 9px; border-radius:99px; background:var(--accent-soft); color:var(--accent); white-space:nowrap }
+    .card strong { font-size:17px; line-height:1.3 }
+    .card small { font-size:13px; color:var(--muted) }
+    .empty { color:var(--muted); text-align:center; padding:36px 0 }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
       <h1>Aulas Interativas</h1>
-      <span class="meta">4 aulas · atualizado em 04/12/2026, 19:14</span>
+      <span class="meta">1 matéria · 4 aulas · 04/12/2026, 19:21</span>
     </header>
-    <input class="search" type="search" placeholder="Filtrar por assunto ou matéria..." aria-label="Filtrar aulas">
-    
-    <section data-subject="português">
-      <h2>Português <span>4</span></h2>
-      <div class="grid">
-        <a class="card" href="Portugu%C3%AAs/modos-e-tempos-verbais.html" data-q="português modos e tempos verbais · nível avançado">
-          <strong>Modos e Tempos Verbais · Nível Avançado</strong>
-          <small>Abrir aula interativa →</small>
-        </a><a class="card" href="Portugu%C3%AAs/emprego-dos-pronomes-obliquos-atonos.html" data-q="português emprego dos pronomes oblíquos átonos">
-          <strong>Emprego dos Pronomes Oblíquos Átonos</strong>
-          <small>Abrir aula interativa →</small>
-        </a><a class="card" href="Portugu%C3%AAs/funcoes-do-se.html" data-q="português funções do se · nível avançado">
-          <strong>Funções do SE · Nível Avançado</strong>
-          <small>Abrir aula interativa →</small>
-        </a><a class="card" href="Portugu%C3%AAs/pronomes-e-colocacao-pronominal.html" data-q="português pronomes e colocação pronominal · nível avançado">
-          <strong>Pronomes e Colocação Pronominal · Nível Avançado</strong>
-          <small>Abrir aula interativa →</small>
-        </a>
-      </div>
-    </section>
-    <p class="empty">Nenhuma aula encontrada para esse filtro.</p>
+    <input class="search" type="search" placeholder="Buscar aula em todas as matérias..." aria-label="Buscar aula">
+    <main id="app"></main>
   </div>
   <script>
-    const input = document.querySelector('.search'), cards = [...document.querySelectorAll('.card')], secs = [...document.querySelectorAll('section')], empty = document.querySelector('.empty');
-    input.addEventListener('input', () => {
-      const q = input.value.trim().toLowerCase();
-      let shown = 0;
-      for (const c of cards) { const ok = !q || c.dataset.q.includes(q); c.style.display = ok ? '' : 'none'; if (ok) shown++; }
-      for (const s of secs) s.style.display = [...s.querySelectorAll('.card')].some(c => c.style.display !== 'none') ? '' : 'none';
-      empty.style.display = shown ? 'none' : 'block';
-    });
+    const DATA = [{"name":"Português","lessons":[{"file":"modos-e-tempos-verbais.html","href":"Portugu%C3%AAs/modos-e-tempos-verbais.html","title":"Modos e Tempos Verbais · Nível Avançado","mtime":1796420620500.032},{"file":"emprego-dos-pronomes-obliquos-atonos.html","href":"Portugu%C3%AAs/emprego-dos-pronomes-obliquos-atonos.html","title":"Emprego dos Pronomes Oblíquos Átonos","mtime":1796420105469.9968},{"file":"funcoes-do-se.html","href":"Portugu%C3%AAs/funcoes-do-se.html","title":"Funções do SE · Nível Avançado","mtime":1796416932285.2578},{"file":"pronomes-e-colocacao-pronominal.html","href":"Portugu%C3%AAs/pronomes-e-colocacao-pronominal.html","title":"Pronomes e Colocação Pronominal · Nível Avançado","mtime":1796415293042.1167}]}];
+    const app = document.getElementById('app');
+    const search = document.querySelector('.search');
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+
+    function currentSubject() {
+      const h = decodeURIComponent((location.hash || '').replace(/^#/, ''));
+      return DATA.find(s => s.name === h) || null;
+    }
+
+    function render() {
+      const q = search.value.trim().toLowerCase();
+      if (q) {
+        const hits = [];
+        for (const s of DATA) {
+          for (const l of s.lessons) {
+            if ((s.name + ' ' + l.title).toLowerCase().includes(q)) hits.push({ subject: s.name, ...l });
+          }
+        }
+        if (!hits.length) {
+          app.innerHTML = '<p class="empty">Nenhuma aula encontrada para "' + esc(search.value.trim()) + '".</p>';
+          return;
+        }
+        app.innerHTML = '<div class="grid">' + hits.map(l =>
+          '<a class="card" href="' + l.href + '">' +
+            '<div class="card-top"><span class="badge">' + esc(l.subject) + '</span></div>' +
+            '<strong>' + esc(l.title) + '</strong>' +
+            '<small>Abrir aula interativa →</small>' +
+          '</a>'
+        ).join('') + '</div>';
+        return;
+      }
+
+      const sub = currentSubject();
+      if (!sub) {
+        app.innerHTML = '<div class="grid">' + DATA.map(s =>
+          '<button class="card" type="button" data-open="' + esc(s.name) + '">' +
+            '<div class="card-top"><strong>' + esc(s.name) + '</strong><span class="badge">' + s.lessons.length + (s.lessons.length === 1 ? ' aula' : ' aulas') + '</span></div>' +
+            '<small>Ver aulas da matéria →</small>' +
+          '</button>'
+        ).join('') + '</div>';
+        app.querySelectorAll('[data-open]').forEach(btn => {
+          btn.addEventListener('click', () => { location.hash = encodeURIComponent(btn.dataset.open); });
+        });
+        return;
+      }
+
+      app.innerHTML =
+        '<div class="nav-bar">' +
+          '<button class="back" type="button" id="goBack">← Matérias</button>' +
+          '<h2 class="sub-title">' + esc(sub.name) + '</h2>' +
+        '</div>' +
+        '<div class="grid">' + sub.lessons.map(l =>
+          '<a class="card" href="' + l.href + '">' +
+            '<strong>' + esc(l.title) + '</strong>' +
+            '<small>Abrir aula interativa →</small>' +
+          '</a>'
+        ).join('') + '</div>';
+      document.getElementById('goBack').addEventListener('click', () => {
+        if (history.length > 1) history.back(); else location.hash = '';
+      });
+    }
+
+    search.addEventListener('input', render);
+    window.addEventListener('hashchange', render);
+    render();
   </script>
 </body>
 </html>
