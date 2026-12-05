@@ -416,10 +416,13 @@ svg .qmark { font-size:44px; font-weight:760; fill:var(--warm); text-anchor:midd
   function cards(items, time) {
     return `<div class="sc-cards">${items.map((c, n) => `<div class="sc-card" style="${M.enter(time, .1 + n * .18, .55).style}" data-qa-text="card${n}"><b aria-hidden="true">${c.icon || ''}</b><p>${c.text}</p>${c.sub ? `<span>${c.sub}</span>` : ''}</div>`).join('')}</div>`;
   }
-  // Deterministic SVG box with automatic data-qa-text. cls: '' | 'accent' | 'warm' | 'ok' | 'bad'.
+  // Deterministic SVG box with automatic data-qa-text and auto-fit font size so text never overflows.
   function box(x, y, w, h, txt, cls = '', sub = '') {
     const id = `${Math.round(x)}-${Math.round(y)}`;
-    return `<rect class="wbox ${cls}" x="${x}" y="${y}" width="${w}" height="${h}" rx="14"/><text class="wtxt" x="${x + w / 2}" y="${y + h / 2}" data-qa-text="b-${id}">${esc(txt)}</text>${sub ? `<text class="wsub" x="${x + w / 2}" y="${y + h + 21}" data-qa-text="s-${id}">${esc(sub)}</text>` : ''}`;
+    const s = String(txt || '');
+    const maxW = Math.max(40, w - 28);
+    const fs = Math.min(24, Math.max(13, Math.floor(maxW / Math.max(1, s.length * 0.62))));
+    return `<rect class="wbox ${cls}" x="${x}" y="${y}" width="${w}" height="${h}" rx="14"/><text class="wtxt" x="${x + w / 2}" y="${y + h / 2}" style="font-size:${fs}px" data-qa-text="b-${id}">${esc(s)}</text>${sub ? `<text class="wsub" x="${x + w / 2}" y="${y + h + 21}" data-qa-text="s-${id}">${esc(sub)}</text>` : ''}`;
   }
   // Stacked comparison visual (2–3 rows) for split.visual, spaced to avoid clipping.
   function compare(rows, time = 9) {
