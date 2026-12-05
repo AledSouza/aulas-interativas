@@ -176,6 +176,11 @@ svg .qmark { font-size:44px; font-weight:760; fill:var(--warm); text-anchor:midd
 .code-slot { display:inline-block; padding:1px 8px; border-radius:6px; background:rgba(255,212,121,.22); color:#ffd479; border-bottom:2px solid #ffd479; font-weight:700 }
 .code-slot.ok { background:rgba(94,224,165,.2); color:#5ee0a5; border-bottom-color:#5ee0a5 }
 .code-slot.bad { background:rgba(255,159,110,.22); color:#ff9f6e; border-bottom-color:#ff9f6e }
+.hl-kw { color:#93c5fd; font-weight:650 }
+.hl-ty { color:#5eead4 }
+.hl-str { color:#86efac }
+.hl-num { color:#fcd34d }
+.hl-com { color:#7c8494; font-style:italic }
 .mock-app { width:min(clamp(380px,40vw,600px),100%); font-size:clamp(16px,1.3vw,19px); border-radius:28px; background:var(--surface); border:1px solid var(--line); box-shadow:0 24px 60px rgba(20,22,27,.16); overflow:hidden; text-align:left }
 .mock-app-bar { display:flex; align-items:center; justify-content:space-between; padding:18px 22px; border-bottom:1px solid var(--line); font-size:16px }
 .mock-app-bar em { font-style:normal; font-size:12px; font-weight:600; color:var(--muted); padding:2px 8px; border-radius:6px; background:var(--bg) }
@@ -441,6 +446,22 @@ svg .qmark { font-size:44px; font-weight:760; fill:var(--warm); text-anchor:midd
     }).join('');
     return `<div class="sc-walk"><div class="sc-prob" data-qa-text="prob">${badge ? `<em class="sc-prob-b">${esc(badge)}</em>` : ''}<p>${esc(problem)}</p></div><div class="sc-steps">${list}</div></div>`;
   }
+  // Lightweight zero-dep syntax highlighter (SQL / JS / Python) — zero extra tokens per lesson.
+  function highlight(src) {
+    const tokens = [];
+    const put = (cls, raw) => { tokens.push(`<span class="${cls}">${esc(raw)}</span>`); return `\x00${tokens.length - 1}\x00`; };
+    let out = String(src || '')
+      .replace(/(--[^\n]*|\/\/[^\n]*)/g, m => put('hl-com', m))
+      .replace(/('(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*")/g, m => put('hl-str', m));
+    out = esc(out)
+      .replace(/\b(SELECT|FROM|WHERE|CREATE|TABLE|PRIMARY|KEY|FOREIGN|REFERENCES|NOT|NULL|UNIQUE|DEFAULT|INSERT|INTO|VALUES|UPDATE|SET|DELETE|INNER|LEFT|RIGHT|FULL|OUTER|JOIN|ON|AND|OR|LIKE|ILIKE|IS|IN|BETWEEN|ORDER|GROUP|BY|HAVING|LIMIT|AS|DISTINCT|COUNT|SUM|AVG|MIN|MAX|CASE|WHEN|THEN|ELSE|END|FUNCTION|CONST|LET|VAR|RETURN|IF|FOR|WHILE|DEF|CLASS|IMPORT|ASYNC|AWAIT)\b/gi, '<span class="hl-kw">$1</span>')
+      .replace(/\b(INT|INTEGER|BIGINT|SMALLINT|VARCHAR|CHAR|TEXT|DECIMAL|NUMERIC|FLOAT|DOUBLE|DATE|TIMESTAMP|BOOLEAN|BOOL|TRUE|FALSE)\b/gi, '<span class="hl-ty">$1</span>')
+      .replace(/\b(\d+(?:\.\d+)?)\b/g, '<span class="hl-num">$1</span>');
+    return out.replace(/\x00(\d+)\x00/g, (_, i) => tokens[Number(i)]);
+  }
+  function code(src, title = 'código', badge = 'SQL') {
+    return `<div class="mock" data-qa-text="code"><div class="mock-bar"><i></i><i></i><i></i><span>${esc(title)}</span><em>${esc(badge)}</em></div><pre style="min-height:auto;padding:16px 18px">${highlight(src)}</pre></div>`;
+  }
   // Fill-in-the-blank code/SQL practice slide: learner types the missing clause/code and checks with causal feedback.
   function codeFill({ id, kicker = 'Sua vez', title, prompt, before = '', after = '', placeholder = 'Digite o trecho...', accept = [], caseInsensitive = true, hint = '', okFeedback, badFeedback, sources, lang = 'pt-BR' }) {
     const norm = s => {
@@ -464,13 +485,13 @@ svg .qmark { font-size:44px; font-weight:760; fill:var(--warm); text-anchor:midd
           ? `<p class="sc-feedback ${ok ? '' : 'wrong'}" style="${f.style}" data-qa-text="feedback">${esc(fbMsg)}</p>`
           : `<p class="sc-feedback" style="visibility:hidden" aria-hidden="true">${esc(fbMsg)}</p>`;
         return {
-          html: `<div class="sc-center"><div class="sc-codefill" style="${e.style}"><p class="sc-sub" style="margin:0 0 10px;color:var(--ink);font-weight:600" data-qa-text="prompt">${esc(prompt)}</p><div class="mock" data-qa-text="code"><div class="mock-bar"><i></i><i></i><i></i><span>complete o código</span><em>prática</em></div><pre style="min-height:auto;padding:16px 20px">${esc(before)}${slot}${esc(after)}</pre></div>${hint ? `<p class="sc-sub" style="margin-top:8px" data-qa-text="dica">${esc(hint)}</p>` : ''}${fb}</div></div>`,
+          html: `<div class="sc-center"><div class="sc-codefill" style="${e.style}"><p class="sc-sub" style="margin:0 0 10px;color:var(--ink);font-weight:600" data-qa-text="prompt">${esc(prompt)}</p><div class="mock" data-qa-text="code"><div class="mock-bar"><i></i><i></i><i></i><span>complete o código</span><em>prática</em></div><pre style="min-height:auto;padding:16px 20px">${highlight(before)}${slot}${highlight(after)}</pre></div>${hint ? `<p class="sc-sub" style="margin-top:8px" data-qa-text="dica">${esc(hint)}</p>` : ''}${fb}</div></div>`,
           caption: state.step === 0 ? (val.trim() ? 'Pronto. Clique em Conferir para testar seu código.' : 'Digite o trecho que falta no campo abaixo.') : ok ? 'Certo! Siga quando quiser.' : 'Compare seu trecho com a resposta esperada e entenda o porquê.'
         };
       }
     };
   }
-  global.LessonKit = Object.freeze({ op, rise, diagram, split, hero, terminal, app, quiz, cards, box, compare, cheatsheet, walkthrough, codeFill });
+  global.LessonKit = Object.freeze({ op, rise, diagram, split, hero, terminal, app, quiz, cards, box, compare, cheatsheet, walkthrough, highlight, code, codeFill });
 })(window);
 
 </script>
@@ -777,7 +798,7 @@ svg .qmark { font-size:44px; font-weight:760; fill:var(--warm); text-anchor:midd
               { lead: 'Tipos mais usados:', text: 'INT (inteiro), VARCHAR(n) (texto), DECIMAL(10,2) (dinheiro), DATE (data).' },
               { lead: 'Chave Primária (PRIMARY KEY):', text: 'identifica cada linha de forma única (não repete nem fica vazia).', warn: true }
             ],
-            visual: `<div class="mock" data-qa-text="sql-ct"><div class="mock-bar"><i></i><i></i><i></i><span>create.sql</span><em>DDL</em></div><pre style="min-height:auto;padding:16px 18px">CREATE TABLE clientes (\n  id INT PRIMARY KEY,\n  nome VARCHAR(100) NOT NULL,\n  email VARCHAR(120) NOT NULL UNIQUE\n);</pre></div>`
+            visual: K.code('CREATE TABLE clientes (\n  id INT PRIMARY KEY,\n  nome VARCHAR(100) NOT NULL,\n  email VARCHAR(120) NOT NULL UNIQUE\n);', 'create.sql', 'DDL')
           }),
           caption: 'A tabela nasce vazia — CREATE TABLE cria apenas a estrutura e as regras.'
         };
