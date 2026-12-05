@@ -784,6 +784,77 @@ svg .qmark { font-size:44px; font-weight:760; fill:var(--warm); text-anchor:midd
       }
     };
 
+    // 3b. Explicar — Tipos de Texto (CHAR vs VARCHAR vs TEXT)
+    const s03b = {
+      id: 'explicar-tipos-texto', kind: 'explicar', kicker: 'Tipos de dados',
+      title: 'Textos em SQL: CHAR, VARCHAR ou TEXT?',
+      sources: ['pg-docs'],
+      steps: [{ id: 's0', label: '', duration: 0.8 }],
+      render({ time }) {
+        return {
+          html: K.split({
+            say: 'Escolha o tipo de texto pelo <span class="sc-term">tamanho esperado</span> da coluna.',
+            points: [
+              { lead: 'CHAR(n) — tamanho fixo:', text: 'sempre ocupa n caracteres (completa com espaços). Ideal para códigos fixos.', ex: "uf CHAR(2) · cep CHAR(8)" },
+              { lead: 'VARCHAR(n) — tamanho variável:', text: 'ocupa só o que foi digitado, até o limite n. Padrão para nomes e emails.', ex: "nome VARCHAR(100) · email VARCHAR(120)" },
+              { lead: 'TEXT — texto livre longo:', text: 'sem limite curto definido; use para descrições, observações ou artigos.', ex: "observacao TEXT" }
+            ],
+            visual: K.compare([
+              { txt: 'CHAR(2) → fixo ("SP")', cls: 'warm', sub: 'siglas / códigos fixos' },
+              { txt: 'VARCHAR(120) → variável', cls: 'accent', sub: 'nomes, emails, títulos' },
+              { txt: 'TEXT → texto longo', cls: 'ok', sub: 'descrições / comentários' }
+            ], time)
+          }),
+          caption: 'Dica prática: na dúvida para campos curtos de cadastro, VARCHAR(n) é quase sempre a escolha certa.'
+        };
+      }
+    };
+
+    // 3c. Explicar — Números, Datas e Booleanos
+    const s03c = {
+      id: 'explicar-tipos-num-data', kind: 'explicar', kicker: 'Tipos de dados',
+      title: 'Números, dinheiro, datas e verdadeiro/falso',
+      sources: ['pg-docs'],
+      steps: [{ id: 's0', label: '', duration: 0.8 }],
+      render({ time }) {
+        return {
+          html: K.split({
+            say: 'Dinheiro usa <span class="sc-term">DECIMAL</span>; inteiros usam <span class="sc-term">INT</span>; datas usam <span class="sc-term">DATE / TIMESTAMP</span>.',
+            points: [
+              { lead: 'INT / BIGINT:', text: 'números inteiros (IDs, quantidades, idade). BIGINT suporta números gigantes.', ex: 'id INT · quantidade INT' },
+              { lead: 'DECIMAL(10,2) vs FLOAT:', text: 'DECIMAL (ou NUMERIC) tem precisão exata — 10 dígitos no total, 2 após a vírgula. Nunca use FLOAT para dinheiro (gera erro de centavos)!', ex: 'valor DECIMAL(10,2)', warn: true },
+              { lead: 'DATE, TIMESTAMP e BOOLEAN:', text: "DATE = só data ('2026-12-05'); TIMESTAMP = data + hora; BOOLEAN = TRUE/FALSE.", ex: 'criado_em TIMESTAMP · ativo BOOLEAN' }
+            ],
+            visual: K.compare([
+              { txt: 'valor DECIMAL(10,2)', cls: 'ok', sub: 'exato para dinheiro' },
+              { txt: 'valor FLOAT', cls: 'bad', sub: 'evite em valores financeiros!' },
+              { txt: 'DATE · TIMESTAMP · BOOLEAN', cls: 'accent', sub: 'datas, horários e flags' }
+            ], time)
+          }),
+          caption: 'Em provas e na vida real: preço/salário = DECIMAL/NUMERIC; nunca FLOAT.'
+        };
+      }
+    };
+
+    // 3d. Prática — Escolha de Tipos
+    const s03d = K.quiz({
+      id: 'pratica-tipos', kicker: 'Prática · Tipos',
+      title: 'Escolha os tipos certos para uma tabela de produtos',
+      question: 'Qual combinação de tipos é a mais adequada para: sigla do estado (2 letras), preço em reais e descrição longa?',
+      hint: 'Código fixo → CHAR; dinheiro exato → DECIMAL; texto sem limite curto → TEXT.',
+      correct: 'b',
+      options: [
+        { value: 'a', label: 'VARCHAR(2) · FLOAT · CHAR(500)' },
+        { value: 'b', label: 'CHAR(2) · DECIMAL(10,2) · TEXT' },
+        { value: 'c', label: 'TEXT · INT · VARCHAR(2)' }
+      ],
+      feedback: {
+        b: 'Correto: CHAR(2) para sigla fixa (SP, RJ), DECIMAL(10,2) para dinheiro sem erro de arredondamento e TEXT para descrição longa.',
+        a: 'FLOAT causa erro de arredondamento em dinheiro e CHAR(500) desperdiçaria espaços fixos numa descrição variável.',
+        c: 'INT corta os centavos do preço e VARCHAR(2) limitaria a descrição a apenas 2 letras.'
+      }
+    });
+
     // 4. Explicar — NOT NULL vs UNIQUE
     const s04 = {
       id: 'explicar-constraints', kind: 'explicar', kicker: 'Restrições',
@@ -1167,7 +1238,7 @@ svg .qmark { font-size:44px; font-weight:760; fill:var(--warm); text-anchor:midd
       render({ time }) {
         return {
           html: K.cheatsheet([
-            { n: '1. CREATE TABLE', t: 'Estrutura', p: 'Cria tabela com colunas, tipos e PRIMARY KEY.', ex: 'CREATE TABLE t (id INT PRIMARY KEY, ...);' },
+            { n: '1. CREATE TABLE & Tipos', t: 'Estrutura', p: 'CHAR(n) fixo, VARCHAR(n) variável, TEXT longo, INT, DECIMAL(10,2) dinheiro, DATE/BOOLEAN.', ex: 'valor DECIMAL(10,2) · uf CHAR(2)' },
             { n: '2. NOT NULL', t: 'Restrição', p: 'Impede campo vazio (NULL) na coluna.', ex: 'nome VARCHAR(100) NOT NULL' },
             { n: '3. UNIQUE', t: 'Restrição', p: 'Proíbe valores repetidos (sozinho aceita NULL).', ex: 'email VARCHAR(120) NOT NULL UNIQUE' },
             { n: '4. INSERT INTO', t: 'Gravação', p: 'Liste colunas; texto com aspas simples, número sem.', ex: "INSERT INTO c (nome) VALUES ('Ana');" },
@@ -1186,7 +1257,7 @@ svg .qmark { font-size:44px; font-weight:760; fill:var(--warm); text-anchor:midd
       title: 'SQL na Prática: Tabelas, Consultas e INNER JOIN',
       lang: 'pt-BR',
       sources: SOURCES,
-      slides: [s01, s02, s03, s04, s05, s06, s07, s08, s09, s10, s11, s12, s13, s14, s15, s16, s17, s18, s19, s20]
+      slides: [s01, s02, s03, s03b, s03c, s03d, s04, s05, s06, s07, s08, s09, s10, s11, s12, s13, s14, s15, s16, s17, s18, s19, s20]
     });
   </script>
 </body>
