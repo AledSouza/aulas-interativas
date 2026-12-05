@@ -802,7 +802,7 @@ svg .qmark { font-size:44px; font-weight:760; fill:var(--warm); text-anchor:midd
             visual: K.compare([
               { txt: 'NOT NULL → não aceita vazio', cls: 'accent', sub: 'obriga valor' },
               { txt: 'UNIQUE → não aceita repetido', cls: 'warm', sub: 'mas aceita NULL sozinho!' },
-              { txt: 'PRIMARY KEY = NOT NULL + UNIQUE', cls: 'ok', sub: 'identificador da linha' }
+              { txt: 'PK = NOT NULL + UNIQUE', cls: 'ok', sub: 'chave primária da linha' }
             ], time)
           }),
           caption: 'Você pode ter várias colunas UNIQUE na mesma tabela, mas apenas uma PRIMARY KEY.'
