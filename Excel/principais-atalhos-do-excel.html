@@ -588,7 +588,7 @@ svg .qmark { font-size:44px; font-weight:760; fill:var(--warm); text-anchor:midd
           if (!Number.isFinite(value)) throw new Error(`Invalid numeric input ${key}`);
           result[key] = Math.max(control.min, Math.min(control.max, value));
         }
-        if (control.options && !control.options.some(o => String(o.value) === String(result[key])) && result[key] !== '') throw new Error(`Invalid option ${key}`);
+        if (control.options && control.type !== 'hotkey' && !control.options.some(o => String(o.value) === String(result[key])) && result[key] !== '') throw new Error(`Invalid option ${key}`);
       }
       return result;
     }
