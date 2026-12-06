@@ -181,6 +181,13 @@ svg .qmark { font-size:44px; font-weight:760; fill:var(--warm); text-anchor:midd
 .hl-str { color:#86efac }
 .hl-num { color:#fcd34d }
 .hl-com { color:#7c8494; font-style:italic }
+.hk-box { margin:16px auto 0; min-height:68px; max-width:460px; padding:12px 18px; border-radius:16px; background:var(--bg); border:2px dashed var(--line); display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:8px }
+.hk-box.ready { border-style:solid; border-color:var(--accent); background:var(--accent-soft) }
+.hk-box.ok { border-style:solid; border-color:var(--good); background:var(--good-soft) }
+.hk-box.bad { border-style:solid; border-color:var(--bad); background:var(--bad-soft) }
+.hk-key { display:inline-block; padding:6px 14px; border-radius:10px; background:var(--surface); border:1.5px solid #cbd5e1; box-shadow:0 3px 0 #cbd5e1; font:700 18px var(--mono); color:var(--ink) }
+.hk-plus { font:700 18px var(--mono); color:var(--muted) }
+.hk-wait { font-size:15.5px; color:var(--muted); font-weight:550 }
 .mock-app { width:min(clamp(380px,40vw,600px),100%); font-size:clamp(16px,1.3vw,19px); border-radius:28px; background:var(--surface); border:1px solid var(--line); box-shadow:0 24px 60px rgba(20,22,27,.16); overflow:hidden; text-align:left }
 .mock-app-bar { display:flex; align-items:center; justify-content:space-between; padding:18px 22px; border-bottom:1px solid var(--line); font-size:16px }
 .mock-app-bar em { font-style:normal; font-size:12px; font-weight:600; color:var(--muted); padding:2px 8px; border-radius:6px; background:var(--bg) }
@@ -495,7 +502,34 @@ svg .qmark { font-size:44px; font-weight:760; fill:var(--warm); text-anchor:midd
       }
     };
   }
-  global.LessonKit = Object.freeze({ op, rise, diagram, split, hero, terminal, app, quiz, cards, box, compare, cheatsheet, walkthrough, highlight, code, codeFill });
+  // Real-keyboard hotkey practice slide (Excel, VS Code, OS, CLI): captures actual keystroke + clickable fallback for mobile.
+  function hotkeyPractice({ id, kicker = 'Prática · Teclado', title, prompt, accept = [], options = [], hint = '', okFeedback, badFeedback, sources }) {
+    const norm = s => String(s || '').trim().toLowerCase().replace(/\s+/g, '');
+    const valid = accept.map(norm);
+    const sample = accept[0] || '';
+    const renderKeys = s => s ? s.split('+').map(k => `<kbd class="hk-key">${esc(k)}</kbd>`).join('<span class="hk-plus">+</span>') : '<span class="hk-wait">Pressione o atalho no seu teclado…</span>';
+    return {
+      id, kind: 'pratica', kicker, title, sources, initialInputs: { hk: '' }, auditDefault: false,
+      controls: [{ key: 'hk', type: 'hotkey', label: 'Pressione no teclado', options }],
+      auditCases: [{ id: 'certa', inputs: { hk: sample } }, { id: 'errada', inputs: { hk: 'F1' } }],
+      ready: s => s.step > 0 || norm(s.inputs.hk) !== '', waitLabel: 'Pressione o atalho (ou clique abaixo)',
+      steps: [{ id: 'teclar', label: '', duration: .5 }, { id: 'conferir', label: '', duration: .5, cta: 'Conferir' }],
+      render({ state, time }) {
+        const val = state.inputs.hk || '', ok = valid.includes(norm(val));
+        const e = M.enter(state.step === 0 ? time : 9, 0, .4), f = M.enter(state.step === 1 ? time : 0, .05, .4);
+        const fbMsg = ok ? okFeedback : `${badFeedback} Você pressionou: ${val || '—'}. Esperado: ${sample}.`;
+        const fb = state.step === 1
+          ? `<p class="sc-feedback ${ok ? '' : 'wrong'}" style="${f.style}" data-qa-text="feedback">${esc(fbMsg)}</p>`
+          : `<p class="sc-feedback" style="visibility:hidden" aria-hidden="true">${esc(fbMsg)}</p>`;
+        const boxCls = state.step === 1 ? (ok ? 'ok' : 'bad') : val ? 'ready' : '';
+        return {
+          html: `<div class="sc-center"><div class="sc-question" style="${e.style}"><p class="sc-say" data-qa-text="pergunta">${esc(prompt)}</p><div class="hk-box ${boxCls}" data-qa-text="hk">${renderKeys(val)}</div>${hint ? `<p class="sc-sub" data-qa-text="dica">${esc(hint)}</p>` : ''}${fb}</div></div>`,
+          caption: state.step === 0 ? (val ? `Capturado: ${val}. Aperte Enter ou clique em Conferir.` : 'Aperte o atalho direto no seu teclado físico (ou toque numa opção abaixo no celular).') : ok ? 'Na mosca! Siga quando quiser.' : 'Veja o atalho esperado e tente fixar a combinação.'
+        };
+      }
+    };
+  }
+  global.LessonKit = Object.freeze({ op, rise, diagram, split, hero, terminal, app, quiz, cards, box, compare, cheatsheet, walkthrough, highlight, code, codeFill, hotkeyPractice });
 })(window);
 
 </script>
@@ -604,6 +638,7 @@ svg .qmark { font-size:44px; font-weight:760; fill:var(--warm); text-anchor:midd
         if (c.type === 'select') return `<label class="lp-label" for="${id}">${esc(c.label)}</label><select id="${id}" data-input="${esc(c.key)}">${c.options.map(o => `<option value="${esc(o.value)}" ${String(value) === String(o.value) ? 'selected' : ''}>${esc(o.label)}</option>`).join('')}</select>`;
         if (c.type === 'textarea') return `<label class="lp-label" for="${id}">${esc(c.label)}</label><textarea id="${id}" data-input="${esc(c.key)}">${esc(value)}</textarea>`;
         if (c.type === 'text') return `<label class="lp-label" for="${id}">${esc(c.label)}</label><input id="${id}" class="lp-text" data-input="${esc(c.key)}" type="text" autocomplete="off" spellcheck="false" placeholder="${esc(c.placeholder || '')}" value="${esc(value)}">`;
+        if (c.type === 'hotkey') return `<div class="lp-choices" role="group" aria-label="${esc(c.label)}"><span class="lp-label">${esc(c.label)} (ou clique no celular):</span>${(c.options || []).map(o => `<button class="lp-choice" data-choice="${esc(c.key)}" data-value="${esc(o.value)}" aria-pressed="false">${esc(o.label)}</button>`).join('')}</div>`;
         const output = c.type === 'range' ? `<output for="${id}" class="lp-value" data-output="${esc(c.key)}"></output>` : '';
         return `<label class="lp-label" for="${id}">${esc(c.label)}</label><input id="${id}" data-input="${esc(c.key)}" type="${c.type === 'range' ? 'range' : 'number'}" min="${c.min}" max="${c.max}" step="${c.step || 1}" value="${esc(value)}">${output}`;
       }).join('');
@@ -711,9 +746,31 @@ svg .qmark { font-size:44px; font-weight:760; fill:var(--warm); text-anchor:midd
       const key = event.target.dataset.input;
       if (key) updateInputs({ [key]: event.target.type === 'range' || event.target.type === 'number' ? Number(event.target.value) : event.target.value });
     });
+    function formatHotkey(e) {
+      if (['Control', 'Shift', 'Alt', 'Meta'].includes(e.key)) return '';
+      const parts = [];
+      if (e.ctrlKey || e.metaKey) parts.push('Ctrl');
+      if (e.altKey) parts.push('Alt');
+      if (e.shiftKey && !['+', '=', '%', '$', '!'].includes(e.key)) parts.push('Shift');
+      const kmap = { ArrowDown: '↓', ArrowUp: '↑', ArrowLeft: '←', ArrowRight: '→', ' ': 'Espaço', PageUp: 'PgUp', PageDown: 'PgDn' };
+      const k = kmap[e.key] || (e.key.length === 1 ? e.key.toUpperCase() : e.key);
+      parts.push(k);
+      return parts.join('+');
+    }
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape' && !$('drawer').hidden) { toggleSources(false); return; }
-      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || document.querySelector('dialog[open]') || event.target.closest('input,textarea,select,[contenteditable="true"]')) return;
+      if (event.defaultPrevented || document.querySelector('dialog[open]') || event.target.closest('input,textarea,select,[contenteditable="true"]')) return;
+      const hk = (slides[state.slide].controls || []).find(c => c.type === 'hotkey');
+      if (hk && state.step === 0) {
+        if (event.key === 'Enter' && !event.ctrlKey && !event.altKey && !event.shiftKey) {
+          if (!blocked()) { event.preventDefault(); proceed(); }
+          return;
+        }
+        const combo = formatHotkey(event);
+        if (combo) { event.preventDefault(); updateInputs({ [hk.key]: combo }); }
+        return;
+      }
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
       const action = { ArrowRight: proceed, ArrowLeft: back, PageDown: proceed, PageUp: back }[event.key];
       if (action) { event.preventDefault(); action(); }
       if (event.code === 'Space' && !event.target.closest('button,a,summary')) { event.preventDefault(); proceed(); }
@@ -893,23 +950,20 @@ svg .qmark { font-size:44px; font-weight:760; fill:var(--warm); text-anchor:midd
       }
     };
 
-    // 6. Prática 1 — Navegação e Seleção
-    const s06 = K.quiz({
-      id: 'pratica-nav-sel', kicker: 'Sua vez',
-      title: 'Selecione 500 valores sem usar o mouse',
-      question: 'Seu cursor está em C2 (primeiro valor de uma tabela de 500 linhas sem células vazias). Qual atalho seleciona C2:C500 de uma vez?',
-      hint: 'Lembre: Ctrl pula até o fim do bloco; Shift estende a seleção.',
-      correct: 'b',
+    // 6. Prática 1 — Navegação e Seleção (direto no teclado!)
+    const s06 = K.hotkeyPractice({
+      id: 'pratica-nav-sel', kicker: 'Prática · Teclado',
+      title: 'Selecione 500 valores direto no seu teclado',
+      prompt: 'Seu cursor está em C2 (tabela de 500 linhas). Pressione no teclado o atalho que seleciona de C2 até C500 de uma vez:',
+      accept: ['Ctrl+Shift+↓'],
       options: [
-        { value: 'a', label: 'Ctrl + ↓' },
-        { value: 'b', label: 'Ctrl + Shift + ↓' },
-        { value: 'c', label: 'Shift + Espaço' }
+        { value: 'Ctrl+↓', label: 'Ctrl + ↓' },
+        { value: 'Ctrl+Shift+↓', label: 'Ctrl + Shift + ↓' },
+        { value: 'Shift+Espaço', label: 'Shift + Espaço' }
       ],
-      feedback: {
-        b: 'Correto: Ctrl pula até C500 e Shift mantém tudo selecionado no caminho (C2:C500).',
-        a: 'Ctrl + ↓ apenas move o cursor até C500 sem selecionar as células do caminho.',
-        c: 'Shift + Espaço seleciona a linha 2 inteira horizontalmente, não a coluna C.'
-      }
+      hint: 'Lembre: Ctrl pula até o fim do bloco; Shift estende a seleção.',
+      okFeedback: 'Exato! Ctrl + Shift + ↓ pula até C500 mantendo toda a coluna selecionada.',
+      badFeedback: 'Ctrl + ↓ apenas move sem selecionar, e Shift + Espaço seleciona a linha.'
     });
 
     // 7. Explicar — Edição rápida
@@ -996,23 +1050,20 @@ svg .qmark { font-size:44px; font-weight:760; fill:var(--warm); text-anchor:midd
       }
     };
 
-    // 10. Prática 2 — F2 vs F4
-    const s10 = K.quiz({
-      id: 'pratica-f2-f4', kicker: 'Sua vez',
-      title: 'F2 ou F4?',
-      question: 'Você acabou de aplicar preenchimento amarelo na célula B5 e quer aplicar a MESMA formatação rapidamente nas células B9, B14 e B20. Qual tecla acelera isso?',
-      hint: 'Uma dessas teclas entra em edição; a outra repete a última ação executada.',
-      correct: 'f4',
+    // 10. Prática 2 — F2 vs F4 (direto no teclado!)
+    const s10 = K.hotkeyPractice({
+      id: 'pratica-f2-f4', kicker: 'Prática · Teclado',
+      title: 'Pressione a tecla que repete a última ação',
+      prompt: 'Você acabou de pintar B5 de amarelo e quer repetir a MESMA ação em B9. Aperte essa tecla agora no seu teclado:',
+      accept: ['F4'],
       options: [
-        { value: 'f2', label: 'F2' },
-        { value: 'f4', label: 'F4' },
-        { value: 'altenter', label: 'Alt + Enter' }
+        { value: 'F2', label: 'F2' },
+        { value: 'F4', label: 'F4' },
+        { value: 'Alt+Enter', label: 'Alt + Enter' }
       ],
-      feedback: {
-        f4: 'Correto: fora do modo de edição de fórmula, F4 repete a última ação (como pintar, inserir linha ou aplicar borda).',
-        f2: 'F2 apenas abre a célula para editar o texto/fórmula.',
-        altenter: 'Alt + Enter quebra linha dentro da própria célula durante a digitação.'
-      }
+      hint: 'É a mesma tecla que trava o cifrão ($) dentro de uma fórmula.',
+      okFeedback: 'Perfeito! Fora da fórmula, F4 repete a última ação executada.',
+      badFeedback: 'F2 entra em edição; quem repete a última ação (e trava $) é F4.'
     });
 
     // 11. Explicar — Formatação numérica instantânea
@@ -1068,23 +1119,20 @@ svg .qmark { font-size:44px; font-weight:760; fill:var(--warm); text-anchor:midd
       }
     };
 
-    // 13. Prática 3 — AutoSoma e Colar Especial
-    const s13 = K.quiz({
-      id: 'pratica-colar-soma', kicker: 'Sua vez',
-      title: 'Aplique o atalho certo no trabalho',
-      question: 'Você copiou uma coluna com fórmulas (=C2*D2) e quer colar APENAS os números calculados em outra aba, sem levar as fórmulas. Qual atalho abre a caixa certa?',
-      hint: 'É o atalho de Colar Especial (adiciona Alt ao clássico Ctrl + V).',
-      correct: 'b',
+    // 13. Prática 3 — AutoSoma e Filtro (direto no teclado!)
+    const s13 = K.hotkeyPractice({
+      id: 'pratica-colar-soma', kicker: 'Prática · Teclado',
+      title: 'Ative os filtros ou a AutoSoma direto no teclado',
+      prompt: 'Você está no fim da coluna de valores e quer inserir a AutoSoma (=SOMA) instantaneamente. Pressione o atalho agora:',
+      accept: ['Alt+='],
       options: [
-        { value: 'a', label: 'Ctrl + V' },
-        { value: 'b', label: 'Ctrl + Alt + V' },
-        { value: 'c', label: 'Alt + =' }
+        { value: 'Alt+=', label: 'Alt + =' },
+        { value: 'Ctrl+Alt+V', label: 'Ctrl + Alt + V' },
+        { value: 'Ctrl+Shift+L', label: 'Ctrl + Shift + L' }
       ],
-      feedback: {
-        b: 'Correto: Ctrl + Alt + V abre o Colar Especial, onde você escolhe "Valores" para congelar só os números.',
-        a: 'Ctrl + V cola tudo (inclusive as fórmulas, que podem gerar erro #REF! ou recalcular errado em outra aba).',
-        c: 'Alt + = insere a função AutoSoma (=SOMA).'
-      }
+      hint: 'Usa Alt + o símbolo que começa toda fórmula no Excel.',
+      okFeedback: 'Na mosca! Alt + = insere automaticamente a função =SOMA(...) do intervalo acima.',
+      badFeedback: 'Ctrl + Alt + V é Colar Especial e Ctrl + Shift + L ativa filtros; AutoSoma é Alt + =.'
     });
 
     // 14. Explicar — Pegadinhas PT-BR vs Inglês
