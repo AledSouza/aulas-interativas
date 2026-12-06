@@ -1,0 +1,1213 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Principais Atalhos do Excel (PT-BR e Provas)</title>
+  <style>
+/* Guided lesson shell. Replace the tokens per subject; keep the hierarchy:
+   progress → title → scene → one narration line + one primary action. */
+:root {
+  --font:'Inter',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  --bg:#f6f5f1;
+  --surface:#fff;
+  --ink:#14161b;
+  --muted:#6b6f78;
+  --faint:#a3a6ad;
+  --line:#e6e3dc;
+  --accent:#3b5bdb;
+  --accent-soft:#e9edff;
+  --accent-ink:#2a44b8;
+  --warm:#f59f00;
+  --warm-soft:#fff3d6;
+  --good:#0c8a5f;
+  --good-soft:#e3f6ee;
+  --bad:#d9480f;
+  --bad-soft:#fdebe2;
+  --radius:20px;
+  font-family:var(--font);
+  color:var(--ink);
+  background:var(--bg);
+  font-feature-settings:'cv11','ss01';
+  -webkit-font-smoothing:antialiased
+}
+* { box-sizing:border-box }
+html,body { margin:0; height:100% }
+body { background:var(--bg) }
+button,input,select,textarea { font:inherit; color:inherit }
+button { cursor:pointer }
+button:disabled { cursor:default }
+:focus-visible { outline:3px solid var(--accent); outline-offset:3px; border-radius:8px }
+
+.lp { display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0,1fr) auto; height:100dvh; max-width:1360px; margin:0 auto; padding:0 clamp(16px,3vw,44px) }
+.lp-top { display:flex; align-items:center; gap:24px; height:64px }
+.lp-course { margin:0; font-size:14px; font-weight:600; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:30%}
+.lp-progress { flex:1; display:flex; gap:4px }
+.lp-progress button { flex:1; background:none; border:0; padding:12px 0 }
+.lp-progress span { display:block; height:5px; border-radius:99px; background:var(--line) }
+.lp-progress .done span { background:color-mix(in srgb,var(--accent) 45%,var(--line)) }
+.lp-progress [aria-current] span { background:var(--accent) }
+.lp-progress button:hover span { background:var(--faint) }
+
+.lp-stage { display:flex; flex-direction:column; min-height:0; padding-top:6px }
+.lp-kicker { margin:0; font-size:13px; font-weight:650; letter-spacing:.12em; text-transform:uppercase; color:var(--accent) }
+.lp-stage h1 { margin:6px 0 0; font-size:clamp(28px,3vw,42px); line-height:1.08; font-weight:720; letter-spacing:-.025em; max-width:30ch; text-wrap:balance }
+.lp-scene { position:relative; flex:1; min-height:0; margin:18px 0 12px; background:var(--surface); border-radius:var(--radius); box-shadow:0 1px 2px rgba(20,22,27,.04),0 12px 40px rgba(20,22,27,.06); overflow:hidden; display:flex }
+.lp-scene > * { flex:1; min-width:0 }
+.lp-inputs { display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; margin:0 0 6px }
+.lp-inputs[hidden] { display:none }
+.lp-label { font-size:15px; font-weight:600; color:var(--muted) }
+.lp-value { font:600 18px var(--mono); min-width:4ch; color:var(--ink) }
+.lp-inputs input[type=range] { width:min(320px,60vw); accent-color:var(--accent) }
+.lp-inputs select { padding:10px 12px; border:1.5px solid var(--line); border-radius:12px; background:var(--surface) }
+.lp-text { min-width:min(380px,78vw); padding:10px 14px; border:1.5px solid var(--line); border-radius:12px; background:var(--surface); font:600 16px var(--mono); color:var(--ink); outline:none }
+.lp-text:focus { border-color:var(--accent) }
+.lp-choices { display:flex; flex-wrap:wrap; align-items:center; gap:10px }
+.lp-choice { padding:11px 18px; border:1.5px solid var(--line); border-radius:14px; background:var(--surface); font-size:17px; font-weight:550 }
+.lp-choice:hover { border-color:var(--faint) }
+.lp-choice[aria-pressed=true] { border-color:var(--accent); background:var(--accent-soft); color:var(--accent-ink) }
+
+.lp-bar { display:grid; grid-template-columns:auto minmax(0,1fr) auto auto; align-items:center; gap:18px; padding:12px 0 18px; border-top:1px solid var(--line) }
+.lp-narration p { margin:0; min-height:2.8em; display:flex; align-items:center; font-size:clamp(17px,1.45vw,21px); line-height:1.4; font-weight:520; text-wrap:pretty }
+.lp-dots { display:flex; gap:6px; margin-top:4px; height:6px }
+.lp-dots i { width:6px; height:6px; border-radius:99px; background:var(--line) }
+.lp-dots .done { background:color-mix(in srgb,var(--accent) 45%,var(--line)) }
+.lp-dots .now { width:20px; background:var(--accent) }
+.lp-go { display:flex; flex-direction:column; align-items:center; gap:4px }
+.lp-primary { min-width:170px; padding:15px 28px; border:0; border-radius:999px; background:var(--ink); color:#fff; font-size:17px; font-weight:650; box-shadow:0 6px 18px rgba(20,22,27,.18) }
+/* No CSS transitions on anything the timeline or the capture touches: they would run outside seek. */
+.lp-primary:hover:not(:disabled) { background:#000; transform:translateY(-1px) }
+.lp-primary:disabled { background:var(--faint); box-shadow:none }
+.lp-keys { font-size:12px; color:var(--faint) }
+.lp-ghost { background:none; border:0; border-radius:10px; padding:10px 14px; font-size:15px; font-weight:550; color:var(--muted) }
+.lp-ghost:hover:not(:disabled) { background:color-mix(in srgb,var(--line) 70%,transparent); color:var(--ink) }
+.lp-ghost:disabled { opacity:.35 }
+.lp-replay { font-size:22px; padding:6px 12px }
+.lp-replay[hidden] { display:block; visibility:hidden }
+
+.lp-drawer { position:fixed; inset:0 0 0 auto; width:min(440px,92vw); background:var(--surface); box-shadow:-20px 0 60px rgba(20,22,27,.15); padding:24px 28px; overflow:auto; z-index:10; font-size:15px; line-height:1.55 }
+.lp-drawer[hidden] { display:none }
+.lp-drawer-head { display:flex; justify-content:space-between; align-items:center }
+.lp-drawer h2 { margin:0; font-size:20px }
+.lp-drawer h3 { margin:22px 0 6px; font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted) }
+.lp-drawer ul { margin:0; padding-left:18px }
+.lp-drawer li { margin:8px 0 }
+.lp-drawer a { color:var(--accent-ink) }
+.lp-drawer p { margin:2px 0 0; color:var(--muted) }
+
+/* Scene building blocks. A scene uses one of them; text inside stays short. */
+.sc-split { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:clamp(20px,3vw,48px); align-items:center; padding:clamp(20px,3vw,44px) }
+.sc-center { display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:18px; padding:clamp(20px,3vw,44px) }
+.sc-full { display:flex; padding:clamp(12px,2vw,28px) }
+.sc-full > svg, .sc-visual > svg { width:100%; height:100%; display:block }
+.sc-visual { min-height:0; height:100%; display:flex; align-items:center }
+.sc-say { margin:0; font-size:clamp(24px,2.3vw,34px); line-height:1.22; font-weight:650; letter-spacing:-.015em; text-wrap:balance }
+.sc-sub { margin:14px 0 0; font-size:clamp(16px,1.3vw,19px); line-height:1.5; color:var(--muted); text-wrap:pretty }
+/* Deeper explanation: body style, comfortable measure, same place on every screen that has one. */
+.sc-read { margin:16px 0 0; font-size:clamp(16px,1.25vw,18px); line-height:1.65; color:var(--ink); max-width:62ch; text-wrap:pretty }
+.sc-points { margin:16px 0 0; display:flex; flex-direction:column; gap:10px }
+.sc-pt { padding:10px 13px; border-radius:12px; background:var(--bg); border-left:3px solid var(--accent); font-size:clamp(14.5px,1.15vw,16px); line-height:1.45; color:var(--ink) }
+.sc-pt.warn { background:var(--warm-soft); border-left-color:var(--warm) }
+.sc-pt-lead { font-weight:700; color:var(--ink) }
+.sc-pt-ex { margin-top:5px; display:inline-block; padding:2px 8px; border-radius:6px; background:var(--surface); border:1px solid var(--line); font-family:var(--mono); font-size:0.9em; color:var(--accent-ink) }
+.sc-pt.warn .sc-pt-ex { color:#9a3412; border-color:color-mix(in srgb,var(--warm) 35%,transparent) }
+.sc-term { display:inline-block; padding:2px 10px; border-radius:8px; background:var(--accent-soft); color:var(--accent-ink); font-weight:650 }
+.sc-big { font-size:clamp(56px,7vw,112px); line-height:1; font-weight:760; letter-spacing:-.04em; font-variant-numeric:tabular-nums }
+.sc-label { font-size:14px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--muted) }
+.sc-note { font-size:13px; color:var(--faint) }
+.sc-feedback { margin:18px 0 0; padding:16px 18px; border-radius:14px; font-size:18px; line-height:1.5; background:var(--good-soft); color:#075c3f }
+.sc-feedback.wrong { background:var(--bad-soft); color:#9a330a }
+.lp svg text { font-family:var(--font) }
+.sc-only-narrow { display:none!important }
+
+/* Practice: the question and its answer cards form one group in the middle of the screen. */
+.lp[data-kind=pratica] .lp-stage { justify-content:center }
+.lp[data-kind=pratica] .lp-scene { flex:0 1 auto; min-height:260px }
+.lp[data-kind=pratica] .lp-inputs { justify-content:center; margin:6px 0 24px }
+.lp[data-kind=pratica] .lp-inputs .lp-label { display:none }
+.lp[data-kind=pratica] .lp-choice { padding:16px 26px; font-size:19px }
+
+/* kit.js blocks */
+.sc-copy { max-width:44ch }
+.sc-question { max-width:780px }
+.sc-question .sc-say { font-size:clamp(26px,2.4vw,34px) }
+.sc-cards { flex:1; display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:22px; padding:clamp(20px,3vw,44px); align-content:center }
+.sc-card { padding:28px; border-radius:18px; background:var(--bg) }
+.sc-card b { display:block; font-size:44px; margin-bottom:12px }
+.sc-card p { margin:0; font-size:21px; line-height:1.35; font-weight:620 }
+.sc-card span { display:block; margin-top:10px; font-size:16px; color:var(--muted) }
+.sc-cheatsheet { flex:1; display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; padding:clamp(14px,2vw,24px); align-content:center }
+.sc-cs-item { padding:14px 16px; border-radius:14px; background:var(--bg); border:1px solid var(--line); display:flex; flex-direction:column; gap:4px }
+.sc-cs-head { display:flex; justify-content:space-between; align-items:baseline; gap:8px }
+.sc-cs-item strong { font-size:16px; font-weight:700; color:var(--accent-ink) }
+.sc-cs-item em { font-style:normal; font-size:12px; font-weight:650; color:var(--muted); text-transform:uppercase; letter-spacing:.04em }
+.sc-cs-item p { margin:0; font-size:14px; line-height:1.38; color:var(--ink) }
+.sc-cs-item code { font-family:var(--mono); font-size:13px; color:var(--muted) }
+svg .wbox { fill:var(--bg); stroke:#d6d3cd; stroke-width:2.2 }
+svg .wbox.accent { fill:var(--accent-soft); stroke:var(--accent) }
+svg .wbox.warm { fill:var(--warm-soft); stroke:var(--warm) }
+svg .wbox.bad { fill:var(--bad-soft); stroke:var(--bad) }
+svg .wbox.ok { fill:var(--good-soft); stroke:var(--good) }
+svg .wtxt { font-size:24px; font-weight:650; fill:var(--ink); text-anchor:middle; dominant-baseline:central }
+svg .wsub { font-size:15px; font-weight:600; fill:var(--muted); text-anchor:middle }
+svg .wtag { font-size:16px; font-weight:650; fill:var(--accent-ink); text-anchor:middle }
+svg .wtag.warm { fill:var(--warm) }
+svg .wtag.bad { fill:var(--bad) }
+svg .wtag.ok { fill:var(--good) }
+svg .qmark { font-size:44px; font-weight:760; fill:var(--warm); text-anchor:middle }
+.err-u { text-decoration:underline wavy var(--bad); text-underline-offset:4px; color:var(--bad); font-weight:650 }
+.ok-u { background:var(--good-soft); color:var(--good); padding:1px 6px; border-radius:6px; font-weight:650 }
+.tag-u { background:var(--accent-soft); color:var(--accent-ink); padding:1px 6px; border-radius:6px; font-weight:650 }
+.sc-walk { flex:1; display:flex; flex-direction:column; gap:12px; padding:clamp(14px,2vw,26px); justify-content:center; max-width:960px; margin:0 auto }
+.sc-prob { padding:12px 16px; border-radius:14px; background:var(--bg); border-left:4px solid var(--accent) }
+.sc-prob-b { display:inline-block; font-style:normal; font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--accent-ink); margin-bottom:4px }
+.sc-prob p { margin:0; font-size:clamp(15px,1.25vw,17.5px); line-height:1.45; font-weight:580; color:var(--ink) }
+.sc-steps { display:flex; flex-direction:column; gap:8px }
+.sc-step { display:flex; align-items:flex-start; gap:12px; padding:10px 14px; border-radius:12px; background:var(--bg); border:1px solid var(--line) }
+.sc-step.done { opacity:.68 }
+.sc-step.now { background:var(--accent-soft); border-color:var(--accent); opacity:1 }
+.sc-step-n { flex:none; width:24px; height:24px; border-radius:99px; background:var(--accent); color:#fff; font-size:13px; font-weight:700; display:grid; place-items:center; margin-top:2px }
+.sc-step-body { display:flex; flex-direction:column; gap:2px; min-width:0 }
+.sc-calc { font-family:var(--mono); font-size:clamp(15px,1.3vw,18px); font-weight:700; color:var(--ink) }
+.sc-step-body p { margin:0; font-size:14.5px; line-height:1.38; color:var(--muted) }
+.sc-step.now .sc-step-body p { color:var(--ink) }
+.sc-codefill { width:min(820px,100%); text-align:left }
+.code-slot { display:inline-block; padding:1px 8px; border-radius:6px; background:rgba(255,212,121,.22); color:#ffd479; border-bottom:2px solid #ffd479; font-weight:700 }
+.code-slot.ok { background:rgba(94,224,165,.2); color:#5ee0a5; border-bottom-color:#5ee0a5 }
+.code-slot.bad { background:rgba(255,159,110,.22); color:#ff9f6e; border-bottom-color:#ff9f6e }
+.hl-kw { color:#93c5fd; font-weight:650 }
+.hl-ty { color:#5eead4 }
+.hl-str { color:#86efac }
+.hl-num { color:#fcd34d }
+.hl-com { color:#7c8494; font-style:italic }
+.mock-app { width:min(clamp(380px,40vw,600px),100%); font-size:clamp(16px,1.3vw,19px); border-radius:28px; background:var(--surface); border:1px solid var(--line); box-shadow:0 24px 60px rgba(20,22,27,.16); overflow:hidden; text-align:left }
+.mock-app-bar { display:flex; align-items:center; justify-content:space-between; padding:18px 22px; border-bottom:1px solid var(--line); font-size:16px }
+.mock-app-bar em { font-style:normal; font-size:12px; font-weight:600; color:var(--muted); padding:2px 8px; border-radius:6px; background:var(--bg) }
+.mock-app-body { padding:20px 22px 24px; display:flex; flex-direction:column; gap:14px }
+.app-row { display:flex; justify-content:space-between; align-items:center; padding:clamp(14px,1.4vw,20px) 18px; border-radius:14px; background:var(--bg); font-size:inherit }
+.app-row b { font:650 1.2em var(--font); font-variant-numeric:tabular-nums }
+.app-row.on { background:var(--accent-soft); color:var(--accent-ink) }
+.app-hero { padding:6px 4px 10px }
+.app-hero span { display:block; color:var(--muted) }
+.app-hero b { display:block; margin-top:6px; font-size:2.4em; font-weight:720; letter-spacing:-.02em; font-variant-numeric:tabular-nums }
+.app-btn { padding:14px; border-radius:14px; background:var(--accent); color:#fff; text-align:center; font-weight:650 }
+.app-toast { padding:12px 14px; border-radius:12px; background:var(--good-soft); color:#075c3f; font-weight:600 }
+
+/* Realistic mock of a tool. Label it as a simulation inside the scene. */
+/* A mock fills the scene: it is the evidence the screen is about, not a thumbnail. */
+.mock { width:100%; max-width:1040px; border-radius:16px; overflow:hidden; background:#16181d; color:#e8e9ec; box-shadow:0 20px 50px rgba(20,22,27,.25); font:clamp(15px,1.35vw,20px)/1.6 var(--mono); text-align:left }
+.mock-bar { display:flex; align-items:center; gap:8px; padding:12px 16px; background:#202329; font:600 13px var(--font); color:#9aa0aa }
+.mock-bar i { width:12px; height:12px; border-radius:99px; background:#3a3e46 }
+.mock-bar span { margin-left:10px }
+.mock-bar em { margin-left:auto; font-style:normal; font-weight:500; padding:2px 8px; border-radius:6px; background:#2c3038 }
+.mock pre { margin:0; padding:22px 26px; min-height:clamp(220px,38vh,420px); white-space:pre-wrap; font:inherit }
+.mock .p { color:#7c8494 }
+.mock .k { color:#8fb4ff }
+.mock .s { color:#ffd479 }
+.mock .ok { color:#5ee0a5 }
+.mock .warn { color:#ff9f6e }
+.mock .hl { background:rgba(255,212,121,.16); border-radius:4px; box-shadow:0 0 0 3px rgba(255,212,121,.16) }
+.mock .cursor { display:inline-block; width:.6em; height:1.1em; vertical-align:-.15em; background:#e8e9ec }
+
+@media (max-height:800px) and (min-width:761px) {
+  .lp-top { height:48px }
+  .lp-stage { padding-top:2px }
+  .lp-stage h1 { font-size:clamp(24px,2.5vw,34px) }
+  .lp-scene { margin:10px 0 8px }
+  .lp-bar { padding:8px 0 12px }
+  .lp-narration p { min-height:2.2em; font-size:clamp(16px,1.35vw,19px) }
+  .lp-primary { padding:12px 24px }
+  .sc-split, .sc-center { padding:clamp(14px,2vw,24px) }
+  .sc-read { margin-top:10px; font-size:15.5px; line-height:1.55 }
+  .sc-points { margin-top:10px; gap:7px }
+  .sc-pt { padding:8px 11px; font-size:14.5px; line-height:1.38 }
+  .mock-app-bar { padding:12px 18px }
+  .mock-app-body { padding:14px 18px 16px; gap:10px }
+  .app-row { padding:10px 14px }
+  .app-hero { padding:2px 4px 4px }
+  .app-btn, .app-toast { padding:10px 14px }
+  .lp[data-kind=pratica] .lp-inputs { margin:4px 0 12px }
+  .lp[data-kind=pratica] .lp-choice { padding:12px 20px; font-size:17px }
+}
+@media (max-width:760px), (max-height:640px) {
+  .lp { height:auto; min-height:100dvh; grid-template-rows:auto auto auto }
+  .lp-course { display:none }
+  .lp-scene { min-height:340px }
+  .lp-bar { grid-template-columns:auto 1fr auto }
+  .lp-narration { grid-column:1/-1; order:-1 }
+  .lp-keys { display:none }
+  .lp-primary { min-width:0 }
+  .sc-split { grid-template-columns:1fr }
+  .sc-only-wide { display:none!important }
+  .sc-only-narrow { display:block!important }
+  .sc-wide { overflow-x:auto }
+  .sc-wide > svg { width:760px!important; height:auto!important; flex:none }
+  .mock { font-size:13px }
+}
+@media (prefers-reduced-motion:reduce) { * { transition:none!important; scroll-behavior:auto!important } }
+
+</style>
+  <style>
+    :root { --accent:#15803d; --accent-soft:#dcfce7; --accent-ink:#166534; }
+    .xl-tbl { width:min(740px,100%); border-collapse:collapse; font-size:14.5px; background:var(--surface); border:1px solid #cbd5e1; border-radius:12px; overflow:hidden; box-shadow:0 6px 20px rgba(20,22,27,.06) }
+    .xl-tbl th { background:#f1f5f9; color:#475569; font:700 12.5px var(--mono); text-align:center; padding:8px 12px; border:1px solid #e2e8f0 }
+    .xl-tbl td { padding:9px 12px; border:1px solid #e2e8f0; font-family:var(--mono); font-size:14px; text-align:left }
+    .xl-tbl td.rn { background:#f1f5f9; color:#64748b; text-align:center; font-weight:700; width:38px }
+    .xl-tbl td.cur { outline:3px solid var(--accent); outline-offset:-3px; background:var(--accent-soft); font-weight:700; color:var(--accent-ink) }
+    .xl-tbl td.sel { background:#bbf7d0; color:var(--accent-ink); font-weight:650 }
+    .xl-bar { font:650 15px var(--mono); padding:8px 14px; border-radius:10px; background:#14532d; color:#f0fdf4; margin-bottom:10px; display:inline-block }
+    .kbd { display:inline-block; padding:1px 7px; border-radius:6px; background:var(--surface); border:1px solid #cbd5e1; box-shadow:0 1px 0 #cbd5e1; font:700 13px var(--mono); color:var(--ink) }
+  </style>
+</head>
+<body>
+  <div id="lesson"></div>
+  <script>
+/* Pure motion helpers. No clocks, timers, DOM reads or hidden random state. */
+(function (global) {
+  'use strict';
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const linear = x => clamp(x);
+  const easeInOutCubic = x => (x = clamp(x)) < .5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2;
+  const easeOutCubic = x => 1 - (1 - clamp(x)) ** 3;
+  const lerp = (a, b, p) => a + (b - a) * p;
+  function segment(t, start, end, easing = linear) {
+    if (end <= start) return t >= end ? 1 : 0;
+    return easing(clamp((t - start) / (end - start)));
+  }
+  function cubic(a, b, c, d, p) {
+    const u = 1 - clamp(p); p = clamp(p);
+    return {
+      x: u ** 3 * a.x + 3 * u ** 2 * p * b.x + 3 * u * p ** 2 * c.x + p ** 3 * d.x,
+      y: u ** 3 * a.y + 3 * u ** 2 * p * b.y + 3 * u * p ** 2 * c.y + p ** 3 * d.y
+    };
+  }
+  function contain(source, destination) {
+    if (source.w <= 0 || source.h <= 0) throw new Error('Source must have positive dimensions');
+    const scale = Math.min(destination.w / source.w, destination.h / source.h);
+    return {
+      scale,
+      x: destination.x + (destination.w - source.w * scale) / 2 - source.x * scale,
+      y: destination.y + (destination.h - source.h * scale) / 2 - source.y * scale
+    };
+  }
+  function seeded(seed, index) {
+    let x = ((seed | 0) ^ Math.imul((index | 0) + 1, 0x9e3779b1)) >>> 0;
+    x ^= x >>> 16; x = Math.imul(x, 0x85ebca6b) >>> 0;
+    x ^= x >>> 13; x = Math.imul(x, 0xc2b2ae35) >>> 0;
+    return ((x ^ (x >>> 16)) >>> 0) / 4294967296;
+  }
+  const easeOutQuint = x => 1 - (1 - clamp(x)) ** 5;
+  const easeInOutQuart = x => (x = clamp(x)) < .5 ? 8 * x ** 4 : 1 - (-2 * x + 2) ** 4 / 2;
+  // Damped spring from 0 to 1, evaluated analytically so any seek gives the same frame.
+  // Overshoot stays small (~4%): use for emphasis only, never for quantities with limits.
+  function spring(x, { damping = .72, frequency = 2.2 } = {}) {
+    x = clamp(x); if (x >= 1) return 1;
+    const w = 2 * Math.PI * frequency, d = Math.sqrt(1 - damping ** 2);
+    return 1 - Math.exp(-damping * w * x) * (Math.cos(w * d * x) + damping / d * Math.sin(w * d * x));
+  }
+  // Text and objects enter by fading and rising a few pixels; nothing slides across the screen.
+  function enter(t, start, length = .55, rise = 14) {
+    const p = easeOutCubic(segment(t, start, start + length));
+    return { opacity: p, y: (1 - p) * rise, p, style: `opacity:${p.toFixed(3)};transform:translateY(${((1 - p) * rise).toFixed(2)}px)` };
+  }
+  // i-th item of a group: start + i * gap.
+  const stagger = (t, i, start, gap = .08, length = .5, easing = easeOutCubic) => segment(t, start + i * gap, start + i * gap + length, easing);
+  // 0 → 1 → 0 bump, e.g. a highlight that pulses once when something arrives.
+  const pulse = (t, at, length = .6) => Math.sin(Math.PI * segment(t, at, at + length));
+  // Interpolated SVG viewBox: a camera that frames the part being explained.
+  function camera(a, b, p) { return [a.x, a.y, a.w, a.h].map((v, i) => lerp(v, [b.x, b.y, b.w, b.h][i], p).toFixed(2)).join(' '); }
+  // Characters typed at a constant rate; the frame depends only on t.
+  const typed = (text, t, start, cps = 28) => text.slice(0, Math.max(0, Math.floor((t - start) * cps)));
+  function escape(value) {
+    return String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  }
+  function number(value, { locale = 'pt-BR', digits = 1 } = {}) {
+    return new Intl.NumberFormat(locale, { maximumFractionDigits: digits }).format(value);
+  }
+  global.LessonMotion = Object.freeze({ clamp, linear, easeInOutCubic, easeOutCubic, easeOutQuint, easeInOutQuart, spring, enter, stagger, pulse, camera, typed, lerp, segment, cubic, contain, seeded, escape, number });
+})(window);
+
+</script>
+  <script>
+/* Scene kit: building blocks for the screen kinds of a guided lesson.
+   Every function is pure: same state and time → same markup. Requires motion.js. */
+(function (global) {
+  'use strict';
+  const M = global.LessonMotion, esc = M.escape;
+  const op = v => `opacity="${M.clamp(v).toFixed(3)}"`;
+  // SVG attributes for an element entering with fade + small rise (see M.enter).
+  const rise = e => `opacity="${e.opacity.toFixed(3)}" transform="translate(0 ${e.y.toFixed(2)})"`;
+
+  // Full-width drawing. Size w×h to the content itself, with no empty margins: the drawing then
+  // fills the scene on desktop and stays readable when it shrinks to a phone width.
+  // `view` lets a camera frame part of the drawing; mark it so the checker knows clipping is
+  // intended and only data-qa-focal must stay in frame. `scroll` is a last resort for drawings
+  // that cannot be recomposed: a phone then pans a 760 px wide copy.
+  // `narrow: { body, w, h }` is a recomposed version (e.g. stacked vertically) shown only on phones;
+  // render both from the same state: CSS picks one, so render stays independent of the viewport.
+  function diagram(body, { w = 1200, h = 560, view, camera = false, scroll = false, defs = '', narrow = null } = {}) {
+    const one = (b, box, cls) => `<svg class="${cls}" viewBox="${box}" preserveAspectRatio="xMidYMid meet" role="img" ${camera ? 'data-qa-camera="câmera segue o foco"' : ''}>${defs}${b}</svg>`;
+    const wide = one(body, view || `0 0 ${w} ${h}`, narrow ? 'sc-only-wide' : '');
+    const tall = narrow ? one(narrow.body, narrow.view || `0 0 ${narrow.w} ${narrow.h}`, 'sc-only-narrow') : '';
+    return `<div class="sc-full ${scroll ? 'sc-wide" data-qa-scroll="diagrama rola no celular' : ''}">${wide}${tall}</div>`;
+  }
+  // Copy on the left, visual on the right: the screen's single text region. `say` is the idea in one sentence;
+  // `sub` a short complement; `read` an optional deeper explanation; `points` structured rules/examples/alerts:
+  // [{ lead, text, ex, warn }] so rules, examples and exceptions stand out visually instead of a wall of text.
+  function split({ say, sub = '', read = '', points = null, visual, kicker = '' }) {
+    const pts = Array.isArray(points) && points.length
+      ? `<div class="sc-points" data-qa-text="points">${points.map(p => `<div class="sc-pt ${p.warn ? 'warn' : ''}">${p.lead ? `<strong class="sc-pt-lead">${esc(p.lead)}</strong> ` : ''}<span>${esc(p.text || '')}</span>${p.ex ? `<div class="sc-pt-ex">${esc(p.ex)}</div>` : ''}</div>`).join('')}</div>`
+      : '';
+    return `<div class="sc-split"><div class="sc-copy">${kicker ? `<p class="sc-label">${kicker}</p>` : ''}<p class="sc-say" data-qa-text="say">${say}</p>${sub ? `<p class="sc-sub" data-qa-text="sub">${sub}</p>` : ''}${read ? `<p class="sc-read" data-qa-text="read">${read}</p>` : ''}${pts}</div><div class="sc-visual">${visual}</div></div>`;
+  }
+  // One big statement or number in the middle of the screen.
+  function hero({ big = '', say = '', sub = '', style = '' }) {
+    return `<div class="sc-center" style="${style}">${big ? `<p class="sc-big" data-qa-text="big">${big}</p>` : ''}${say ? `<p class="sc-say" data-qa-text="say">${say}</p>` : ''}${sub ? `<p class="sc-sub" data-qa-text="sub">${sub}</p>` : ''}</div>`;
+  }
+
+  // Terminal mock. `script[k]` holds the lines shown during step k: earlier steps appear complete,
+  // later steps are absent. A line is typed ({type:true,text,at,cps}) or shown ({text,at,cls,hl}).
+  // A highlight (hl) belongs to its own step only, so one thing is lit at a time; `keep: true` keeps it.
+  function terminal(state, time, script, { title = 'terminal', prompt = '$ ', badge = 'simulação' } = {}) {
+    let out = '';
+    script.forEach((lines, k) => {
+      if (k > state.step) return;
+      const t = k < state.step ? 1e9 : time;
+      for (const line of lines) {
+        if (t < line.at) continue;
+        if (line.type) {
+          const typed = M.typed(line.text, t, line.at, line.cps || 30), typing = typed.length < line.text.length;
+          out += `<span class="p">${esc(line.prompt ?? prompt)}</span><span class="k">${esc(typed)}</span>${typing ? '<span class="cursor"></span>' : ''}\n`;
+        } else {
+          const e = M.enter(t, line.at, .35, 6), hl = line.hl !== undefined && t >= line.hl && (k === state.step || line.keep);
+          out += `<span class="${line.cls || ''} ${hl ? 'hl' : ''}" style="${e.style};display:inline-block">${esc(line.text)}</span>\n`;
+        }
+      }
+    });
+    return `<div class="sc-center"><div class="mock" data-qa-text="terminal"><div class="mock-bar"><i></i><i></i><i></i><span>${esc(title)}</span><em>${esc(badge)}</em></div><pre>${out}</pre></div></div>`;
+  }
+  // App/screen mock: a device-like card with a title bar. `body` is HTML built from .app-* classes.
+  function app({ title, body, badge = 'simulação', note = '' }) {
+    return `<div class="sc-center"><div class="mock-app" data-qa-text="app"><div class="mock-app-bar"><b>${esc(title)}</b><em>${esc(badge)}</em></div><div class="mock-app-body">${body}</div></div>${note ? `<p class="sc-note">${esc(note)}</p>` : ''}</div>`;
+  }
+
+  // Practice screen with choice cards. Continuar stays disabled until an answer exists;
+  // the second step ("Conferir") reveals feedback specific to the chosen answer.
+  function quiz({ id, kicker = '', title, question, hint = '', options, correct, feedback, sources, lang = 'pt-BR' }) {
+    const T = { 'pt-BR': ['Escolha uma resposta', 'Conferir', 'Escolha uma resposta abaixo.', 'Boa. Agora confira.', 'Isso. Siga quando quiser.', 'Leia a explicação: ela mostra o que muda o resultado.', 'Resposta'], en: ['Choose an answer', 'Check', 'Choose an answer below.', 'Good. Now check it.', 'Right. Continue when ready.', 'Read the explanation: it shows what changes the result.', 'Answer'], es: ['Elige una respuesta', 'Comprobar', 'Elige una respuesta abajo.', 'Bien. Ahora compruébalo.', 'Correcto. Sigue cuando quieras.', 'Lee la explicación: muestra qué cambia el resultado.', 'Respuesta'] }[lang] || [];
+    for (const o of options) if (!feedback[o.value]) throw new Error(`Quiz ${id}: feedback missing for ${o.value}`);
+    return {
+      // The default (no answer) cannot reach the feedback step, so it is not a capture scenario.
+      id, kind: 'pratica', kicker, title, sources, initialInputs: { a: '' }, auditDefault: false,
+      controls: [{ key: 'a', type: 'choice', label: T[6], options }],
+      auditCases: [{ id: 'certa', inputs: { a: correct } }, { id: 'errada', inputs: { a: options.find(o => o.value !== correct).value } }],
+      ready: s => s.step > 0 || s.inputs.a !== '', waitLabel: T[0],
+      steps: [{ id: 'pergunta', label: '', duration: .6 }, { id: 'resposta', label: '', duration: .6, cta: T[1] }],
+      render({ state, time }) {
+        const a = state.inputs.a, e = M.enter(state.step === 0 ? time : 9, 0, .5), f = M.enter(state.step === 1 ? time : 0, .05, .5);
+        // The longest feedback is laid out invisibly before the answer, so nothing moves when it appears.
+        const longest = Object.values(feedback).reduce((x, y) => y.length > x.length ? y : x, '');
+        const fb = state.step === 1 && a ? `<p class="sc-feedback ${a === correct ? '' : 'wrong'}" style="${f.style}" data-qa-text="feedback">${esc(feedback[a])}</p>` : `<p class="sc-feedback" style="visibility:hidden" aria-hidden="true">${esc(longest)}</p>`;
+        return { html: `<div class="sc-center"><div class="sc-question" style="${e.style}"><p class="sc-say" data-qa-text="pergunta">${esc(question)}</p>${hint ? `<p class="sc-sub" data-qa-text="dica">${esc(hint)}</p>` : ''}${fb}</div></div>`, caption: state.step === 0 || !a ? (a ? T[3] : T[2]) : a === correct ? T[4] : T[5] };
+      }
+    };
+  }
+  // Summary cards: [{icon, text, sub}], entering one after another.
+  function cards(items, time) {
+    return `<div class="sc-cards">${items.map((c, n) => `<div class="sc-card" style="${M.enter(time, .1 + n * .18, .55).style}" data-qa-text="card${n}"><b aria-hidden="true">${c.icon || ''}</b><p>${c.text}</p>${c.sub ? `<span>${c.sub}</span>` : ''}</div>`).join('')}</div>`;
+  }
+  // Deterministic SVG box with automatic data-qa-text and auto-fit font size so text never overflows.
+  function box(x, y, w, h, txt, cls = '', sub = '') {
+    const id = `${Math.round(x)}-${Math.round(y)}`;
+    const s = String(txt || '');
+    const maxW = Math.max(40, w - 28);
+    const fs = Math.min(24, Math.max(13, Math.floor(maxW / Math.max(1, s.length * 0.62))));
+    return `<rect class="wbox ${cls}" x="${x}" y="${y}" width="${w}" height="${h}" rx="14"/><text class="wtxt" x="${x + w / 2}" y="${y + h / 2}" style="font-size:${fs}px" data-qa-text="b-${id}">${esc(s)}</text>${sub ? `<text class="wsub" x="${x + w / 2}" y="${y + h + 21}" data-qa-text="s-${id}">${esc(sub)}</text>` : ''}`;
+  }
+  // Stacked comparison visual (2–3 rows) for split.visual, spaced to avoid clipping.
+  function compare(rows, time = 9) {
+    const stepY = rows.length <= 2 ? 96 : 86, h = rows.length <= 2 ? 205 : 265;
+    const e = M.enter(time, .08, .45);
+    const body = rows.map((r, i) => box(15, 16 + i * stepY, 350, 52, r.txt, r.cls || '', r.sub || '')).join('');
+    return `<svg viewBox="0 0 380 ${h}" role="img"><g ${rise(e)}>${body}</g></svg>`;
+  }
+  // Compact full-topic cheatsheet grid for the final summary screen: [{n, t, p, ex}].
+  function cheatsheet(items, time = 9) {
+    const step = Math.min(.06, .45 / Math.max(1, items.length));
+    return `<div class="sc-cheatsheet">${items.map((it, i) => {
+      const e = M.enter(time, .04 + i * step, .35);
+      return `<div class="sc-cs-item" style="${e.style}" data-qa-text="cs-${i}"><div class="sc-cs-head"><strong>${esc(it.n)}</strong>${it.t ? `<em>${esc(it.t)}</em>` : ''}</div><p>${esc(it.p)}</p>${it.ex ? `<code>${esc(it.ex)}</code>` : ''}</div>`;
+    }).join('')}</div>`;
+  }
+  // Step-by-step worked problem (Math / Exact sciences): reveals one reasoning/calculation step per slide step.
+  function walkthrough({ problem, rows, state, time, badge = '' }) {
+    const shown = rows.slice(0, state.step + 1);
+    const list = shown.map((r, i) => {
+      const isNow = i === state.step;
+      const e = isNow ? M.enter(time, .05, .4) : { style: '' };
+      return `<div class="sc-step ${isNow ? 'now' : 'done'}" style="${e.style}" data-qa-text="ws-${i}"><span class="sc-step-n">${i + 1}</span><div class="sc-step-body">${r.calc ? `<code class="sc-calc">${esc(r.calc)}</code>` : ''}<p>${esc(r.text)}</p></div></div>`;
+    }).join('');
+    return `<div class="sc-walk"><div class="sc-prob" data-qa-text="prob">${badge ? `<em class="sc-prob-b">${esc(badge)}</em>` : ''}<p>${esc(problem)}</p></div><div class="sc-steps">${list}</div></div>`;
+  }
+  // Lightweight zero-dep syntax highlighter (SQL / JS / Python) — zero extra tokens per lesson.
+  function highlight(src) {
+    const tokens = [];
+    const put = (cls, raw) => { tokens.push(`<span class="${cls}">${esc(raw)}</span>`); return `\x00${tokens.length - 1}\x00`; };
+    let out = String(src || '')
+      .replace(/(--[^\n]*|\/\/[^\n]*)/g, m => put('hl-com', m))
+      .replace(/('(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*")/g, m => put('hl-str', m));
+    out = esc(out)
+      .replace(/\b(SELECT|FROM|WHERE|CREATE|TABLE|PRIMARY|KEY|FOREIGN|REFERENCES|NOT|NULL|UNIQUE|DEFAULT|INSERT|INTO|VALUES|UPDATE|SET|DELETE|INNER|LEFT|RIGHT|FULL|OUTER|JOIN|ON|AND|OR|LIKE|ILIKE|IS|IN|BETWEEN|ORDER|GROUP|BY|HAVING|LIMIT|AS|DISTINCT|COUNT|SUM|AVG|MIN|MAX|CASE|WHEN|THEN|ELSE|END|FUNCTION|CONST|LET|VAR|RETURN|IF|FOR|WHILE|DEF|CLASS|IMPORT|ASYNC|AWAIT)\b/gi, '<span class="hl-kw">$1</span>')
+      .replace(/\b(INT|INTEGER|BIGINT|SMALLINT|VARCHAR|CHAR|TEXT|DECIMAL|NUMERIC|FLOAT|DOUBLE|DATE|TIMESTAMP|BOOLEAN|BOOL|TRUE|FALSE)\b/gi, '<span class="hl-ty">$1</span>')
+      .replace(/\b(\d+(?:\.\d+)?)\b/g, '<span class="hl-num">$1</span>');
+    return out.replace(/\x00(\d+)\x00/g, (_, i) => tokens[Number(i)]);
+  }
+  function code(src, title = 'código', badge = 'SQL') {
+    return `<div class="mock" data-qa-text="code"><div class="mock-bar"><i></i><i></i><i></i><span>${esc(title)}</span><em>${esc(badge)}</em></div><pre style="min-height:auto;padding:16px 18px">${highlight(src)}</pre></div>`;
+  }
+  // Fill-in-the-blank code/SQL practice slide: learner types the missing clause/code and checks with causal feedback.
+  function codeFill({ id, kicker = 'Sua vez', title, prompt, before = '', after = '', placeholder = 'Digite o trecho...', accept = [], caseInsensitive = true, hint = '', okFeedback, badFeedback, sources, lang = 'pt-BR' }) {
+    const norm = s => {
+      const t = String(s || '').trim().replace(/\s+/g, ' ');
+      return caseInsensitive ? t.toLowerCase() : t;
+    };
+    const valid = accept.map(norm);
+    const sample = accept[0] || '';
+    return {
+      id, kind: 'pratica', kicker, title, sources, initialInputs: { code: '' }, auditDefault: false,
+      controls: [{ key: 'code', type: 'text', label: 'Código', placeholder }],
+      auditCases: [{ id: 'certa', inputs: { code: sample } }, { id: 'errada', inputs: { code: '???' } }],
+      ready: s => s.step > 0 || norm(s.inputs.code) !== '', waitLabel: 'Digite o trecho para conferir',
+      steps: [{ id: 'digitar', label: '', duration: .5 }, { id: 'conferir', label: '', duration: .5, cta: 'Conferir' }],
+      render({ state, time }) {
+        const val = state.inputs.code || '', ok = valid.includes(norm(val));
+        const e = M.enter(state.step === 0 ? time : 9, 0, .4), f = M.enter(state.step === 1 ? time : 0, .05, .4);
+        const slot = `<span class="code-slot ${state.step === 1 ? (ok ? 'ok' : 'bad') : ''}">${esc(val || '________')}</span>`;
+        const fbMsg = ok ? okFeedback : `${badFeedback} Resposta esperada: ${sample}`;
+        const fb = state.step === 1
+          ? `<p class="sc-feedback ${ok ? '' : 'wrong'}" style="${f.style}" data-qa-text="feedback">${esc(fbMsg)}</p>`
+          : `<p class="sc-feedback" style="visibility:hidden" aria-hidden="true">${esc(fbMsg)}</p>`;
+        return {
+          html: `<div class="sc-center"><div class="sc-codefill" style="${e.style}"><p class="sc-sub" style="margin:0 0 10px;color:var(--ink);font-weight:600" data-qa-text="prompt">${esc(prompt)}</p><div class="mock" data-qa-text="code"><div class="mock-bar"><i></i><i></i><i></i><span>complete o código</span><em>prática</em></div><pre style="min-height:auto;padding:16px 20px">${highlight(before)}${slot}${highlight(after)}</pre></div>${hint ? `<p class="sc-sub" style="margin-top:8px" data-qa-text="dica">${esc(hint)}</p>` : ''}${fb}</div></div>`,
+          caption: state.step === 0 ? (val.trim() ? 'Pronto. Clique em Conferir para testar seu código.' : 'Digite o trecho que falta no campo abaixo.') : ok ? 'Certo! Siga quando quiser.' : 'Compare seu trecho com a resposta esperada e entenda o porquê.'
+        };
+      }
+    };
+  }
+  global.LessonKit = Object.freeze({ op, rise, diagram, split, hero, terminal, app, quiz, cards, box, compare, cheatsheet, walkthrough, highlight, code, codeFill });
+})(window);
+
+</script>
+  <script>
+/* Guided lesson player. Inline with pack.mjs for a self-contained lesson.
+   The learner sees one primary action (Continuar) and one narration line; the
+   capture tools drive the same state through seek/nextStep/play. */
+(function (global) {
+  'use strict';
+  const clone = value => structuredClone(value);
+  const UI = {
+    'pt-BR': { next: 'Continuar', finish: 'Fim da aula', back: 'Voltar', replay: 'Rever animação', sources: 'Fontes', close: 'Fechar', answer: 'Escolha uma resposta', index: 'Progresso da aula', slide: 'Tela', keys: 'ou use → e ←', failed: 'Não foi possível preparar a aula', none: 'Esta tela não depende de fonte externa.' },
+    en: { next: 'Continue', finish: 'End of lesson', back: 'Back', replay: 'Replay animation', sources: 'Sources', close: 'Close', answer: 'Choose an answer', index: 'Lesson progress', slide: 'Screen', keys: 'or use → and ←', failed: 'The lesson could not be prepared', none: 'This screen does not rely on an external source.' },
+    es: { next: 'Continuar', finish: 'Fin de la clase', back: 'Volver', replay: 'Repetir animación', sources: 'Fuentes', close: 'Cerrar', answer: 'Elige una respuesta', index: 'Progreso de la clase', slide: 'Pantalla', keys: 'o usa → y ←', failed: 'No se pudo preparar la clase', none: 'Esta pantalla no depende de una fuente externa.' }
+  };
+  function create({ root, title, slides, sources = [], lang = 'pt-BR', resources = [] }) {
+    root = typeof root === 'string' ? document.querySelector(root) : root;
+    if (!root || !slides?.length) throw new Error('A mount element and slides are required');
+    const t = UI[lang] || UI['pt-BR'];
+    const ids = new Set();
+    slides.forEach(slide => {
+      if (!slide.id || ids.has(slide.id)) throw new Error('Slide IDs must be unique');
+      ids.add(slide.id);
+      if (typeof slide.render !== 'function' || !slide.steps?.length) throw new Error(`Invalid scene ${slide.id}`);
+      const steps = new Set();
+      slide.steps.forEach(step => {
+        if (!step.id || steps.has(step.id) || !Number.isFinite(step.duration) || step.duration < 0) throw new Error(`Invalid step in ${slide.id}`);
+        steps.add(step.id);
+      });
+      for (const id of slide.sources || []) if (!sources.some(s => s.id === id)) throw new Error(`Unknown source ${id} in ${slide.id}`);
+    });
+    const esc = global.LessonMotion.escape;
+    const $ = role => root.querySelector(`[data-player="${role}"]`);
+    let state = { slide: 0, step: 0, time: 0, inputs: {} };
+    let playing = false, sequence = false, clock = 0, raf = 0, renderedSlide = -1;
+    const drafts = new Map();
+    const media = matchMedia('(prefers-reduced-motion: reduce)');
+    root.innerHTML = `<div class="lp" data-kind="">
+<header class="lp-top"><p class="lp-course">${esc(title)}</p><nav class="lp-progress" data-player="index" aria-label="${t.index}"></nav><button class="lp-ghost" data-command="sources" aria-expanded="false">${t.sources}</button></header>
+<main class="lp-stage"><div class="lp-head"><p class="lp-kicker" data-player="chapter"></p><h1 data-player="title" data-qa-text="lesson-title"></h1></div>
+<section class="lp-scene" data-player="scene" data-qa-boundary="scene" aria-live="off"></section>
+<section class="lp-inputs" data-player="inputs"></section></main>
+<footer class="lp-bar"><button class="lp-ghost lp-back" data-command="back">← ${t.back}</button>
+<div class="lp-narration"><p data-player="caption" aria-live="polite"></p><div class="lp-dots" data-player="steps" aria-hidden="true"></div></div>
+<button class="lp-ghost lp-replay" data-command="replay" aria-label="${t.replay}" title="${t.replay}">↺</button>
+<div class="lp-go"><button class="lp-primary" data-command="continue" data-player="continue"></button><span class="lp-keys">${t.keys}</span></div></footer>
+<aside class="lp-drawer" data-player="drawer" hidden><div class="lp-drawer-head"><h2>${t.sources}</h2><button class="lp-ghost" data-command="sources">${t.close}</button></div><div data-player="sources"></div></aside></div>`;
+    $('index').innerHTML = slides.map((s, i) => `<button data-slide="${i}" aria-label="${t.slide} ${i + 1}: ${esc(s.title)}"><span></span></button>`).join('');
+    function defaults(i) { return clone(slides[i].initialInputs || {}); }
+    function normalize(i, inputs) {
+      const result = { ...defaults(i), ...clone(inputs) };
+      for (const control of slides[i].controls || []) {
+        const key = control.key;
+        if (control.type === 'range' || control.type === 'number') {
+          const value = Number(result[key]);
+          if (!Number.isFinite(value)) throw new Error(`Invalid numeric input ${key}`);
+          result[key] = Math.max(control.min, Math.min(control.max, value));
+        }
+        if (control.options && !control.options.some(o => String(o.value) === String(result[key])) && result[key] !== '') throw new Error(`Invalid option ${key}`);
+      }
+      return result;
+    }
+    function getState() { return clone(state); }
+    function duration() { return slides[state.slide].steps[state.step].duration; }
+    const lastStep = () => state.step === slides[state.slide].steps.length - 1;
+    const lastSlide = () => state.slide === slides.length - 1;
+    // A practice step may hold the learner until an answer exists: slide.ready(state) === false.
+    const blocked = () => !playing && slides[state.slide].ready?.(getState()) === false;
+    function pause() {
+      playing = false; cancelAnimationFrame(raf);
+      $('caption')?.setAttribute('aria-live', 'polite');
+      if ($('continue')) updateBar();
+    }
+    function updateBar() {
+      const slide = slides[state.slide], step = slide.steps[state.step];
+      const go = $('continue'), wait = blocked();
+      go.disabled = wait || (!playing && lastStep() && lastSlide());
+      const following = lastStep() ? null : slide.steps[state.step + 1];
+      go.textContent = wait ? (slide.waitLabel || t.answer) : !playing && !following && lastSlide() ? t.finish : `${(!playing && following?.cta) || t.next} →`;
+      root.querySelector('[data-command="back"]').disabled = state.slide === 0 && state.step === 0;
+      root.querySelector('[data-command="replay"]').hidden = !(step.duration > 0);
+    }
+    function render() {
+      const slide = slides[state.slide], step = slide.steps[state.step];
+      const context = { state: getState(), slide, step, time: state.time, progress: step.duration ? Math.min(1, state.time / step.duration) : 1, motion: global.LessonMotion };
+      const output = slide.render(context);
+      // Rebuilding the scene would reset a scrollable diagram to 0 on every frame; keep the learner's position.
+      const scrolled = renderedSlide === state.slide ? [...$('scene').querySelectorAll('[data-qa-scroll]')].map(e => [e.scrollLeft, e.scrollTop]) : [];
+      $('scene').innerHTML = typeof output === 'string' ? output : output.html;
+      $('scene').querySelectorAll('[data-qa-scroll]').forEach((e, i) => { if (scrolled[i]) [e.scrollLeft, e.scrollTop] = scrolled[i]; });
+      renderedSlide = state.slide;
+      const caption = typeof output === 'string' ? step.label : output.caption ?? step.label;
+      // Do not announce animated numeric changes dozens of times per second.
+      if ($('caption').textContent !== caption) $('caption').textContent = caption;
+      $('steps').innerHTML = slide.steps.length > 1 ? slide.steps.map((_, i) => `<i class="${i < state.step ? 'done' : i === state.step ? 'now' : ''}"></i>`).join('') : '';
+      root.querySelectorAll('[data-output]').forEach(o => { const c = (slide.controls || []).find(c => c.key === o.dataset.output); o.textContent = c.format ? c.format(state.inputs[c.key]) : `${state.inputs[c.key]}${c.unit || ''}`; });
+      root.querySelectorAll('[data-choice]').forEach(b => b.setAttribute('aria-pressed', String(String(state.inputs[b.dataset.choice]) === b.dataset.value)));
+      updateBar();
+    }
+    function mountInputs() {
+      const controls = slides[state.slide].controls || [];
+      $('inputs').hidden = !controls.length;
+      $('inputs').innerHTML = controls.map(c => {
+        const id = `input-${state.slide}-${c.key}`, value = state.inputs[c.key];
+        if (c.type === 'choice') return `<div class="lp-choices" role="group" aria-label="${esc(c.label)}"><span class="lp-label">${esc(c.label)}</span>${c.options.map(o => `<button class="lp-choice" data-choice="${esc(c.key)}" data-value="${esc(o.value)}" aria-pressed="false">${esc(o.label)}</button>`).join('')}</div>`;
+        if (c.type === 'select') return `<label class="lp-label" for="${id}">${esc(c.label)}</label><select id="${id}" data-input="${esc(c.key)}">${c.options.map(o => `<option value="${esc(o.value)}" ${String(value) === String(o.value) ? 'selected' : ''}>${esc(o.label)}</option>`).join('')}</select>`;
+        if (c.type === 'textarea') return `<label class="lp-label" for="${id}">${esc(c.label)}</label><textarea id="${id}" data-input="${esc(c.key)}">${esc(value)}</textarea>`;
+        if (c.type === 'text') return `<label class="lp-label" for="${id}">${esc(c.label)}</label><input id="${id}" class="lp-text" data-input="${esc(c.key)}" type="text" autocomplete="off" spellcheck="false" placeholder="${esc(c.placeholder || '')}" value="${esc(value)}">`;
+        const output = c.type === 'range' ? `<output for="${id}" class="lp-value" data-output="${esc(c.key)}"></output>` : '';
+        return `<label class="lp-label" for="${id}">${esc(c.label)}</label><input id="${id}" data-input="${esc(c.key)}" type="${c.type === 'range' ? 'range' : 'number'}" min="${c.min}" max="${c.max}" step="${c.step || 1}" value="${esc(value)}">${output}`;
+      }).join('');
+    }
+    function mountSources() {
+      const own = slides[state.slide].sources || [];
+      const item = s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>${s.note ? `<p>${esc(s.note)}</p>` : ''}</li>`;
+      $('sources').innerHTML = `<h3>${esc(slides[state.slide].title)}</h3>${own.length ? `<ul>${sources.filter(s => own.includes(s.id)).map(item).join('')}</ul>` : `<p>${t.none}</p>`}${sources.length ? `<h3>${t.sources}</h3><ul>${sources.map(item).join('')}</ul>` : ''}`;
+    }
+    function mountSlide() {
+      const slide = slides[state.slide];
+      root.querySelector('.lp').dataset.kind = slide.kind || '';
+      root.querySelector('.lp').dataset.layout = slide.layout || 'stage';
+      $('title').textContent = slide.title;
+      $('chapter').textContent = slide.kicker || slide.chapter || '';
+      $('index').querySelectorAll('button').forEach((b, i) => { b.className = i < state.slide ? 'done' : ''; i === state.slide ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'); });
+      mountInputs(); mountSources();
+    }
+    function seek(query = {}) {
+      pause();
+      const i = query.slide ?? 0;
+      if (!Number.isInteger(i) || i < 0 || i >= slides.length) throw new Error('Slide index out of range');
+      const k = query.step ?? 0;
+      if (!Number.isInteger(k) || k < 0 || k >= slides[i].steps.length) throw new Error('Step index out of range');
+      const time = query.time ?? slides[i].steps[k].duration;
+      if (!Number.isFinite(time) || time < 0) throw new Error('Invalid local time');
+      state = { slide: i, step: k, time: Math.min(time, slides[i].steps[k].duration), inputs: normalize(i, query.inputs || {}) };
+      mountSlide(); render();
+      return getState();
+    }
+    function updateInputs(patch) {
+      pause(); state.inputs = normalize(state.slide, { ...state.inputs, ...patch });
+      render(); return getState();
+    }
+    function tick(now) {
+      if (!playing) return;
+      state.time = Math.min(duration(), (now - clock) / 1000);
+      render();
+      if (state.time >= duration()) {
+        if (sequence && !lastStep()) { state.step++; state.time = 0; clock = now; }
+        else { pause(); return; }
+      }
+      raf = requestAnimationFrame(tick);
+    }
+    function start(wholeScene) {
+      sequence = wholeScene;
+      if (media.matches || duration() === 0) { state.time = duration(); pause(); render(); return; }
+      playing = true; $('caption').setAttribute('aria-live', 'off');
+      clock = performance.now() - state.time * 1000;
+      raf = requestAnimationFrame(tick);
+    }
+    function nextStep({ animate = true } = {}) {
+      pause();
+      if (lastStep()) return getState();
+      state.step++; state.time = animate && !media.matches ? 0 : duration();
+      render();
+      if (animate && !media.matches) start(false);
+      return getState();
+    }
+    function previousStep() { pause(); state.step = Math.max(0, state.step - 1); state.time = duration(); render(); return getState(); }
+    function reset() { pause(); state.step = 0; state.time = 0; render(); start(false); return getState(); }
+    function play() {
+      pause();
+      if (state.time >= duration()) {
+        if (lastStep()) { state.step = 0; state.time = 0; }
+        else { state.step++; state.time = 0; }
+      }
+      start(true);
+    }
+    function replay() { pause(); state.time = 0; render(); start(false); }
+    function goToSlide(i, { atEnd = false } = {}) {
+      i = Math.max(0, Math.min(slides.length - 1, i));
+      drafts.set(state.slide, state.inputs);
+      const step = atEnd ? slides[i].steps.length - 1 : 0;
+      seek({ slide: i, step, time: atEnd ? undefined : 0, inputs: drafts.get(i) || {} });
+      if (!atEnd) start(false); // entering a screen plays its first step, then waits
+    }
+    // The single forward action: finish a running step, else advance a step, else the next screen.
+    function proceed() {
+      if (playing) { pause(); state.time = duration(); render(); return getState(); }
+      if (blocked()) return getState();
+      if (!lastStep()) return nextStep();
+      if (!lastSlide()) goToSlide(state.slide + 1);
+      return getState();
+    }
+    function back() {
+      if (playing || state.step > 0) return previousStep();
+      if (state.slide > 0) goToSlide(state.slide - 1, { atEnd: true });
+      return getState();
+    }
+    function toggleSources(force) {
+      const drawer = $('drawer'), open = force ?? drawer.hidden;
+      drawer.hidden = !open;
+      root.querySelectorAll('[data-command="sources"]')[0].setAttribute('aria-expanded', String(open));
+    }
+    const commands = { continue: proceed, back, replay, sources: () => toggleSources(), nextStep, previousStep, reset, play, pause, previousSlide: () => goToSlide(state.slide - 1), nextSlide: () => goToSlide(state.slide + 1) };
+    root.addEventListener('click', event => {
+      const button = event.target.closest('button');
+      if (!button || !root.contains(button) || button.disabled) return;
+      if (button.dataset.slide !== undefined) goToSlide(Number(button.dataset.slide));
+      else if (button.dataset.choice) updateInputs({ [button.dataset.choice]: button.dataset.value });
+      else if (commands[button.dataset.command]) commands[button.dataset.command]();
+    });
+    root.addEventListener('input', event => {
+      const key = event.target.dataset.input;
+      if (key) updateInputs({ [key]: event.target.type === 'range' || event.target.type === 'number' ? Number(event.target.value) : event.target.value });
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !$('drawer').hidden) { toggleSources(false); return; }
+      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || document.querySelector('dialog[open]') || event.target.closest('input,textarea,select,[contenteditable="true"]')) return;
+      const action = { ArrowRight: proceed, ArrowLeft: back, PageDown: proceed, PageUp: back }[event.key];
+      if (action) { event.preventDefault(); action(); }
+      if (event.code === 'Space' && !event.target.closest('button,a,summary')) { event.preventDefault(); proceed(); }
+    });
+    const api = {
+      ready: false, seek, getState, updateInputs, nextStep, previousStep, reset, play, pause, replay, proceed, back,
+      get playing() { return playing; },
+      getManifest: () => ({ title, lang, sources: clone(sources), slides: slides.map(s => ({ id: s.id, kind: s.kind || '', kicker: s.kicker || s.chapter || '', title: s.title, sources: clone(s.sources || []), auditDefault: s.auditDefault !== false, steps: s.steps.map(step => ({ ...step })), initialInputs: clone(s.initialInputs || {}), auditCases: clone(s.auditCases || []) })) }),
+      getCaptureRoot: () => $('scene')
+    };
+    api.readyPromise = Promise.all([
+      document.fonts.ready,
+      ...resources.map(src => new Promise((resolve, reject) => { const image = new Image(); image.onload = resolve; image.onerror = () => reject(new Error(`Asset failed: ${src.slice(0, 100)}`)); image.src = src; }))
+    ]).then(() => { seek({ slide: 0, step: 0, time: 0 }); start(false); api.ready = true; return api; }).catch(error => { api.error = error.message; $('scene').textContent = `${t.failed}: ${error.message}`; throw error; });
+    return api;
+  }
+  global.LessonPlayer = Object.freeze({ create });
+})(window);
+
+</script>
+  <script>
+    const M = LessonMotion, K = LessonKit;
+
+    const SOURCES = [
+      { id: 'ms-excel', title: 'Microsoft Support — Atalhos de teclado no Excel (PT-BR)', url: 'https://support.microsoft.com/pt-br/office/atalhos-de-teclado-no-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f', note: 'Lista oficial de atalhos de navegação, seleção, edição, formatação e diferenças no Excel em Português.' }
+    ];
+
+    // 1. Abertura
+    const s01 = {
+      id: 'abertura', kind: 'abertura', kicker: 'Excel na prática',
+      title: 'Como dominar o Excel sem tirar a mão do teclado?',
+      steps: [{ id: 's0', label: '', duration: 0.8 }, { id: 's1', label: '', duration: 0.7 }],
+      render({ state, time }) {
+        const e1 = M.enter(time, 0.08, 0.45), e2 = state.step === 1 ? M.enter(time, 0.05, 0.4) : { opacity: 0, y: 8 };
+        const body = `<g ${K.rise(e1)}>
+          ${K.box(20, 56, 195, 64, 'Ctrl + Setas', 'accent', 'navegar')}
+          ${K.box(235, 56, 195, 64, 'F2  ·  F4', 'warm', 'editar e travar $')}
+          ${K.box(450, 56, 200, 64, 'Alt + =  ·  Ctrl+Shift+L', 'ok', 'somar e filtrar')}
+        </g><g ${K.rise(e2)}>
+          <text class="wtag" x="335" y="176" data-qa-text="ab-t">~20 atalhos resolvem 90% do trabalho real e das questões de prova</text>
+        </g>`;
+        return {
+          html: K.diagram(body, { w: 670, h: 196 }),
+          caption: state.step === 0 ? 'Navegar, selecionar 500 linhas, travar fórmulas e filtrar leva 1 segundo no teclado.' : 'E você ainda evita as pegadinhas clássicas entre Excel em Português e Inglês.'
+        };
+      }
+    };
+
+    // 2. Mock — Planilha vendas_2026.xlsx
+    const s02 = {
+      id: 'mock-planilha', kind: 'mock', kicker: 'Caso real',
+      title: 'A planilha de vendas que vamos operar hoje',
+      sources: ['ms-excel'],
+      steps: [{ id: 'ver', label: '', duration: 0.7 }, { id: 'atalhos', label: '', duration: 0.8 }],
+      render({ state }) {
+        const show = state.step === 1;
+        const html = `<div class="sc-center">
+          <div class="xl-bar" data-qa-text="xb">vendas_2026.xlsx · A1:D500</div>
+          <table class="xl-tbl" data-qa-text="xt">
+            <thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+            <tbody>
+              <tr><td class="rn">1</td><td><b>Produto</b></td><td><b>Categoria</b></td><td><b>Valor</b></td><td><b>Data</b></td></tr>
+              <tr><td class="rn">2</td><td class="${show ? 'cur' : ''}">Teclado</td><td>Periféricos</td><td>250,00</td><td>05/12/2026</td></tr>
+              <tr><td class="rn">3</td><td>Monitor</td><td>Telas</td><td>1.200,00</td><td>06/12/2026</td></tr>
+              <tr><td class="rn">…</td><td>(mais 497 linhas)</td><td>…</td><td>…</td><td>…</td></tr>
+            </tbody>
+          </table>
+          ${show ? '<p class="sc-feedback" style="margin-top:12px;max-width:740px" data-qa-text="xf">No mouse: rolar 500 linhas. No teclado: Ctrl + Shift + ↓ seleciona tudo em 0,5 segundo.</p>' : ''}
+        </div>`;
+        return {
+          html,
+          caption: show ? 'Todos os atalhos desta aula vão agir sobre este tipo de tabela real.' : 'Imagine precisar selecionar, formatar, filtrar e somar 500 linhas de vendas.'
+        };
+      }
+    };
+
+    // 3. Explicar — Navegação instantânea
+    const s03 = {
+      id: 'explicar-navegacao', kind: 'explicar', kicker: 'Navegação',
+      title: 'Pule pela planilha inteira sem tocar no mouse',
+      sources: ['ms-excel'],
+      steps: [{ id: 's0', label: '', duration: 0.8 }],
+      render({ time }) {
+        return {
+          html: K.split({
+            say: '<span class="sc-term">Ctrl + Setas</span> salta direto para a borda da tabela preenchida.',
+            points: [
+              { lead: 'Ctrl + ↑ ↓ ← →:', text: 'pula para a primeira ou última célula preenchida naquela direção (para antes de célula vazia).', ex: 'Ctrl + ↓ vai da linha 2 direto para a 500' },
+              { lead: 'Ctrl + Home / Ctrl + End:', text: 'Home volta para A1; End vai para a última célula usada da planilha.' },
+              { lead: 'Ctrl + PageUp / PageDown:', text: 'alterna entre as abas (planilhas) da pasta de trabalho sem clicar.', warn: true }
+            ],
+            visual: K.compare([
+              { txt: 'Ctrl + Setas → borda do bloco', cls: 'accent', sub: 'salta centenas de linhas' },
+              { txt: 'Ctrl + Home → volta para A1', cls: 'ok', sub: 'início da planilha' },
+              { txt: 'Ctrl + PgUp / PgDn → abas', cls: 'warm', sub: 'troca de planilha' }
+            ], time)
+          }),
+          caption: 'Atenção: se houver uma célula vazia no meio da coluna, Ctrl + ↓ para logo antes dela.'
+        };
+      }
+    };
+
+    // 4. Mecanismo 1 — Simulador de Navegação e Seleção
+    const s04 = {
+      id: 'mec-navegacao', kind: 'diagrama', kicker: 'Simulador',
+      title: 'Clique no atalho e veja a seleção na grade',
+      sources: ['ms-excel'],
+      initialInputs: { cmd: 'base' },
+      controls: [{
+        key: 'cmd', type: 'choice', label: 'Atalho (partindo de A1)',
+        options: [
+          { value: 'base', label: 'Início (A1)' },
+          { value: 'cdown', label: 'Ctrl + ↓' },
+          { value: 'cright', label: 'Ctrl + →' },
+          { value: 'csdown', label: 'Ctrl + Shift + ↓' },
+          { value: 'cspace', label: 'Ctrl + Espaço' }
+        ]
+      }],
+      auditCases: [{ id: 'b', inputs: { cmd: 'base' } }, { id: 's', inputs: { cmd: 'csdown' } }],
+      steps: [{ id: 'ver', label: '', duration: 0.5 }],
+      render({ state }) {
+        const c = state.inputs.cmd;
+        const cls = (r, col) => {
+          if (c === 'base') return r === 1 && col === 1 ? 'cur' : '';
+          if (c === 'cdown') return r === 4 && col === 1 ? 'cur' : '';
+          if (c === 'cright') return r === 1 && col === 3 ? 'cur' : '';
+          if (c === 'csdown') return col === 1 ? (r === 1 ? 'cur' : 'sel') : '';
+          if (c === 'cspace') return col === 1 ? 'sel' : '';
+          return '';
+        };
+        const desc = {
+          base: 'Cursor parado em A1.',
+          cdown: 'Ctrl + ↓ pulou direto para A4 (última célula preenchida da coluna A).',
+          cright: 'Ctrl + → pulou direto para C1 (última coluna preenchida da linha 1).',
+          csdown: 'Ctrl + Shift + ↓ selecionou todo o bloco preenchido de A1 até A4.',
+          cspace: 'Ctrl + Espaço selecionou a coluna A inteira (até a linha 1.048.576).'
+        }[c];
+        const html = `<div class="sc-center">
+          <div class="xl-bar" data-qa-text="nb">${M.escape(desc)}</div>
+          <table class="xl-tbl" data-qa-text="nt">
+            <thead><tr><th></th><th>A</th><th>B</th><th>C</th></tr></thead>
+            <tbody>
+              <tr><td class="rn">1</td><td class="${cls(1,1)}">Produto</td><td class="${cls(1,2)}">Valor</td><td class="${cls(1,3)}">Qtd</td></tr>
+              <tr><td class="rn">2</td><td class="${cls(2,1)}">Teclado</td><td class="${cls(2,2)}">250</td><td class="${cls(2,3)}">10</td></tr>
+              <tr><td class="rn">3</td><td class="${cls(3,1)}">Mouse</td><td class="${cls(3,2)}">120</td><td class="${cls(3,3)}">25</td></tr>
+              <tr><td class="rn">4</td><td class="${cls(4,1)}">Monitor</td><td class="${cls(4,2)}">1200</td><td class="${cls(4,3)}">4</td></tr>
+            </tbody>
+          </table>
+        </div>`;
+        return { html, caption: desc };
+      }
+    };
+
+    // 5. Explicar — Seleção em 1 segundo
+    const s05 = {
+      id: 'explicar-selecao', kind: 'explicar', kicker: 'Seleção',
+      title: 'Adicione Shift para selecionar enquanto navega',
+      sources: ['ms-excel'],
+      steps: [{ id: 's0', label: '', duration: 0.8 }],
+      render({ time }) {
+        return {
+          html: K.split({
+            say: 'Regra universal do Excel: <span class="sc-term">Ctrl</span> pula, <span class="sc-term">Shift</span> seleciona.',
+            points: [
+              { lead: 'Ctrl + Shift + Setas:', text: 'seleciona da célula atual até a borda preenchida (perfeito para copiar colunas grandes).' },
+              { lead: 'Ctrl + Espaço / Shift + Espaço:', text: 'Ctrl + Espaço = Coluna inteira (C de Coluna!); Shift + Espaço = Linha inteira.', ex: 'Ctrl+Espaço → Coluna · Shift+Espaço → Linha' },
+              { lead: 'Selecionar tabela inteira:', text: 'Ctrl + T no Excel PT-BR (ou Ctrl + A no Excel em Inglês).', warn: true }
+            ],
+            visual: K.compare([
+              { txt: 'Ctrl + Shift + ↓ → até o fim', cls: 'accent', sub: 'seleciona bloco da coluna' },
+              { txt: 'Ctrl + Espaço → Coluna toda', cls: 'ok', sub: 'macete: C de Coluna' },
+              { txt: 'Shift + Espaço → Linha toda', cls: 'warm', sub: 'seleciona a linha inteira' }
+            ], time)
+          }),
+          caption: 'Macete que nunca falha: Ctrl começa com C de Coluna → Ctrl + Espaço seleciona a Coluna.'
+        };
+      }
+    };
+
+    // 6. Prática 1 — Navegação e Seleção
+    const s06 = K.quiz({
+      id: 'pratica-nav-sel', kicker: 'Sua vez',
+      title: 'Selecione 500 valores sem usar o mouse',
+      question: 'Seu cursor está em C2 (primeiro valor de uma tabela de 500 linhas sem células vazias). Qual atalho seleciona C2:C500 de uma vez?',
+      hint: 'Lembre: Ctrl pula até o fim do bloco; Shift estende a seleção.',
+      correct: 'b',
+      options: [
+        { value: 'a', label: 'Ctrl + ↓' },
+        { value: 'b', label: 'Ctrl + Shift + ↓' },
+        { value: 'c', label: 'Shift + Espaço' }
+      ],
+      feedback: {
+        b: 'Correto: Ctrl pula até C500 e Shift mantém tudo selecionado no caminho (C2:C500).',
+        a: 'Ctrl + ↓ apenas move o cursor até C500 sem selecionar as células do caminho.',
+        c: 'Shift + Espaço seleciona a linha 2 inteira horizontalmente, não a coluna C.'
+      }
+    });
+
+    // 7. Explicar — Edição rápida
+    const s07 = {
+      id: 'explicar-edicao', kind: 'explicar', kicker: 'Edição',
+      title: 'Edite células e fórmulas sem apagar nada por acidente',
+      sources: ['ms-excel'],
+      steps: [{ id: 's0', label: '', duration: 0.8 }],
+      render({ time }) {
+        return {
+          html: K.split({
+            say: '<span class="sc-term">F2</span> abre a célula para edição e mostra as células coloridas da fórmula.',
+            points: [
+              { lead: 'F2:', text: 'entra no modo de edição no fim do texto/fórmula (sem substituir o que estava lá).' },
+              { lead: 'Alt + Enter:', text: 'quebra linha DENTRO da mesma célula (Enter sozinho pula para a célula de baixo).', ex: 'Linha 1 + Alt+Enter + Linha 2' },
+              { lead: 'Ctrl + D / Ctrl + ;:', text: 'Ctrl + D copia a célula de cima para baixo (Down); Ctrl + ; insere a data de hoje fixa.', warn: true }
+            ],
+            visual: K.compare([
+              { txt: 'F2 → editar célula', cls: 'accent', sub: 'mostra referências da fórmula' },
+              { txt: 'Alt + Enter → quebra linha', cls: 'ok', sub: 'dentro da mesma célula' },
+              { txt: 'Ctrl + ; → data de hoje', cls: 'warm', sub: 'Ctrl + Shift + ; → hora atual' }
+            ], time)
+          }),
+          caption: 'Precisa inserir a data de hoje sem que ela mude amanhã? Ctrl + ; grava a data fixa.'
+        };
+      }
+    };
+
+    // 8. Explicar — A tecla F4
+    const s08 = {
+      id: 'explicar-f4', kind: 'explicar', kicker: 'Atalho de ouro',
+      title: 'F4 faz duas mágicas: trava $ na fórmula e repete ações',
+      sources: ['ms-excel'],
+      steps: [{ id: 's0', label: '', duration: 0.8 }],
+      render({ time }) {
+        return {
+          html: K.split({
+            say: 'Dentro da fórmula, <span class="sc-term">F4</span> trava referências com <span class="sc-term">$</span>; fora, repete a última ação.',
+            points: [
+              { lead: 'Dentro de uma fórmula (editando):', text: 'cada toque em F4 gira o cifrão ($) entre absoluta e mista.', ex: 'D1 → $D$1 → D$1 → $D1 → D1' },
+              { lead: 'Fora da fórmula (na planilha):', text: 'repete exatamente a última formatação ou ação (ex.: pintou uma célula de amarelo? Clique em outra e aperte F4!).', warn: true }
+            ],
+            visual: K.compare([
+              { txt: '$D$1 → trava coluna e linha', cls: 'ok', sub: '1 toque em F4 (absoluta)' },
+              { txt: 'D$1 / $D1 → trava só um lado', cls: 'accent', sub: '2 ou 3 toques (mista)' },
+              { txt: 'Fora da fórmula → repete ação', cls: 'warm', sub: 'economiza dezenas de cliques' }
+            ], time)
+          }),
+          caption: 'F4 é disparado o atalho favorito de quem monta planilhas todos os dias.'
+        };
+      }
+    };
+
+    // 9. Mecanismo 2 — Simulador do F4
+    const s09 = {
+      id: 'mec-f4', kind: 'diagrama', kicker: 'Simulador F4',
+      title: 'Aperte F4 sobre D1 na fórmula =C2*D1',
+      sources: ['ms-excel'],
+      initialInputs: { f4: '0' },
+      controls: [{
+        key: 'f4', type: 'choice', label: 'Toques em F4',
+        options: [
+          { value: '0', label: 'Inicial (D1)' },
+          { value: '1', label: '1× F4 ($D$1)' },
+          { value: '2', label: '2× F4 (D$1)' },
+          { value: '3', label: '3× F4 ($D1)' }
+        ]
+      }],
+      auditCases: [{ id: 'f0', inputs: { f4: '0' } }, { id: 'f1', inputs: { f4: '1' } }],
+      steps: [{ id: 'ver', label: '', duration: 0.5 }],
+      render({ state, time }) {
+        const map = {
+          '0': { ref: '=C2*D1', tipo: 'Relativa (livre)', desc: 'Ao arrastar para baixo, D1 vira D2, D3... (quebra taxa fixa!)', cls: 'warm' },
+          '1': { ref: '=C2*$D$1', tipo: 'Absoluta (trava tudo)', desc: 'Coluna D e linha 1 travadas — nunca muda ao arrastar.', cls: 'ok' },
+          '2': { ref: '=C2*D$1', tipo: 'Mista (trava só a linha 1)', desc: 'Arrastando para baixo continua linha 1; para o lado muda coluna.', cls: 'accent' },
+          '3': { ref: '=C2*$D1', tipo: 'Mista (trava só a coluna D)', desc: 'Arrastando para o lado continua coluna D; para baixo muda linha.', cls: 'accent' }
+        };
+        const d = map[state.inputs.f4], e = M.enter(time, 0.04, 0.35);
+        const body = `<g ${K.rise(e)}>
+          ${K.box(160, 26, 300, 68, d.ref, d.cls, d.tipo)}
+          <text class="wtag" x="310" y="152" data-qa-text="f4d">${d.desc}</text>
+        </g>`;
+        return { html: K.diagram(body, { w: 620, h: 175 }), caption: `${d.ref}: ${d.desc}` };
+      }
+    };
+
+    // 10. Prática 2 — F2 vs F4
+    const s10 = K.quiz({
+      id: 'pratica-f2-f4', kicker: 'Sua vez',
+      title: 'F2 ou F4?',
+      question: 'Você acabou de aplicar preenchimento amarelo na célula B5 e quer aplicar a MESMA formatação rapidamente nas células B9, B14 e B20. Qual tecla acelera isso?',
+      hint: 'Uma dessas teclas entra em edição; a outra repete a última ação executada.',
+      correct: 'f4',
+      options: [
+        { value: 'f2', label: 'F2' },
+        { value: 'f4', label: 'F4' },
+        { value: 'altenter', label: 'Alt + Enter' }
+      ],
+      feedback: {
+        f4: 'Correto: fora do modo de edição de fórmula, F4 repete a última ação (como pintar, inserir linha ou aplicar borda).',
+        f2: 'F2 apenas abre a célula para editar o texto/fórmula.',
+        altenter: 'Alt + Enter quebra linha dentro da própria célula durante a digitação.'
+      }
+    });
+
+    // 11. Explicar — Formatação numérica instantânea
+    const s11 = {
+      id: 'explicar-formatacao', kind: 'explicar', kicker: 'Formatação',
+      title: 'Formate moeda, porcentagem e decimais em 1 atalho',
+      sources: ['ms-excel'],
+      steps: [{ id: 's0', label: '', duration: 0.8 }],
+      render({ time }) {
+        return {
+          html: K.split({
+            say: 'Olhe para a fileira de números do teclado: <span class="sc-term">Ctrl + Shift + símbolo</span> formata na hora.',
+            points: [
+              { lead: 'Ctrl + Shift + $ (tecla 4):', text: 'aplica formato Moeda (R$ 1.200,00).' },
+              { lead: 'Ctrl + Shift + % (tecla 5):', text: 'aplica formato Porcentagem (15%).' },
+              { lead: 'Ctrl + Shift + ! (tecla 1):', text: 'aplica formato Número com 2 casas decimais e separador de milhar.' },
+              { lead: 'Ctrl + 1:', text: 'abre a janela completa "Formatar Células" (números, alinhamento, bordas).', warn: true }
+            ],
+            visual: K.compare([
+              { txt: 'Ctrl + Shift + $ → R$ 1.200,00', cls: 'ok', sub: 'Moeda' },
+              { txt: 'Ctrl + Shift + % → 15%', cls: 'accent', sub: 'Porcentagem' },
+              { txt: 'Ctrl + 1 → Formatar Células', cls: 'warm', sub: 'painel completo' }
+            ], time)
+          }),
+          caption: 'Super fácil de lembrar: $ é moeda (4), % é porcentagem (5) e Ctrl + 1 abre tudo de formatação.'
+        };
+      }
+    };
+
+    // 12. Explicar — AutoSoma, Filtro e Colar Especial
+    const s12 = {
+      id: 'explicar-formulas-dados', kind: 'explicar', kicker: 'Dados e fórmulas',
+      title: 'Os três atalhos mais usados em análise de dados',
+      sources: ['ms-excel'],
+      steps: [{ id: 's0', label: '', duration: 0.8 }],
+      render({ time }) {
+        return {
+          html: K.split({
+            say: '<span class="sc-term">Alt + =</span> soma, <span class="sc-term">Ctrl + Shift + L</span> filtra e <span class="sc-term">Ctrl + Alt + V</span> cola especial.',
+            points: [
+              { lead: 'Alt + = (AutoSoma):', text: 'insere automaticamente =SOMA(...) do intervalo acima ou à esquerda.' },
+              { lead: 'Ctrl + Shift + L:', text: 'ativa ou desativa os botões de Filtro no cabeçalho da tabela.' },
+              { lead: 'Ctrl + Alt + V (Colar Especial):', text: 'permite colar só VALORES (sem levar a fórmula), só formatação ou transpor linhas em colunas.', warn: true }
+            ],
+            visual: K.compare([
+              { txt: 'Alt + = → =SOMA(...) pronta', cls: 'ok', sub: 'AutoSoma instantânea' },
+              { txt: 'Ctrl + Shift + L → Filtros', cls: 'accent', sub: 'liga / desliga' },
+              { txt: 'Ctrl + Alt + V → Colar Especial', cls: 'warm', sub: 'valores, formatos, transpor' }
+            ], time)
+          }),
+          caption: 'Dica de produtividade: Ctrl + Alt + V → V → Enter cola apenas os valores numéricos sem fórmula.'
+        };
+      }
+    };
+
+    // 13. Prática 3 — AutoSoma e Colar Especial
+    const s13 = K.quiz({
+      id: 'pratica-colar-soma', kicker: 'Sua vez',
+      title: 'Aplique o atalho certo no trabalho',
+      question: 'Você copiou uma coluna com fórmulas (=C2*D2) e quer colar APENAS os números calculados em outra aba, sem levar as fórmulas. Qual atalho abre a caixa certa?',
+      hint: 'É o atalho de Colar Especial (adiciona Alt ao clássico Ctrl + V).',
+      correct: 'b',
+      options: [
+        { value: 'a', label: 'Ctrl + V' },
+        { value: 'b', label: 'Ctrl + Alt + V' },
+        { value: 'c', label: 'Alt + =' }
+      ],
+      feedback: {
+        b: 'Correto: Ctrl + Alt + V abre o Colar Especial, onde você escolhe "Valores" para congelar só os números.',
+        a: 'Ctrl + V cola tudo (inclusive as fórmulas, que podem gerar erro #REF! ou recalcular errado em outra aba).',
+        c: 'Alt + = insere a função AutoSoma (=SOMA).'
+      }
+    });
+
+    // 14. Explicar — Pegadinhas PT-BR vs Inglês
+    const s14 = {
+      id: 'explicar-pt-en', kind: 'explicar', kicker: 'Campeão de concurso',
+      title: 'Cuidado! Atalhos que MUDAM no Excel em Português',
+      sources: ['ms-excel'],
+      steps: [{ id: 's0', label: '', duration: 0.8 }],
+      render({ time }) {
+        return {
+          html: K.split({
+            say: 'No Excel em <span class="sc-term">Português</span>, várias letras clássicas trocam de função!',
+            points: [
+              { lead: 'Salvar → Ctrl + B (PT-BR):', text: 'enquanto Ctrl + S é SUBLINHADO (no Inglês, Ctrl + S salva e Ctrl + B é Bold/Negrito!).', warn: true },
+              { lead: 'Negrito → Ctrl + N (PT-BR):', text: 'por isso Novo arquivo vira Ctrl + O (no Inglês, Ctrl + N é New).' },
+              { lead: 'Tudo / Localizar / Substituir:', text: 'Ctrl + T (selecionar Tudo), Ctrl + L (Localizar), Ctrl + U (sUbstituir).' }
+            ],
+            visual: K.compare([
+              { txt: 'Ctrl + B = SALVAR (PT-BR)', cls: 'ok', sub: 'Ctrl + S = Sublinhado!' },
+              { txt: 'Ctrl + N = NEGRITO (PT-BR)', cls: 'accent', sub: 'Ctrl + O = Novo arquivo!' },
+              { txt: 'Ctrl + T = Tudo · Ctrl + L = Localizar', cls: 'warm', sub: 'Ctrl + U = Substituir' }
+            ], time)
+          }),
+          caption: 'As bancas de concurso cobram o Excel em Português: Ctrl + B salva, Ctrl + N é negrito e Ctrl + S sublinha!'
+        };
+      }
+    };
+
+    // 15. Prática 4 — Pegadinha PT-BR
+    const s15 = K.quiz({
+      id: 'pratica-pt-en', kicker: 'Pegadinha de prova',
+      title: 'Excel em Português: não caia na armadilha do inglês',
+      question: 'No Microsoft Excel em Português (PT-BR), o que fazem respectivamente Ctrl + B, Ctrl + S e Ctrl + O?',
+      hint: 'Lembre: N = Negrito, S = Sublinhado, B = Salvar, O = Novo.',
+      correct: 'c',
+      options: [
+        { value: 'a', label: 'Negrito · Salvar · Abrir arquivo' },
+        { value: 'b', label: 'Salvar · Substituir · Ocultar coluna' },
+        { value: 'c', label: 'Salvar · Sublinhado · Nova pasta de trabalho' }
+      ],
+      feedback: {
+        c: 'Correto: em PT-BR, Ctrl + B salva, Ctrl + S sublinha e Ctrl + O cria uma nova pasta de trabalho (Abrir é Ctrl + A!).',
+        a: 'Essa seria a lógica do Excel em Inglês (Bold, Save, Open) — pegadinha clássica de concurso!',
+        b: 'Substituir em PT-BR é Ctrl + U, e ocultar coluna é Ctrl + 0 (zero).'
+      }
+    });
+
+    // 16. Explicar — Linhas e Colunas
+    const s16 = {
+      id: 'explicar-linhas-colunas', kind: 'explicar', kicker: 'Estrutura',
+      title: 'Inserir, excluir e ocultar linhas ou colunas',
+      sources: ['ms-excel'],
+      steps: [{ id: 's0', label: '', duration: 0.8 }],
+      render({ time }) {
+        return {
+          html: K.split({
+            say: 'Selecione a linha ou coluna primeiro, depois use <span class="sc-term">Ctrl + +</span> ou <span class="sc-term">Ctrl + -</span>.',
+            points: [
+              { lead: 'Ctrl + + (sinal de mais):', text: 'insere nova linha/coluna (ou abre a caixa para inserir células).' },
+              { lead: 'Ctrl + - (sinal de menos):', text: 'exclui a linha/coluna selecionada.' },
+              { lead: 'Ctrl + 9 / Ctrl + 0:', text: 'Ctrl + 9 oculta a linha atual; Ctrl + 0 oculta a coluna atual.', ex: 'Shift+Espaço → Ctrl+ + insere linha na hora' }
+            ],
+            visual: K.compare([
+              { txt: 'Ctrl + + → Inserir', cls: 'ok', sub: 'linha, coluna ou célula' },
+              { txt: 'Ctrl + - → Excluir', cls: 'bad', sub: 'remove seleção' },
+              { txt: 'Ctrl + 9 (linha) · Ctrl + 0 (col.)', cls: 'warm', sub: 'ocultar rápido' }
+            ], time)
+          }),
+          caption: 'Combo profissional: Shift + Espaço (seleciona linha) + Ctrl + + (insere linha acima).'
+        };
+      }
+    };
+
+    // 17. Prática 5 — Desafio estilo concurso
+    const s17 = K.quiz({
+      id: 'pratica-banca', kicker: 'Desafio final',
+      title: 'Questão estilo banca (Informática · Excel PT-BR)',
+      question: 'Qual associação entre atalho e função no Excel PT-BR está INCORRETA?',
+      hint: 'Cheque cada par com calma: AutoSoma, Filtro, Editar célula e Selecionar linha/coluna.',
+      correct: 'd',
+      options: [
+        { value: 'a', label: 'A) Alt + = → insere AutoSoma automaticamente.' },
+        { value: 'b', label: 'B) Ctrl + Shift + L → ativa ou desativa filtros.' },
+        { value: 'c', label: 'C) F2 → entra no modo de edição da célula ativa.' },
+        { value: 'd', label: 'D) Ctrl + Espaço → seleciona a linha inteira.' }
+      ],
+      feedback: {
+        d: 'Correto (esta é a incorreta!): Ctrl + Espaço seleciona a COLUNA inteira (C de Coluna). Quem seleciona a linha inteira é Shift + Espaço.',
+        a: 'Verdadeira: Alt + = é o atalho oficial de AutoSoma.',
+        b: 'Verdadeira: Ctrl + Shift + L liga e desliga filtros no cabeçalho.',
+        c: 'Verdadeira: F2 edita o conteúdo da célula ativa sem apagá-lo.'
+      }
+    });
+
+    // 18. Resumo Completo Enxuto (Cola Rápida)
+    const s18 = {
+      id: 'resumo-completo', kind: 'resumo', kicker: 'Resumo completo',
+      title: 'Cola rápida: principais atalhos do Excel (PT-BR)',
+      steps: [{ id: 'sheet', label: '', duration: 0.9 }],
+      render({ time }) {
+        return {
+          html: K.cheatsheet([
+            { n: '1. Navegação', t: 'Mover rápido', p: 'Pula bordas, volta ao início e troca abas.', ex: 'Ctrl+Setas · Ctrl+Home/End · Ctrl+PgUp/Dn' },
+            { n: '2. Seleção', t: 'Blocos', p: 'Seleciona até a borda, coluna, linha ou tudo.', ex: 'Ctrl+Shift+Setas · Ctrl+Espaço · Shift+Espaço' },
+            { n: '3. Edição', t: 'Células', p: 'Edita célula, quebra linha interna, copia acima, data.', ex: 'F2 · Alt+Enter · Ctrl+D · Ctrl+;' },
+            { n: '4. Tecla F4', t: 'Ouro', p: 'Na fórmula trava $ ($A$1); fora repete última ação.', ex: 'D1 → $D$1 → D$1 → $D1' },
+            { n: '5. Formatação', t: 'Números', p: 'Moeda, porcentagem, decimais e painel completo.', ex: 'Ctrl+Shift+$ / % / ! · Ctrl+1' },
+            { n: '6. Dados & Fórmulas', t: 'Análise', p: 'AutoSoma, Filtro e Colar Especial (só valores).', ex: 'Alt+= · Ctrl+Shift+L · Ctrl+Alt+V' },
+            { n: '7. Linhas & Colunas', t: 'Estrutura', p: 'Inserir, excluir e ocultar linhas/colunas.', ex: 'Ctrl++ · Ctrl+- · Ctrl+9 (lin) · Ctrl+0 (col)' },
+            { n: '8. Pegadinhas PT-BR', t: 'Concurso', p: 'Salvar=B, Negrito=N, Sublinhado=S, Novo=O, Abrir=A.', ex: 'Ctrl+B · Ctrl+N · Ctrl+S · Ctrl+T (Tudo)' }
+          ], time),
+          caption: 'Guarde esta tela: os atalhos essenciais de Excel para voar no trabalho e acertar em provas.'
+        };
+      }
+    };
+
+    window.lesson = LessonPlayer.create({
+      root: '#lesson',
+      title: 'Principais Atalhos do Excel (PT-BR e Provas)',
+      lang: 'pt-BR',
+      sources: SOURCES,
+      slides: [s01, s02, s03, s04, s05, s06, s07, s08, s09, s10, s11, s12, s13, s14, s15, s16, s17, s18]
+    });
+  </script>
+</body>
+</html>
