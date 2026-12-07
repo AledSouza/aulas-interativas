@@ -1,0 +1,1353 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Fórmulas Essenciais do Excel (PT-BR)</title>
+  <style>
+/* Guided lesson shell. Replace the tokens per subject; keep the hierarchy:
+   progress → title → scene → one narration line + one primary action. */
+:root {
+  --font:'Inter',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  --bg:#f6f5f1;
+  --surface:#fff;
+  --ink:#14161b;
+  --muted:#6b6f78;
+  --faint:#a3a6ad;
+  --line:#e6e3dc;
+  --accent:#3b5bdb;
+  --accent-soft:#e9edff;
+  --accent-ink:#2a44b8;
+  --warm:#f59f00;
+  --warm-soft:#fff3d6;
+  --good:#0c8a5f;
+  --good-soft:#e3f6ee;
+  --bad:#d9480f;
+  --bad-soft:#fdebe2;
+  --radius:20px;
+  font-family:var(--font);
+  color:var(--ink);
+  background:var(--bg);
+  font-feature-settings:'cv11','ss01';
+  -webkit-font-smoothing:antialiased
+}
+* { box-sizing:border-box }
+html,body { margin:0; height:100% }
+body { background:var(--bg) }
+button,input,select,textarea { font:inherit; color:inherit }
+button { cursor:pointer }
+button:disabled { cursor:default }
+:focus-visible { outline:3px solid var(--accent); outline-offset:3px; border-radius:8px }
+
+.lp { display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0,1fr) auto; height:100dvh; max-width:1360px; margin:0 auto; padding:0 clamp(16px,3vw,44px) }
+.lp-top { display:flex; align-items:center; gap:24px; height:64px }
+.lp-course { margin:0; font-size:14px; font-weight:600; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:30%}
+.lp-progress { flex:1; display:flex; gap:4px }
+.lp-progress button { flex:1; background:none; border:0; padding:12px 0 }
+.lp-progress span { display:block; height:5px; border-radius:99px; background:var(--line) }
+.lp-progress .done span { background:color-mix(in srgb,var(--accent) 45%,var(--line)) }
+.lp-progress [aria-current] span { background:var(--accent) }
+.lp-progress button:hover span { background:var(--faint) }
+
+.lp-stage { display:flex; flex-direction:column; min-height:0; padding-top:6px }
+.lp-kicker { margin:0; font-size:13px; font-weight:650; letter-spacing:.12em; text-transform:uppercase; color:var(--accent) }
+.lp-stage h1 { margin:6px 0 0; font-size:clamp(28px,3vw,42px); line-height:1.08; font-weight:720; letter-spacing:-.025em; max-width:30ch; text-wrap:balance }
+.lp-scene { position:relative; flex:1; min-height:0; margin:18px 0 12px; background:var(--surface); border-radius:var(--radius); box-shadow:0 1px 2px rgba(20,22,27,.04),0 12px 40px rgba(20,22,27,.06); overflow:hidden; display:flex }
+.lp-scene > * { flex:1; min-width:0 }
+.lp-inputs { display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; margin:0 0 6px }
+.lp-inputs[hidden] { display:none }
+.lp-label { font-size:15px; font-weight:600; color:var(--muted) }
+.lp-value { font:600 18px var(--mono); min-width:4ch; color:var(--ink) }
+.lp-inputs input[type=range] { width:min(320px,60vw); accent-color:var(--accent) }
+.lp-inputs select { padding:10px 12px; border:1.5px solid var(--line); border-radius:12px; background:var(--surface) }
+.lp-text { min-width:min(380px,78vw); padding:10px 14px; border:1.5px solid var(--line); border-radius:12px; background:var(--surface); font:600 16px var(--mono); color:var(--ink); outline:none }
+.lp-text:focus { border-color:var(--accent) }
+.lp-choices { display:flex; flex-wrap:wrap; align-items:center; gap:10px }
+.lp-choice { padding:11px 18px; border:1.5px solid var(--line); border-radius:14px; background:var(--surface); font-size:17px; font-weight:550 }
+.lp-choice:hover { border-color:var(--faint) }
+.lp-choice[aria-pressed=true] { border-color:var(--accent); background:var(--accent-soft); color:var(--accent-ink) }
+
+.lp-bar { display:grid; grid-template-columns:auto minmax(0,1fr) auto auto; align-items:center; gap:18px; padding:12px 0 18px; border-top:1px solid var(--line) }
+.lp-narration p { margin:0; min-height:2.8em; display:flex; align-items:center; font-size:clamp(17px,1.45vw,21px); line-height:1.4; font-weight:520; text-wrap:pretty }
+.lp-dots { display:flex; gap:6px; margin-top:4px; height:6px }
+.lp-dots i { width:6px; height:6px; border-radius:99px; background:var(--line) }
+.lp-dots .done { background:color-mix(in srgb,var(--accent) 45%,var(--line)) }
+.lp-dots .now { width:20px; background:var(--accent) }
+.lp-go { display:flex; flex-direction:column; align-items:center; gap:4px }
+.lp-primary { min-width:170px; padding:15px 28px; border:0; border-radius:999px; background:var(--ink); color:#fff; font-size:17px; font-weight:650; box-shadow:0 6px 18px rgba(20,22,27,.18) }
+/* No CSS transitions on anything the timeline or the capture touches: they would run outside seek. */
+.lp-primary:hover:not(:disabled) { background:#000; transform:translateY(-1px) }
+.lp-primary:disabled { background:var(--faint); box-shadow:none }
+.lp-keys { font-size:12px; color:var(--faint) }
+.lp-ghost { background:none; border:0; border-radius:10px; padding:10px 14px; font-size:15px; font-weight:550; color:var(--muted) }
+.lp-ghost:hover:not(:disabled) { background:color-mix(in srgb,var(--line) 70%,transparent); color:var(--ink) }
+.lp-ghost:disabled { opacity:.35 }
+.lp-replay { font-size:22px; padding:6px 12px }
+.lp-replay[hidden] { display:block; visibility:hidden }
+
+.lp-drawer { position:fixed; inset:0 0 0 auto; width:min(440px,92vw); background:var(--surface); box-shadow:-20px 0 60px rgba(20,22,27,.15); padding:24px 28px; overflow:auto; z-index:10; font-size:15px; line-height:1.55 }
+.lp-drawer[hidden] { display:none }
+.lp-drawer-head { display:flex; justify-content:space-between; align-items:center }
+.lp-drawer h2 { margin:0; font-size:20px }
+.lp-drawer h3 { margin:22px 0 6px; font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted) }
+.lp-drawer ul { margin:0; padding-left:18px }
+.lp-drawer li { margin:8px 0 }
+.lp-drawer a { color:var(--accent-ink) }
+.lp-drawer p { margin:2px 0 0; color:var(--muted) }
+
+/* Scene building blocks. A scene uses one of them; text inside stays short. */
+.sc-split { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:clamp(20px,3vw,48px); align-items:center; padding:clamp(20px,3vw,44px) }
+.sc-center { display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:18px; padding:clamp(20px,3vw,44px) }
+.sc-full { display:flex; padding:clamp(12px,2vw,28px) }
+.sc-full > svg, .sc-visual > svg { width:100%; height:100%; display:block }
+.sc-visual { min-height:0; height:100%; display:flex; align-items:center }
+.sc-say { margin:0; font-size:clamp(24px,2.3vw,34px); line-height:1.22; font-weight:650; letter-spacing:-.015em; text-wrap:balance }
+.sc-sub { margin:14px 0 0; font-size:clamp(16px,1.3vw,19px); line-height:1.5; color:var(--muted); text-wrap:pretty }
+/* Deeper explanation: body style, comfortable measure, same place on every screen that has one. */
+.sc-read { margin:16px 0 0; font-size:clamp(16px,1.25vw,18px); line-height:1.65; color:var(--ink); max-width:62ch; text-wrap:pretty }
+.sc-points { margin:16px 0 0; display:flex; flex-direction:column; gap:10px }
+.sc-pt { padding:10px 13px; border-radius:12px; background:var(--bg); border-left:3px solid var(--accent); font-size:clamp(14.5px,1.15vw,16px); line-height:1.45; color:var(--ink) }
+.sc-pt.warn { background:var(--warm-soft); border-left-color:var(--warm) }
+.sc-pt.dim { opacity:.62 }
+.sc-diff { width:100%; display:flex; flex-direction:column; align-items:center; gap:8px }
+.sc-diff-row { width:100%; display:flex; align-items:center; gap:12px; padding:14px 18px; border-radius:14px; font-size:clamp(16px,1.4vw,20px); font-weight:650; border:1.5px solid var(--line) }
+.sc-diff-row.bad { background:var(--bad-soft); border-color:var(--bad); color:var(--bad) }
+.sc-diff-row.bad span { text-decoration:line-through; text-decoration-thickness:2px }
+.sc-diff-row.ok { background:var(--good-soft); border-color:var(--good); color:#065f46 }
+.sc-diff-row b { font-size:1.1em; flex:none }
+.sc-diff-arrow { font-size:18px; font-weight:700; color:var(--muted); line-height:1 }
+.sc-diff-why { margin:4px 0 0; font-size:14.5px; color:var(--muted); text-align:center }
+.sc-spot { width:100%; display:flex; flex-direction:column; align-items:center; gap:8px }
+.sc-spot-frame { position:relative; width:100%; border-radius:12px; overflow:hidden; border:1px solid #cbd5e1; background:#fff; box-shadow:0 8px 24px rgba(20,22,27,.08) }
+.sc-spot-frame img { display:block; width:100%; height:auto }
+.sc-split .sc-spot-frame { width:fit-content; max-width:100% }
+.sc-split .sc-spot-frame img { max-height:175px; width:auto; max-width:100%; margin:0 auto }
+.sc-spot-box { position:absolute; border:3px solid #dc2626; border-radius:8px; background:rgba(220,38,38,.09); box-shadow:0 0 0 9999px rgba(15,23,42,.38); pointer-events:none }
+.sc-spot-box span { position:absolute; left:4px; top:-22px; background:#dc2626; color:#fff; font:700 11px var(--font); padding:2px 7px; border-radius:6px; white-space:nowrap }
+.sc-spot-cap { margin:0; font-size:13.5px; color:var(--muted); text-align:center }
+.sc-pt-lead { font-weight:700; color:var(--ink) }
+.sc-pt-ex { margin-top:5px; display:inline-block; padding:2px 8px; border-radius:6px; background:var(--surface); border:1px solid var(--line); font-family:var(--mono); font-size:0.9em; color:var(--accent-ink) }
+.sc-pt.warn .sc-pt-ex { color:#9a3412; border-color:color-mix(in srgb,var(--warm) 35%,transparent) }
+.sc-term { display:inline-block; padding:2px 10px; border-radius:8px; background:var(--accent-soft); color:var(--accent-ink); font-weight:650 }
+.sc-big { font-size:clamp(56px,7vw,112px); line-height:1; font-weight:760; letter-spacing:-.04em; font-variant-numeric:tabular-nums }
+.sc-label { font-size:14px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--muted) }
+.sc-note { font-size:13px; color:var(--faint) }
+.sc-feedback { margin:18px 0 0; padding:16px 18px; border-radius:14px; font-size:18px; line-height:1.5; background:var(--good-soft); color:#075c3f }
+.sc-feedback.wrong { background:var(--bad-soft); color:#9a330a }
+.lp svg text { font-family:var(--font) }
+.sc-only-narrow { display:none!important }
+
+/* Practice: the question and its answer cards form one group in the middle of the screen. */
+.lp[data-kind=pratica] .lp-stage { justify-content:center }
+.lp[data-kind=pratica] .lp-scene { flex:0 1 auto; min-height:260px }
+.lp[data-kind=pratica] .lp-inputs { justify-content:center; margin:6px 0 24px }
+.lp[data-kind=pratica] .lp-inputs .lp-label { display:none }
+.lp[data-kind=pratica] .lp-choice { padding:16px 26px; font-size:19px }
+
+/* kit.js blocks */
+.sc-copy { max-width:44ch }
+.sc-question { max-width:780px }
+.sc-question .sc-say { font-size:clamp(26px,2.4vw,34px) }
+.sc-cards { flex:1; display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:22px; padding:clamp(20px,3vw,44px); align-content:center }
+.sc-card { padding:28px; border-radius:18px; background:var(--bg) }
+.sc-card b { display:block; font-size:44px; margin-bottom:12px }
+.sc-card p { margin:0; font-size:21px; line-height:1.35; font-weight:620 }
+.sc-card span { display:block; margin-top:10px; font-size:16px; color:var(--muted) }
+.sc-cheatsheet { flex:1; display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; padding:clamp(14px,2vw,24px); align-content:center }
+.sc-cs-item { padding:14px 16px; border-radius:14px; background:var(--bg); border:1px solid var(--line); display:flex; flex-direction:column; gap:4px }
+.sc-cs-head { display:flex; justify-content:space-between; align-items:baseline; gap:8px }
+.sc-cs-item strong { font-size:16px; font-weight:700; color:var(--accent-ink) }
+.sc-cs-item em { font-style:normal; font-size:12px; font-weight:650; color:var(--muted); text-transform:uppercase; letter-spacing:.04em }
+.sc-cs-item p { margin:0; font-size:14px; line-height:1.38; color:var(--ink) }
+.sc-cs-item code { font-family:var(--mono); font-size:13px; color:var(--muted) }
+svg .wbox { fill:var(--bg); stroke:#d6d3cd; stroke-width:2.2 }
+svg .wbox.accent { fill:var(--accent-soft); stroke:var(--accent) }
+svg .wbox.warm { fill:var(--warm-soft); stroke:var(--warm) }
+svg .wbox.bad { fill:var(--bad-soft); stroke:var(--bad) }
+svg .wbox.ok { fill:var(--good-soft); stroke:var(--good) }
+svg .wtxt { font-size:24px; font-weight:650; fill:var(--ink); text-anchor:middle; dominant-baseline:central }
+svg .wsub { font-size:15px; font-weight:600; fill:var(--muted); text-anchor:middle }
+svg .wtag { font-size:16px; font-weight:650; fill:var(--accent-ink); text-anchor:middle }
+svg .wtag.warm { fill:var(--warm) }
+svg .wtag.bad { fill:var(--bad) }
+svg .wtag.ok { fill:var(--good) }
+svg .qmark { font-size:44px; font-weight:760; fill:var(--warm); text-anchor:middle }
+.err-u { text-decoration:underline wavy var(--bad); text-underline-offset:4px; color:var(--bad); font-weight:650 }
+.ok-u { background:var(--good-soft); color:var(--good); padding:1px 6px; border-radius:6px; font-weight:650 }
+.tag-u { background:var(--accent-soft); color:var(--accent-ink); padding:1px 6px; border-radius:6px; font-weight:650 }
+.sc-walk { flex:1; display:flex; flex-direction:column; gap:12px; padding:clamp(14px,2vw,26px); justify-content:center; max-width:960px; margin:0 auto }
+.sc-prob { padding:12px 16px; border-radius:14px; background:var(--bg); border-left:4px solid var(--accent) }
+.sc-prob-b { display:inline-block; font-style:normal; font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--accent-ink); margin-bottom:4px }
+.sc-prob p { margin:0; font-size:clamp(15px,1.25vw,17.5px); line-height:1.45; font-weight:580; color:var(--ink) }
+.sc-steps { display:flex; flex-direction:column; gap:8px }
+.sc-step { display:flex; align-items:flex-start; gap:12px; padding:10px 14px; border-radius:12px; background:var(--bg); border:1px solid var(--line) }
+.sc-step.done { opacity:.68 }
+.sc-step.now { background:var(--accent-soft); border-color:var(--accent); opacity:1 }
+.sc-step-n { flex:none; width:24px; height:24px; border-radius:99px; background:var(--accent); color:#fff; font-size:13px; font-weight:700; display:grid; place-items:center; margin-top:2px }
+.sc-step-body { display:flex; flex-direction:column; gap:2px; min-width:0 }
+.sc-calc { font-family:var(--mono); font-size:clamp(15px,1.3vw,18px); font-weight:700; color:var(--ink) }
+.sc-step-body p { margin:0; font-size:14.5px; line-height:1.38; color:var(--muted) }
+.sc-step.now .sc-step-body p { color:var(--ink) }
+.sc-codefill { width:min(820px,100%); text-align:left }
+.code-slot { display:inline-block; padding:1px 8px; border-radius:6px; background:rgba(255,212,121,.22); color:#ffd479; border-bottom:2px solid #ffd479; font-weight:700 }
+.code-slot.ok { background:rgba(94,224,165,.2); color:#5ee0a5; border-bottom-color:#5ee0a5 }
+.code-slot.bad { background:rgba(255,159,110,.22); color:#ff9f6e; border-bottom-color:#ff9f6e }
+.hl-kw { color:#93c5fd; font-weight:650 }
+.hl-ty { color:#5eead4 }
+.hl-str { color:#86efac }
+.hl-num { color:#fcd34d }
+.hl-com { color:#7c8494; font-style:italic }
+.hk-box { margin:16px auto 0; min-height:68px; max-width:460px; padding:12px 18px; border-radius:16px; background:var(--bg); border:2px dashed var(--line); display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:8px }
+.hk-box.ready { border-style:solid; border-color:var(--accent); background:var(--accent-soft) }
+.hk-box.ok { border-style:solid; border-color:var(--good); background:var(--good-soft) }
+.hk-box.bad { border-style:solid; border-color:var(--bad); background:var(--bad-soft) }
+.hk-key { display:inline-block; padding:6px 14px; border-radius:10px; background:var(--surface); border:1.5px solid #cbd5e1; box-shadow:0 3px 0 #cbd5e1; font:700 18px var(--mono); color:var(--ink) }
+.hk-plus { font:700 18px var(--mono); color:var(--muted) }
+.hk-wait { font-size:15.5px; color:var(--muted); font-weight:550 }
+.mock-app { width:min(clamp(380px,40vw,600px),100%); font-size:clamp(16px,1.3vw,19px); border-radius:28px; background:var(--surface); border:1px solid var(--line); box-shadow:0 24px 60px rgba(20,22,27,.16); overflow:hidden; text-align:left }
+.mock-app-bar { display:flex; align-items:center; justify-content:space-between; padding:18px 22px; border-bottom:1px solid var(--line); font-size:16px }
+.mock-app-bar em { font-style:normal; font-size:12px; font-weight:600; color:var(--muted); padding:2px 8px; border-radius:6px; background:var(--bg) }
+.mock-app-body { padding:20px 22px 24px; display:flex; flex-direction:column; gap:14px }
+.app-row { display:flex; justify-content:space-between; align-items:center; padding:clamp(14px,1.4vw,20px) 18px; border-radius:14px; background:var(--bg); font-size:inherit }
+.app-row b { font:650 1.2em var(--font); font-variant-numeric:tabular-nums }
+.app-row.on { background:var(--accent-soft); color:var(--accent-ink) }
+.app-hero { padding:6px 4px 10px }
+.app-hero span { display:block; color:var(--muted) }
+.app-hero b { display:block; margin-top:6px; font-size:2.4em; font-weight:720; letter-spacing:-.02em; font-variant-numeric:tabular-nums }
+.app-btn { padding:14px; border-radius:14px; background:var(--accent); color:#fff; text-align:center; font-weight:650 }
+.app-toast { padding:12px 14px; border-radius:12px; background:var(--good-soft); color:#075c3f; font-weight:600 }
+
+/* Realistic mock of a tool. Label it as a simulation inside the scene. */
+/* A mock fills the scene: it is the evidence the screen is about, not a thumbnail. */
+.mock { width:100%; max-width:1040px; border-radius:16px; overflow:hidden; background:#16181d; color:#e8e9ec; box-shadow:0 20px 50px rgba(20,22,27,.25); font:clamp(15px,1.35vw,20px)/1.6 var(--mono); text-align:left }
+.mock-bar { display:flex; align-items:center; gap:8px; padding:12px 16px; background:#202329; font:600 13px var(--font); color:#9aa0aa }
+.mock-bar i { width:12px; height:12px; border-radius:99px; background:#3a3e46 }
+.mock-bar span { margin-left:10px }
+.mock-bar em { margin-left:auto; font-style:normal; font-weight:500; padding:2px 8px; border-radius:6px; background:#2c3038 }
+.mock pre { margin:0; padding:22px 26px; min-height:clamp(220px,38vh,420px); white-space:pre-wrap; font:inherit }
+.mock .p { color:#7c8494 }
+.mock .k { color:#8fb4ff }
+.mock .s { color:#ffd479 }
+.mock .ok { color:#5ee0a5 }
+.mock .warn { color:#ff9f6e }
+.mock .hl { background:rgba(255,212,121,.16); border-radius:4px; box-shadow:0 0 0 3px rgba(255,212,121,.16) }
+.mock .cursor { display:inline-block; width:.6em; height:1.1em; vertical-align:-.15em; background:#e8e9ec }
+
+@media (max-height:800px) and (min-width:761px) {
+  .lp-top { height:48px }
+  .lp-stage { padding-top:2px }
+  .lp-stage h1 { font-size:clamp(24px,2.5vw,34px) }
+  .lp-scene { margin:10px 0 8px }
+  .lp-bar { padding:8px 0 12px }
+  .lp-narration p { min-height:2.2em; font-size:clamp(16px,1.35vw,19px) }
+  .lp-primary { padding:12px 24px }
+  .sc-split, .sc-center { padding:clamp(14px,2vw,24px) }
+  .sc-read { margin-top:10px; font-size:15.5px; line-height:1.55 }
+  .sc-points { margin-top:10px; gap:7px }
+  .sc-pt { padding:8px 11px; font-size:14.5px; line-height:1.38 }
+  .mock-app-bar { padding:12px 18px }
+  .mock-app-body { padding:14px 18px 16px; gap:10px }
+  .app-row { padding:10px 14px }
+  .app-hero { padding:2px 4px 4px }
+  .app-btn, .app-toast { padding:10px 14px }
+  .lp[data-kind=pratica] .lp-inputs { margin:4px 0 12px }
+  .lp[data-kind=pratica] .lp-choice { padding:12px 20px; font-size:17px }
+}
+@media (max-width:760px), (max-height:640px) {
+  .lp { height:auto; min-height:100dvh; grid-template-rows:auto auto auto }
+  .lp-course { display:none }
+  .lp-scene { min-height:340px }
+  .lp-bar { grid-template-columns:auto 1fr auto }
+  .lp-narration { grid-column:1/-1; order:-1 }
+  .lp-keys { display:none }
+  .lp-primary { min-width:0 }
+  .sc-split { grid-template-columns:1fr }
+  .sc-only-wide { display:none!important }
+  .sc-only-narrow { display:block!important }
+  .sc-wide { overflow-x:auto }
+  .sc-wide > svg { width:760px!important; height:auto!important; flex:none }
+  .mock { font-size:13px }
+}
+@media (prefers-reduced-motion:reduce) { * { transition:none!important; scroll-behavior:auto!important } }
+
+</style>
+  <style>
+    :root { --accent:#15803d; --accent-soft:#dcfce7; --accent-ink:#166534; }
+    .xl-tbl { width:min(740px,100%); border-collapse:collapse; font-size:14.5px; background:var(--surface); border:1px solid #cbd5e1; border-radius:12px; overflow:hidden; box-shadow:0 6px 20px rgba(20,22,27,.06) }
+    .xl-tbl th { background:#f1f5f9; color:#475569; font:700 12px var(--mono); text-align:center; padding:8px 10px; border:1px solid #e2e8f0 }
+    .xl-tbl td { padding:8px 12px; border:1px solid #e2e8f0; font-family:var(--mono); font-size:14px }
+    .xl-tbl td.rn { background:#f1f5f9; color:#64748b; text-align:center; font-weight:700; width:34px }
+    .xl-tbl tr.hit td { background:var(--accent-soft); color:var(--accent-ink); font-weight:650 }
+    .xl-tbl tr.dim td { opacity:.35 }
+    .xl-fx { font:650 15px var(--mono); padding:8px 14px; border-radius:10px; background:#14532d; color:#f0fdf4; margin-bottom:10px; display:inline-block }
+  </style>
+</head>
+<body>
+  <div id="lesson"></div>
+  <script>
+/* Pure motion helpers. No clocks, timers, DOM reads or hidden random state. */
+(function (global) {
+  'use strict';
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const linear = x => clamp(x);
+  const easeInOutCubic = x => (x = clamp(x)) < .5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2;
+  const easeOutCubic = x => 1 - (1 - clamp(x)) ** 3;
+  const lerp = (a, b, p) => a + (b - a) * p;
+  function segment(t, start, end, easing = linear) {
+    if (end <= start) return t >= end ? 1 : 0;
+    return easing(clamp((t - start) / (end - start)));
+  }
+  function cubic(a, b, c, d, p) {
+    const u = 1 - clamp(p); p = clamp(p);
+    return {
+      x: u ** 3 * a.x + 3 * u ** 2 * p * b.x + 3 * u * p ** 2 * c.x + p ** 3 * d.x,
+      y: u ** 3 * a.y + 3 * u ** 2 * p * b.y + 3 * u * p ** 2 * c.y + p ** 3 * d.y
+    };
+  }
+  function contain(source, destination) {
+    if (source.w <= 0 || source.h <= 0) throw new Error('Source must have positive dimensions');
+    const scale = Math.min(destination.w / source.w, destination.h / source.h);
+    return {
+      scale,
+      x: destination.x + (destination.w - source.w * scale) / 2 - source.x * scale,
+      y: destination.y + (destination.h - source.h * scale) / 2 - source.y * scale
+    };
+  }
+  function seeded(seed, index) {
+    let x = ((seed | 0) ^ Math.imul((index | 0) + 1, 0x9e3779b1)) >>> 0;
+    x ^= x >>> 16; x = Math.imul(x, 0x85ebca6b) >>> 0;
+    x ^= x >>> 13; x = Math.imul(x, 0xc2b2ae35) >>> 0;
+    return ((x ^ (x >>> 16)) >>> 0) / 4294967296;
+  }
+  const easeOutQuint = x => 1 - (1 - clamp(x)) ** 5;
+  const easeInOutQuart = x => (x = clamp(x)) < .5 ? 8 * x ** 4 : 1 - (-2 * x + 2) ** 4 / 2;
+  // Damped spring from 0 to 1, evaluated analytically so any seek gives the same frame.
+  // Overshoot stays small (~4%): use for emphasis only, never for quantities with limits.
+  function spring(x, { damping = .72, frequency = 2.2 } = {}) {
+    x = clamp(x); if (x >= 1) return 1;
+    const w = 2 * Math.PI * frequency, d = Math.sqrt(1 - damping ** 2);
+    return 1 - Math.exp(-damping * w * x) * (Math.cos(w * d * x) + damping / d * Math.sin(w * d * x));
+  }
+  // Text and objects enter by fading and rising a few pixels; nothing slides across the screen.
+  function enter(t, start, length = .55, rise = 14) {
+    const p = easeOutCubic(segment(t, start, start + length));
+    return { opacity: p, y: (1 - p) * rise, p, style: `opacity:${p.toFixed(3)};transform:translateY(${((1 - p) * rise).toFixed(2)}px)` };
+  }
+  // i-th item of a group: start + i * gap.
+  const stagger = (t, i, start, gap = .08, length = .5, easing = easeOutCubic) => segment(t, start + i * gap, start + i * gap + length, easing);
+  // 0 → 1 → 0 bump, e.g. a highlight that pulses once when something arrives.
+  const pulse = (t, at, length = .6) => Math.sin(Math.PI * segment(t, at, at + length));
+  // Interpolated SVG viewBox: a camera that frames the part being explained.
+  function camera(a, b, p) { return [a.x, a.y, a.w, a.h].map((v, i) => lerp(v, [b.x, b.y, b.w, b.h][i], p).toFixed(2)).join(' '); }
+  // Characters typed at a constant rate; the frame depends only on t.
+  const typed = (text, t, start, cps = 28) => text.slice(0, Math.max(0, Math.floor((t - start) * cps)));
+  function escape(value) {
+    return String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  }
+  function number(value, { locale = 'pt-BR', digits = 1 } = {}) {
+    return new Intl.NumberFormat(locale, { maximumFractionDigits: digits }).format(value);
+  }
+  global.LessonMotion = Object.freeze({ clamp, linear, easeInOutCubic, easeOutCubic, easeOutQuint, easeInOutQuart, spring, enter, stagger, pulse, camera, typed, lerp, segment, cubic, contain, seeded, escape, number });
+})(window);
+
+</script>
+  <script>
+/* Scene kit: building blocks for the screen kinds of a guided lesson.
+   Every function is pure: same state and time → same markup. Requires motion.js. */
+(function (global) {
+  'use strict';
+  const M = global.LessonMotion, esc = M.escape;
+  const op = v => `opacity="${M.clamp(v).toFixed(3)}"`;
+  // SVG attributes for an element entering with fade + small rise (see M.enter).
+  const rise = e => `opacity="${e.opacity.toFixed(3)}" transform="translate(0 ${e.y.toFixed(2)})"`;
+
+  // Full-width drawing. Size w×h to the content itself, with no empty margins: the drawing then
+  // fills the scene on desktop and stays readable when it shrinks to a phone width.
+  // `view` lets a camera frame part of the drawing; mark it so the checker knows clipping is
+  // intended and only data-qa-focal must stay in frame. `scroll` is a last resort for drawings
+  // that cannot be recomposed: a phone then pans a 760 px wide copy.
+  // `narrow: { body, w, h }` is a recomposed version (e.g. stacked vertically) shown only on phones;
+  // render both from the same state: CSS picks one, so render stays independent of the viewport.
+  function diagram(body, { w = 1200, h = 560, view, camera = false, scroll = false, defs = '', narrow = null } = {}) {
+    const one = (b, box, cls) => `<svg class="${cls}" viewBox="${box}" preserveAspectRatio="xMidYMid meet" role="img" ${camera ? 'data-qa-camera="câmera segue o foco"' : ''}>${defs}${b}</svg>`;
+    const wide = one(body, view || `0 0 ${w} ${h}`, narrow ? 'sc-only-wide' : '');
+    const tall = narrow ? one(narrow.body, narrow.view || `0 0 ${narrow.w} ${narrow.h}`, 'sc-only-narrow') : '';
+    return `<div class="sc-full ${scroll ? 'sc-wide" data-qa-scroll="diagrama rola no celular' : ''}">${wide}${tall}</div>`;
+  }
+  // Copy on the left, visual on the right: the screen's single text region. `say` is the idea in one sentence;
+  // `sub` a short complement; `read` an optional deeper explanation; `points` structured rules/examples/alerts:
+  // [{ lead, text, ex, warn }]. Optional `reveal` (number) shows only the first N points for progressive focus.
+  function split({ say, sub = '', read = '', points = null, reveal = null, visual, kicker = '' }) {
+    const list = Array.isArray(points) && points.length ? (reveal != null ? points.slice(0, reveal) : points) : [];
+    const pts = list.length
+      ? `<div class="sc-points" data-qa-text="points">${list.map((p, i) => `<div class="sc-pt ${p.warn ? 'warn' : ''} ${reveal != null && i < list.length - 1 ? 'dim' : ''}">${p.lead ? `<strong class="sc-pt-lead">${esc(p.lead)}</strong> ` : ''}<span>${esc(p.text || '')}</span>${p.ex ? `<div class="sc-pt-ex">${esc(p.ex)}</div>` : ''}</div>`).join('')}</div>`
+      : '';
+    return `<div class="sc-split"><div class="sc-copy">${kicker ? `<p class="sc-label">${kicker}</p>` : ''}<p class="sc-say" data-qa-text="say">${say}</p>${sub ? `<p class="sc-sub" data-qa-text="sub">${sub}</p>` : ''}${read ? `<p class="sc-read" data-qa-text="read">${read}</p>` : ''}${pts}</div><div class="sc-visual">${visual}</div></div>`;
+  }
+  // One big statement or number in the middle of the screen.
+  function hero({ big = '', say = '', sub = '', style = '' }) {
+    return `<div class="sc-center" style="${style}">${big ? `<p class="sc-big" data-qa-text="big">${big}</p>` : ''}${say ? `<p class="sc-say" data-qa-text="say">${say}</p>` : ''}${sub ? `<p class="sc-sub" data-qa-text="sub">${sub}</p>` : ''}</div>`;
+  }
+
+  // Terminal mock. `script[k]` holds the lines shown during step k: earlier steps appear complete,
+  // later steps are absent. A line is typed ({type:true,text,at,cps}) or shown ({text,at,cls,hl}).
+  // A highlight (hl) belongs to its own step only, so one thing is lit at a time; `keep: true` keeps it.
+  function terminal(state, time, script, { title = 'terminal', prompt = '$ ', badge = 'simulação' } = {}) {
+    let out = '';
+    script.forEach((lines, k) => {
+      if (k > state.step) return;
+      const t = k < state.step ? 1e9 : time;
+      for (const line of lines) {
+        if (t < line.at) continue;
+        if (line.type) {
+          const typed = M.typed(line.text, t, line.at, line.cps || 30), typing = typed.length < line.text.length;
+          out += `<span class="p">${esc(line.prompt ?? prompt)}</span><span class="k">${esc(typed)}</span>${typing ? '<span class="cursor"></span>' : ''}\n`;
+        } else {
+          const e = M.enter(t, line.at, .35, 6), hl = line.hl !== undefined && t >= line.hl && (k === state.step || line.keep);
+          out += `<span class="${line.cls || ''} ${hl ? 'hl' : ''}" style="${e.style};display:inline-block">${esc(line.text)}</span>\n`;
+        }
+      }
+    });
+    return `<div class="sc-center"><div class="mock" data-qa-text="terminal"><div class="mock-bar"><i></i><i></i><i></i><span>${esc(title)}</span><em>${esc(badge)}</em></div><pre>${out}</pre></div></div>`;
+  }
+  // App/screen mock: a device-like card with a title bar. `body` is HTML built from .app-* classes.
+  function app({ title, body, badge = 'simulação', note = '' }) {
+    return `<div class="sc-center"><div class="mock-app" data-qa-text="app"><div class="mock-app-bar"><b>${esc(title)}</b><em>${esc(badge)}</em></div><div class="mock-app-body">${body}</div></div>${note ? `<p class="sc-note">${esc(note)}</p>` : ''}</div>`;
+  }
+
+  // Practice screen with choice cards. Continuar stays disabled until an answer exists;
+  // the second step ("Conferir") reveals feedback specific to the chosen answer.
+  function quiz({ id, kicker = '', title, question, hint = '', options, correct, feedback, sources, lang = 'pt-BR' }) {
+    const T = { 'pt-BR': ['Escolha uma resposta', 'Conferir', 'Escolha uma resposta abaixo.', 'Boa. Agora confira.', 'Isso. Siga quando quiser.', 'Leia a explicação: ela mostra o que muda o resultado.', 'Resposta'], en: ['Choose an answer', 'Check', 'Choose an answer below.', 'Good. Now check it.', 'Right. Continue when ready.', 'Read the explanation: it shows what changes the result.', 'Answer'], es: ['Elige una respuesta', 'Comprobar', 'Elige una respuesta abajo.', 'Bien. Ahora compruébalo.', 'Correcto. Sigue cuando quieras.', 'Lee la explicación: muestra qué cambia el resultado.', 'Respuesta'] }[lang] || [];
+    for (const o of options) if (!feedback[o.value]) throw new Error(`Quiz ${id}: feedback missing for ${o.value}`);
+    return {
+      // The default (no answer) cannot reach the feedback step, so it is not a capture scenario.
+      id, kind: 'pratica', kicker, title, sources, initialInputs: { a: '' }, auditDefault: false,
+      controls: [{ key: 'a', type: 'choice', label: T[6], options }],
+      auditCases: [{ id: 'certa', inputs: { a: correct } }, { id: 'errada', inputs: { a: options.find(o => o.value !== correct).value } }],
+      ready: s => s.step > 0 || s.inputs.a !== '', waitLabel: T[0],
+      steps: [{ id: 'pergunta', label: '', duration: .6 }, { id: 'resposta', label: '', duration: .6, cta: T[1] }],
+      render({ state, time }) {
+        const a = state.inputs.a, e = M.enter(state.step === 0 ? time : 9, 0, .5), f = M.enter(state.step === 1 ? time : 0, .05, .5);
+        // The longest feedback is laid out invisibly before the answer, so nothing moves when it appears.
+        const longest = Object.values(feedback).reduce((x, y) => y.length > x.length ? y : x, '');
+        const fb = state.step === 1 && a ? `<p class="sc-feedback ${a === correct ? '' : 'wrong'}" style="${f.style}" data-qa-text="feedback">${esc(feedback[a])}</p>` : `<p class="sc-feedback" style="visibility:hidden" aria-hidden="true">${esc(longest)}</p>`;
+        return { html: `<div class="sc-center"><div class="sc-question" style="${e.style}"><p class="sc-say" data-qa-text="pergunta">${esc(question)}</p>${hint ? `<p class="sc-sub" data-qa-text="dica">${esc(hint)}</p>` : ''}${fb}</div></div>`, caption: state.step === 0 || !a ? (a ? T[3] : T[2]) : a === correct ? T[4] : T[5] };
+      }
+    };
+  }
+  // Summary cards: [{icon, text, sub}], entering one after another.
+  function cards(items, time) {
+    return `<div class="sc-cards">${items.map((c, n) => `<div class="sc-card" style="${M.enter(time, .1 + n * .18, .55).style}" data-qa-text="card${n}"><b aria-hidden="true">${c.icon || ''}</b><p>${c.text}</p>${c.sub ? `<span>${c.sub}</span>` : ''}</div>`).join('')}</div>`;
+  }
+  // Deterministic SVG box with automatic data-qa-text and auto-fit font size so text never overflows.
+  function box(x, y, w, h, txt, cls = '', sub = '') {
+    const id = `${Math.round(x)}-${Math.round(y)}`;
+    const s = String(txt || '');
+    const maxW = Math.max(40, w - 28);
+    const fs = Math.min(24, Math.max(13, Math.floor(maxW / Math.max(1, s.length * 0.62))));
+    return `<rect class="wbox ${cls}" x="${x}" y="${y}" width="${w}" height="${h}" rx="14"/><text class="wtxt" x="${x + w / 2}" y="${y + h / 2}" style="font-size:${fs}px" data-qa-text="b-${id}">${esc(s)}</text>${sub ? `<text class="wsub" x="${x + w / 2}" y="${y + h + 21}" data-qa-text="s-${id}">${esc(sub)}</text>` : ''}`;
+  }
+  // Stacked comparison visual (2–3 rows) for split.visual, spaced to avoid clipping.
+  function compare(rows, time = 9) {
+    const stepY = rows.length <= 2 ? 96 : 86, h = rows.length <= 2 ? 205 : 265;
+    const e = M.enter(time, .08, .45);
+    const body = rows.map((r, i) => box(15, 16 + i * stepY, 350, 52, r.txt, r.cls || '', r.sub || '')).join('');
+    return `<svg viewBox="0 0 380 ${h}" role="img"><g ${rise(e)}>${body}</g></svg>`;
+  }
+  // Compact full-topic cheatsheet grid for the final summary screen: [{n, t, p, ex}].
+  function cheatsheet(items, time = 9) {
+    const step = Math.min(.06, .45 / Math.max(1, items.length));
+    return `<div class="sc-cheatsheet">${items.map((it, i) => {
+      const e = M.enter(time, .04 + i * step, .35);
+      return `<div class="sc-cs-item" style="${e.style}" data-qa-text="cs-${i}"><div class="sc-cs-head"><strong>${esc(it.n)}</strong>${it.t ? `<em>${esc(it.t)}</em>` : ''}</div><p>${esc(it.p)}</p>${it.ex ? `<code>${esc(it.ex)}</code>` : ''}</div>`;
+    }).join('')}</div>`;
+  }
+  // Step-by-step worked problem (Math / Exact sciences): reveals one reasoning/calculation step per slide step.
+  function walkthrough({ problem, rows, state, time, badge = '' }) {
+    const shown = rows.slice(0, state.step + 1);
+    const list = shown.map((r, i) => {
+      const isNow = i === state.step;
+      const e = isNow ? M.enter(time, .05, .4) : { style: '' };
+      return `<div class="sc-step ${isNow ? 'now' : 'done'}" style="${e.style}" data-qa-text="ws-${i}"><span class="sc-step-n">${i + 1}</span><div class="sc-step-body">${r.calc ? `<code class="sc-calc">${esc(r.calc)}</code>` : ''}<p>${esc(r.text)}</p></div></div>`;
+    }).join('');
+    return `<div class="sc-walk"><div class="sc-prob" data-qa-text="prob">${badge ? `<em class="sc-prob-b">${esc(badge)}</em>` : ''}<p>${esc(problem)}</p></div><div class="sc-steps">${list}</div></div>`;
+  }
+  // Lightweight zero-dep syntax highlighter (SQL / JS / Python) — zero extra tokens per lesson.
+  function highlight(src) {
+    const tokens = [];
+    const put = (cls, raw) => { tokens.push(`<span class="${cls}">${esc(raw)}</span>`); return `\x00${tokens.length - 1}\x00`; };
+    let out = String(src || '')
+      .replace(/(--[^\n]*|\/\/[^\n]*)/g, m => put('hl-com', m))
+      .replace(/('(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*")/g, m => put('hl-str', m));
+    out = esc(out)
+      .replace(/\b(SELECT|FROM|WHERE|CREATE|TABLE|PRIMARY|KEY|FOREIGN|REFERENCES|NOT|NULL|UNIQUE|DEFAULT|INSERT|INTO|VALUES|UPDATE|SET|DELETE|INNER|LEFT|RIGHT|FULL|OUTER|JOIN|ON|AND|OR|LIKE|ILIKE|IS|IN|BETWEEN|ORDER|GROUP|BY|HAVING|LIMIT|AS|DISTINCT|COUNT|SUM|AVG|MIN|MAX|CASE|WHEN|THEN|ELSE|END|FUNCTION|CONST|LET|VAR|RETURN|IF|FOR|WHILE|DEF|CLASS|IMPORT|ASYNC|AWAIT)\b/gi, '<span class="hl-kw">$1</span>')
+      .replace(/\b(INT|INTEGER|BIGINT|SMALLINT|VARCHAR|CHAR|TEXT|DECIMAL|NUMERIC|FLOAT|DOUBLE|DATE|TIMESTAMP|BOOLEAN|BOOL|TRUE|FALSE)\b/gi, '<span class="hl-ty">$1</span>')
+      .replace(/\b(\d+(?:\.\d+)?)\b/g, '<span class="hl-num">$1</span>');
+    return out.replace(/\x00(\d+)\x00/g, (_, i) => tokens[Number(i)]);
+  }
+  function code(src, title = 'código', badge = 'SQL') {
+    return `<div class="mock" data-qa-text="code"><div class="mock-bar"><i></i><i></i><i></i><span>${esc(title)}</span><em>${esc(badge)}</em></div><pre style="min-height:auto;padding:16px 18px">${highlight(src)}</pre></div>`;
+  }
+  // Fill-in-the-blank code/SQL practice slide: learner types the missing clause/code and checks with causal feedback.
+  function codeFill({ id, kicker = 'Sua vez', title, prompt, before = '', after = '', placeholder = 'Digite o trecho...', accept = [], caseInsensitive = true, hint = '', okFeedback, badFeedback, sources, lang = 'pt-BR' }) {
+    const norm = s => {
+      const t = String(s || '').trim().replace(/\s+/g, ' ');
+      return caseInsensitive ? t.toLowerCase() : t;
+    };
+    const valid = accept.map(norm);
+    const sample = accept[0] || '';
+    return {
+      id, kind: 'pratica', kicker, title, sources, initialInputs: { code: '' }, auditDefault: false,
+      controls: [{ key: 'code', type: 'text', label: 'Código', placeholder }],
+      auditCases: [{ id: 'certa', inputs: { code: sample } }, { id: 'errada', inputs: { code: '???' } }],
+      ready: s => s.step > 0 || norm(s.inputs.code) !== '', waitLabel: 'Digite o trecho para conferir',
+      steps: [{ id: 'digitar', label: '', duration: .5 }, { id: 'conferir', label: '', duration: .5, cta: 'Conferir' }],
+      render({ state, time }) {
+        const val = state.inputs.code || '', ok = valid.includes(norm(val));
+        const e = M.enter(state.step === 0 ? time : 9, 0, .4), f = M.enter(state.step === 1 ? time : 0, .05, .4);
+        const slot = `<span class="code-slot ${state.step === 1 ? (ok ? 'ok' : 'bad') : ''}">${esc(val || '________')}</span>`;
+        const fbMsg = ok ? okFeedback : `${badFeedback} Resposta esperada: ${sample}`;
+        const fb = state.step === 1
+          ? `<p class="sc-feedback ${ok ? '' : 'wrong'}" style="${f.style}" data-qa-text="feedback">${esc(fbMsg)}</p>`
+          : `<p class="sc-feedback" style="visibility:hidden" aria-hidden="true">${esc(fbMsg)}</p>`;
+        return {
+          html: `<div class="sc-center"><div class="sc-codefill" style="${e.style}"><p class="sc-sub" style="margin:0 0 10px;color:var(--ink);font-weight:600" data-qa-text="prompt">${esc(prompt)}</p><div class="mock" data-qa-text="code"><div class="mock-bar"><i></i><i></i><i></i><span>complete o código</span><em>prática</em></div><pre style="min-height:auto;padding:16px 20px">${highlight(before)}${slot}${highlight(after)}</pre></div>${hint ? `<p class="sc-sub" style="margin-top:8px" data-qa-text="dica">${esc(hint)}</p>` : ''}${fb}</div></div>`,
+          caption: state.step === 0 ? (val.trim() ? 'Pronto. Clique em Conferir para testar seu código.' : 'Digite o trecho que falta no campo abaixo.') : ok ? 'Certo! Siga quando quiser.' : 'Compare seu trecho com a resposta esperada e entenda o porquê.'
+        };
+      }
+    };
+  }
+  // Real-keyboard hotkey practice slide (Excel, VS Code, OS, CLI): captures actual keystroke + clickable fallback for mobile.
+  function hotkeyPractice({ id, kicker = 'Prática · Teclado', title, prompt, accept = [], options = [], hint = '', okFeedback, badFeedback, sources }) {
+    const norm = s => String(s || '').trim().toLowerCase().replace(/\s+/g, '');
+    const valid = accept.map(norm);
+    const sample = accept[0] || '';
+    const renderKeys = s => s ? s.split('+').map(k => `<kbd class="hk-key">${esc(k)}</kbd>`).join('<span class="hk-plus">+</span>') : '<span class="hk-wait">Pressione o atalho no seu teclado…</span>';
+    return {
+      id, kind: 'pratica', kicker, title, sources, initialInputs: { hk: '' }, auditDefault: false,
+      controls: [{ key: 'hk', type: 'hotkey', label: 'Pressione no teclado', options }],
+      auditCases: [{ id: 'certa', inputs: { hk: sample } }, { id: 'errada', inputs: { hk: 'F1' } }],
+      ready: s => s.step > 0 || norm(s.inputs.hk) !== '', waitLabel: 'Pressione o atalho (ou clique abaixo)',
+      steps: [{ id: 'teclar', label: '', duration: .5 }, { id: 'conferir', label: '', duration: .5, cta: 'Conferir' }],
+      render({ state, time }) {
+        const val = state.inputs.hk || '', ok = valid.includes(norm(val));
+        const e = M.enter(state.step === 0 ? time : 9, 0, .4), f = M.enter(state.step === 1 ? time : 0, .05, .4);
+        const fbMsg = ok ? okFeedback : `${badFeedback} Você pressionou: ${val || '—'}. Esperado: ${sample}.`;
+        const fb = state.step === 1
+          ? `<p class="sc-feedback ${ok ? '' : 'wrong'}" style="${f.style}" data-qa-text="feedback">${esc(fbMsg)}</p>`
+          : `<p class="sc-feedback" style="visibility:hidden" aria-hidden="true">${esc(fbMsg)}</p>`;
+        const boxCls = state.step === 1 ? (ok ? 'ok' : 'bad') : val ? 'ready' : '';
+        return {
+          html: `<div class="sc-center"><div class="sc-question" style="${e.style}"><p class="sc-say" data-qa-text="pergunta">${esc(prompt)}</p><div class="hk-box ${boxCls}" data-qa-text="hk">${renderKeys(val)}</div>${hint ? `<p class="sc-sub" data-qa-text="dica">${esc(hint)}</p>` : ''}${fb}</div></div>`,
+          caption: state.step === 0 ? (val ? `Capturado: ${val}. Aperte Enter ou clique em Conferir.` : 'Aperte o atalho direto no seu teclado físico (ou toque numa opção abaixo no celular).') : ok ? 'Na mosca! Siga quando quiser.' : 'Veja o atalho esperado e tente fixar a combinação.'
+        };
+      }
+    };
+  }
+  // Decision-tree SVG visual for split.visual: Question → SIM (ok) / NÃO (warm or bad).
+  function decision({ q, yes, no, yesSub = '', noSub = '', noCls = 'warm', time = 9 }) {
+    const e = M.enter(time, .08, .45);
+    const body = `${box(40, 12, 320, 52, q, 'accent')}
+      <path d="M140 66 L95 112" stroke="var(--good)" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M260 66 L305 112" stroke="var(--warm)" stroke-width="3.5" stroke-linecap="round"/>
+      <text class="wtag ok" x="98" y="96" data-qa-text="dec-y">SIM</text>
+      <text class="wtag warm" x="302" y="96" data-qa-text="dec-n">NÃO</text>
+      ${box(10, 114, 180, 54, yes, 'ok', yesSub)}
+      ${box(210, 114, 180, 54, no, noCls, noSub)}`;
+    return `<svg viewBox="0 0 400 205" role="img"><g ${rise(e)}>${body}</g></svg>`;
+  }
+  // Before/After (Wrong vs Right) visual card for split.visual.
+  function diff({ wrong, right, why = '', time = 9 }) {
+    const e = M.enter(time, .08, .45);
+    return `<div class="sc-diff" style="${e.style}" data-qa-text="diff"><div class="sc-diff-row bad"><b>✕</b><span>${esc(wrong)}</span></div><div class="sc-diff-arrow">↓</div><div class="sc-diff-row ok"><b>✓</b><span>${esc(right)}</span></div>${why ? `<p class="sc-diff-why">${esc(why)}</p>` : ''}</div>`;
+  }
+  // Real software UI screenshot with optional spotlight highlight box ({ x, y, w, h } in % of image).
+  function spotlight({ img, alt = 'Interface do software', box = null, caption = '', time = 9 }) {
+    const e = M.enter(time, .06, .4);
+    const hl = box ? `<div class="sc-spot-box" style="left:${box.x}%;top:${box.y}%;width:${box.w}%;height:${box.h}%">${box.label ? `<span>${esc(box.label)}</span>` : ''}</div>` : '';
+    const tag = '<' + 'img src="' + esc(img) + '" alt="' + esc(alt) + '">';
+    return `<div class="sc-spot" style="${e.style}" data-qa-text="spot"><div class="sc-spot-frame">${tag}${hl}</div>${caption ? `<p class="sc-spot-cap">${esc(caption)}</p>` : ''}</div>`;
+  }
+  global.LessonKit = Object.freeze({ op, rise, diagram, split, hero, terminal, app, quiz, cards, box, compare, decision, diff, spotlight, cheatsheet, walkthrough, highlight, code, codeFill, hotkeyPractice });
+})(window);
+
+</script>
+  <script>
+/* Guided lesson player. Inline with pack.mjs for a self-contained lesson.
+   The learner sees one primary action (Continuar) and one narration line; the
+   capture tools drive the same state through seek/nextStep/play. */
+(function (global) {
+  'use strict';
+  const clone = value => structuredClone(value);
+  const UI = {
+    'pt-BR': { next: 'Continuar', finish: 'Fim da aula', back: 'Voltar', replay: 'Rever animação', sources: 'Fontes', close: 'Fechar', answer: 'Escolha uma resposta', index: 'Progresso da aula', slide: 'Tela', keys: 'ou use → e ←', failed: 'Não foi possível preparar a aula', none: 'Esta tela não depende de fonte externa.' },
+    en: { next: 'Continue', finish: 'End of lesson', back: 'Back', replay: 'Replay animation', sources: 'Sources', close: 'Close', answer: 'Choose an answer', index: 'Lesson progress', slide: 'Screen', keys: 'or use → and ←', failed: 'The lesson could not be prepared', none: 'This screen does not rely on an external source.' },
+    es: { next: 'Continuar', finish: 'Fin de la clase', back: 'Volver', replay: 'Repetir animación', sources: 'Fuentes', close: 'Cerrar', answer: 'Elige una respuesta', index: 'Progreso de la clase', slide: 'Pantalla', keys: 'o usa → y ←', failed: 'No se pudo preparar la clase', none: 'Esta pantalla no depende de una fuente externa.' }
+  };
+  function create({ root, title, slides, sources = [], lang = 'pt-BR', resources = [] }) {
+    root = typeof root === 'string' ? document.querySelector(root) : root;
+    if (!root || !slides?.length) throw new Error('A mount element and slides are required');
+    const t = UI[lang] || UI['pt-BR'];
+    const ids = new Set();
+    slides.forEach(slide => {
+      if (!slide.id || ids.has(slide.id)) throw new Error('Slide IDs must be unique');
+      ids.add(slide.id);
+      if (typeof slide.render !== 'function' || !slide.steps?.length) throw new Error(`Invalid scene ${slide.id}`);
+      const steps = new Set();
+      slide.steps.forEach(step => {
+        if (!step.id || steps.has(step.id) || !Number.isFinite(step.duration) || step.duration < 0) throw new Error(`Invalid step in ${slide.id}`);
+        steps.add(step.id);
+      });
+      for (const id of slide.sources || []) if (!sources.some(s => s.id === id)) throw new Error(`Unknown source ${id} in ${slide.id}`);
+    });
+    const esc = global.LessonMotion.escape;
+    const $ = role => root.querySelector(`[data-player="${role}"]`);
+    let state = { slide: 0, step: 0, time: 0, inputs: {} };
+    let playing = false, sequence = false, clock = 0, raf = 0, renderedSlide = -1;
+    const drafts = new Map();
+    const media = matchMedia('(prefers-reduced-motion: reduce)');
+    root.innerHTML = `<div class="lp" data-kind="">
+<header class="lp-top"><p class="lp-course">${esc(title)}</p><nav class="lp-progress" data-player="index" aria-label="${t.index}"></nav><button class="lp-ghost" data-command="sources" aria-expanded="false">${t.sources}</button></header>
+<main class="lp-stage"><div class="lp-head"><p class="lp-kicker" data-player="chapter"></p><h1 data-player="title" data-qa-text="lesson-title"></h1></div>
+<section class="lp-scene" data-player="scene" data-qa-boundary="scene" aria-live="off"></section>
+<section class="lp-inputs" data-player="inputs"></section></main>
+<footer class="lp-bar"><button class="lp-ghost lp-back" data-command="back">← ${t.back}</button>
+<div class="lp-narration"><p data-player="caption" aria-live="polite"></p><div class="lp-dots" data-player="steps" aria-hidden="true"></div></div>
+<button class="lp-ghost lp-replay" data-command="replay" aria-label="${t.replay}" title="${t.replay}">↺</button>
+<div class="lp-go"><button class="lp-primary" data-command="continue" data-player="continue"></button><span class="lp-keys">${t.keys}</span></div></footer>
+<aside class="lp-drawer" data-player="drawer" hidden><div class="lp-drawer-head"><h2>${t.sources}</h2><button class="lp-ghost" data-command="sources">${t.close}</button></div><div data-player="sources"></div></aside></div>`;
+    $('index').innerHTML = slides.map((s, i) => `<button data-slide="${i}" aria-label="${t.slide} ${i + 1}: ${esc(s.title)}"><span></span></button>`).join('');
+    function defaults(i) { return clone(slides[i].initialInputs || {}); }
+    function normalize(i, inputs) {
+      const result = { ...defaults(i), ...clone(inputs) };
+      for (const control of slides[i].controls || []) {
+        const key = control.key;
+        if (control.type === 'range' || control.type === 'number') {
+          const value = Number(result[key]);
+          if (!Number.isFinite(value)) throw new Error(`Invalid numeric input ${key}`);
+          result[key] = Math.max(control.min, Math.min(control.max, value));
+        }
+        if (control.options && control.type !== 'hotkey' && !control.options.some(o => String(o.value) === String(result[key])) && result[key] !== '') throw new Error(`Invalid option ${key}`);
+      }
+      return result;
+    }
+    function getState() { return clone(state); }
+    function duration() { return slides[state.slide].steps[state.step].duration; }
+    const lastStep = () => state.step === slides[state.slide].steps.length - 1;
+    const lastSlide = () => state.slide === slides.length - 1;
+    // A practice step may hold the learner until an answer exists: slide.ready(state) === false.
+    const blocked = () => !playing && slides[state.slide].ready?.(getState()) === false;
+    function pause() {
+      playing = false; cancelAnimationFrame(raf);
+      $('caption')?.setAttribute('aria-live', 'polite');
+      if ($('continue')) updateBar();
+    }
+    function updateBar() {
+      const slide = slides[state.slide], step = slide.steps[state.step];
+      const go = $('continue'), wait = blocked();
+      go.disabled = wait || (!playing && lastStep() && lastSlide());
+      const following = lastStep() ? null : slide.steps[state.step + 1];
+      go.textContent = wait ? (slide.waitLabel || t.answer) : !playing && !following && lastSlide() ? t.finish : `${(!playing && following?.cta) || t.next} →`;
+      root.querySelector('[data-command="back"]').disabled = state.slide === 0 && state.step === 0;
+      root.querySelector('[data-command="replay"]').hidden = !(step.duration > 0);
+    }
+    function render() {
+      const slide = slides[state.slide], step = slide.steps[state.step];
+      const context = { state: getState(), slide, step, time: state.time, progress: step.duration ? Math.min(1, state.time / step.duration) : 1, motion: global.LessonMotion };
+      const output = slide.render(context);
+      // Rebuilding the scene would reset a scrollable diagram to 0 on every frame; keep the learner's position.
+      const scrolled = renderedSlide === state.slide ? [...$('scene').querySelectorAll('[data-qa-scroll]')].map(e => [e.scrollLeft, e.scrollTop]) : [];
+      $('scene').innerHTML = typeof output === 'string' ? output : output.html;
+      $('scene').querySelectorAll('[data-qa-scroll]').forEach((e, i) => { if (scrolled[i]) [e.scrollLeft, e.scrollTop] = scrolled[i]; });
+      renderedSlide = state.slide;
+      const caption = typeof output === 'string' ? step.label : output.caption ?? step.label;
+      // Do not announce animated numeric changes dozens of times per second.
+      if ($('caption').textContent !== caption) $('caption').textContent = caption;
+      $('steps').innerHTML = slide.steps.length > 1 ? slide.steps.map((_, i) => `<i class="${i < state.step ? 'done' : i === state.step ? 'now' : ''}"></i>`).join('') : '';
+      root.querySelectorAll('[data-output]').forEach(o => { const c = (slide.controls || []).find(c => c.key === o.dataset.output); o.textContent = c.format ? c.format(state.inputs[c.key]) : `${state.inputs[c.key]}${c.unit || ''}`; });
+      root.querySelectorAll('[data-choice]').forEach(b => b.setAttribute('aria-pressed', String(String(state.inputs[b.dataset.choice]) === b.dataset.value)));
+      updateBar();
+    }
+    function mountInputs() {
+      const controls = slides[state.slide].controls || [];
+      $('inputs').hidden = !controls.length;
+      $('inputs').innerHTML = controls.map(c => {
+        const id = `input-${state.slide}-${c.key}`, value = state.inputs[c.key];
+        if (c.type === 'choice') return `<div class="lp-choices" role="group" aria-label="${esc(c.label)}"><span class="lp-label">${esc(c.label)}</span>${c.options.map(o => `<button class="lp-choice" data-choice="${esc(c.key)}" data-value="${esc(o.value)}" aria-pressed="false">${esc(o.label)}</button>`).join('')}</div>`;
+        if (c.type === 'select') return `<label class="lp-label" for="${id}">${esc(c.label)}</label><select id="${id}" data-input="${esc(c.key)}">${c.options.map(o => `<option value="${esc(o.value)}" ${String(value) === String(o.value) ? 'selected' : ''}>${esc(o.label)}</option>`).join('')}</select>`;
+        if (c.type === 'textarea') return `<label class="lp-label" for="${id}">${esc(c.label)}</label><textarea id="${id}" data-input="${esc(c.key)}">${esc(value)}</textarea>`;
+        if (c.type === 'text') return `<label class="lp-label" for="${id}">${esc(c.label)}</label><input id="${id}" class="lp-text" data-input="${esc(c.key)}" type="text" autocomplete="off" spellcheck="false" placeholder="${esc(c.placeholder || '')}" value="${esc(value)}">`;
+        if (c.type === 'hotkey') return `<div class="lp-choices" role="group" aria-label="${esc(c.label)}"><span class="lp-label">${esc(c.label)} (ou clique no celular):</span>${(c.options || []).map(o => `<button class="lp-choice" data-choice="${esc(c.key)}" data-value="${esc(o.value)}" aria-pressed="false">${esc(o.label)}</button>`).join('')}</div>`;
+        const output = c.type === 'range' ? `<output for="${id}" class="lp-value" data-output="${esc(c.key)}"></output>` : '';
+        return `<label class="lp-label" for="${id}">${esc(c.label)}</label><input id="${id}" data-input="${esc(c.key)}" type="${c.type === 'range' ? 'range' : 'number'}" min="${c.min}" max="${c.max}" step="${c.step || 1}" value="${esc(value)}">${output}`;
+      }).join('');
+    }
+    function mountSources() {
+      const own = slides[state.slide].sources || [];
+      const item = s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>${s.note ? `<p>${esc(s.note)}</p>` : ''}</li>`;
+      $('sources').innerHTML = `<h3>${esc(slides[state.slide].title)}</h3>${own.length ? `<ul>${sources.filter(s => own.includes(s.id)).map(item).join('')}</ul>` : `<p>${t.none}</p>`}${sources.length ? `<h3>${t.sources}</h3><ul>${sources.map(item).join('')}</ul>` : ''}`;
+    }
+    function mountSlide() {
+      const slide = slides[state.slide];
+      root.querySelector('.lp').dataset.kind = slide.kind || '';
+      root.querySelector('.lp').dataset.layout = slide.layout || 'stage';
+      $('title').textContent = slide.title;
+      $('chapter').textContent = slide.kicker || slide.chapter || '';
+      $('index').querySelectorAll('button').forEach((b, i) => { b.className = i < state.slide ? 'done' : ''; i === state.slide ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'); });
+      mountInputs(); mountSources();
+    }
+    function seek(query = {}) {
+      pause();
+      const i = query.slide ?? 0;
+      if (!Number.isInteger(i) || i < 0 || i >= slides.length) throw new Error('Slide index out of range');
+      const k = query.step ?? 0;
+      if (!Number.isInteger(k) || k < 0 || k >= slides[i].steps.length) throw new Error('Step index out of range');
+      const time = query.time ?? slides[i].steps[k].duration;
+      if (!Number.isFinite(time) || time < 0) throw new Error('Invalid local time');
+      state = { slide: i, step: k, time: Math.min(time, slides[i].steps[k].duration), inputs: normalize(i, query.inputs || {}) };
+      mountSlide(); render();
+      return getState();
+    }
+    function updateInputs(patch) {
+      pause(); state.inputs = normalize(state.slide, { ...state.inputs, ...patch });
+      render(); return getState();
+    }
+    function tick(now) {
+      if (!playing) return;
+      state.time = Math.min(duration(), (now - clock) / 1000);
+      render();
+      if (state.time >= duration()) {
+        if (sequence && !lastStep()) { state.step++; state.time = 0; clock = now; }
+        else { pause(); return; }
+      }
+      raf = requestAnimationFrame(tick);
+    }
+    function start(wholeScene) {
+      sequence = wholeScene;
+      if (media.matches || duration() === 0) { state.time = duration(); pause(); render(); return; }
+      playing = true; $('caption').setAttribute('aria-live', 'off');
+      clock = performance.now() - state.time * 1000;
+      raf = requestAnimationFrame(tick);
+    }
+    function nextStep({ animate = true } = {}) {
+      pause();
+      if (lastStep()) return getState();
+      state.step++; state.time = animate && !media.matches ? 0 : duration();
+      render();
+      if (animate && !media.matches) start(false);
+      return getState();
+    }
+    function previousStep() { pause(); state.step = Math.max(0, state.step - 1); state.time = duration(); render(); return getState(); }
+    function reset() { pause(); state.step = 0; state.time = 0; render(); start(false); return getState(); }
+    function play() {
+      pause();
+      if (state.time >= duration()) {
+        if (lastStep()) { state.step = 0; state.time = 0; }
+        else { state.step++; state.time = 0; }
+      }
+      start(true);
+    }
+    function replay() { pause(); state.time = 0; render(); start(false); }
+    function goToSlide(i, { atEnd = false } = {}) {
+      i = Math.max(0, Math.min(slides.length - 1, i));
+      drafts.set(state.slide, state.inputs);
+      const step = atEnd ? slides[i].steps.length - 1 : 0;
+      seek({ slide: i, step, time: atEnd ? undefined : 0, inputs: drafts.get(i) || {} });
+      if (!atEnd) start(false); // entering a screen plays its first step, then waits
+    }
+    // The single forward action: finish a running step, else advance a step, else the next screen.
+    function proceed() {
+      if (playing) { pause(); state.time = duration(); render(); return getState(); }
+      if (blocked()) return getState();
+      if (!lastStep()) return nextStep();
+      if (!lastSlide()) goToSlide(state.slide + 1);
+      return getState();
+    }
+    function back() {
+      if (playing || state.step > 0) return previousStep();
+      if (state.slide > 0) goToSlide(state.slide - 1, { atEnd: true });
+      return getState();
+    }
+    function toggleSources(force) {
+      const drawer = $('drawer'), open = force ?? drawer.hidden;
+      drawer.hidden = !open;
+      root.querySelectorAll('[data-command="sources"]')[0].setAttribute('aria-expanded', String(open));
+    }
+    const commands = { continue: proceed, back, replay, sources: () => toggleSources(), nextStep, previousStep, reset, play, pause, previousSlide: () => goToSlide(state.slide - 1), nextSlide: () => goToSlide(state.slide + 1) };
+    root.addEventListener('click', event => {
+      const button = event.target.closest('button');
+      if (!button || !root.contains(button) || button.disabled) return;
+      if (button.dataset.slide !== undefined) goToSlide(Number(button.dataset.slide));
+      else if (button.dataset.choice) updateInputs({ [button.dataset.choice]: button.dataset.value });
+      else if (commands[button.dataset.command]) commands[button.dataset.command]();
+    });
+    root.addEventListener('input', event => {
+      const key = event.target.dataset.input;
+      if (key) updateInputs({ [key]: event.target.type === 'range' || event.target.type === 'number' ? Number(event.target.value) : event.target.value });
+    });
+    function formatHotkey(e) {
+      if (['Control', 'Shift', 'Alt', 'Meta'].includes(e.key)) return '';
+      const parts = [];
+      if (e.ctrlKey || e.metaKey) parts.push('Ctrl');
+      if (e.altKey) parts.push('Alt');
+      if (e.shiftKey && !['+', '=', '%', '$', '!'].includes(e.key)) parts.push('Shift');
+      const kmap = { ArrowDown: '↓', ArrowUp: '↑', ArrowLeft: '←', ArrowRight: '→', ' ': 'Espaço', PageUp: 'PgUp', PageDown: 'PgDn' };
+      const k = kmap[e.key] || (e.key.length === 1 ? e.key.toUpperCase() : e.key);
+      parts.push(k);
+      return parts.join('+');
+    }
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !$('drawer').hidden) { toggleSources(false); return; }
+      if (event.defaultPrevented || document.querySelector('dialog[open]') || event.target.closest('input,textarea,select,[contenteditable="true"]')) return;
+      const hk = (slides[state.slide].controls || []).find(c => c.type === 'hotkey');
+      if (hk && state.step === 0) {
+        if (event.key === 'Enter' && !event.ctrlKey && !event.altKey && !event.shiftKey) {
+          if (!blocked()) { event.preventDefault(); proceed(); }
+          return;
+        }
+        const combo = formatHotkey(event);
+        if (combo) { event.preventDefault(); updateInputs({ [hk.key]: combo }); }
+        return;
+      }
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      const action = { ArrowRight: proceed, ArrowLeft: back, PageDown: proceed, PageUp: back }[event.key];
+      if (action) { event.preventDefault(); action(); }
+      if (event.code === 'Space' && !event.target.closest('button,a,summary')) { event.preventDefault(); proceed(); }
+    });
+    const api = {
+      ready: false, seek, getState, updateInputs, nextStep, previousStep, reset, play, pause, replay, proceed, back,
+      get playing() { return playing; },
+      getManifest: () => ({ title, lang, sources: clone(sources), slides: slides.map(s => ({ id: s.id, kind: s.kind || '', kicker: s.kicker || s.chapter || '', title: s.title, sources: clone(s.sources || []), auditDefault: s.auditDefault !== false, steps: s.steps.map(step => ({ ...step })), initialInputs: clone(s.initialInputs || {}), auditCases: clone(s.auditCases || []) })) }),
+      getCaptureRoot: () => $('scene')
+    };
+    api.readyPromise = Promise.all([
+      document.fonts.ready,
+      ...resources.map(src => new Promise((resolve, reject) => { const image = new Image(); image.onload = resolve; image.onerror = () => reject(new Error(`Asset failed: ${src.slice(0, 100)}`)); image.src = src; }))
+    ]).then(() => { seek({ slide: 0, step: 0, time: 0 }); start(false); api.ready = true; return api; }).catch(error => { api.error = error.message; $('scene').textContent = `${t.failed}: ${error.message}`; throw error; });
+    return api;
+  }
+  global.LessonPlayer = Object.freeze({ create });
+})(window);
+
+</script>
+  <script>
+    const M = LessonMotion, K = LessonKit;
+
+    const SOURCES = [
+      { id: 'ms-fn', title: 'Microsoft Support — Funções do Excel (por categoria, PT-BR)', url: 'https://support.microsoft.com/pt-br/office/fun%C3%A7%C3%B5es-do-excel-por-categoria-5f91f4e9-7b42-46d2-9bd1-63f26486c0eb', note: 'Sintaxe oficial em PT-BR (separador ponto e vírgula ";") para SOMA, MÉDIA, CONT.NÚM, CONT.VALORES, SE, SOMASE, CONT.SE, PROCV, PROCX e códigos de erro.' }
+    ];
+
+    // 1. Abertura
+    const s01 = {
+      id: 'abertura', kind: 'abertura', kicker: 'Excel · Fórmulas',
+      title: 'Quais fórmulas resolvem 90% das planilhas e provas?',
+      steps: [{ id: 's0', label: '', duration: 0.8 }, { id: 's1', label: '', duration: 0.7 }],
+      render({ state, time }) {
+        const e1 = M.enter(time, 0.08, 0.45), e2 = state.step === 1 ? M.enter(time, 0.05, 0.4) : { opacity: 0, y: 8 };
+        const body = `<g ${K.rise(e1)}>
+          ${K.box(20, 52, 200, 62, 'SOMA · MÉDIA · CONT', 'accent', 'resumo')}
+          ${K.box(240, 52, 200, 62, 'SE · SOMASE · CONT.SE', 'warm', 'condicionais')}
+          ${K.box(460, 52, 200, 62, 'PROCV · PROCX · ERROS', 'ok', 'busca e diagnóstico')}
+        </g><g ${K.rise(e2)}>
+          <text class="wtag" x="340" y="172" data-qa-text="ab-t">Você vai digitar fórmulas reais em PT-BR e testar resultados ao vivo</text>
+        </g>`;
+        return {
+          html: K.diagram(body, { w: 680, h: 194 }),
+          caption: state.step === 0 ? 'O Excel tem mais de 450 funções, mas um núcleo de ~12 resolve quase tudo.' : 'Atenção: no Excel em Português, o separador de argumentos é ponto e vírgula (;).'
+        };
+      }
+    };
+
+    // 2. Mock — Planilha de Vendas + Barra de Fórmulas real
+    const s02 = {
+      id: 'mock-planilha', kind: 'mock', kicker: 'Nosso caso real',
+      title: 'A planilha onde vamos construir todas as fórmulas',
+      sources: ['ms-fn'],
+      steps: [{ id: 'ver', label: '', duration: 0.8 }],
+      render({ time }) {
+        const html = `<div class="sc-center" style="gap:10px">
+          ${K.spotlight({ img: 'data:image/png;base64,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', alt: 'Barra de fórmulas real (fx) do Microsoft Excel', time })}
+          <table class="xl-tbl" data-qa-text="t0">
+            <thead><tr><th></th><th>A (Vendedor)</th><th>B (Região)</th><th>C (Qtd)</th><th>D (Valor)</th><th>E (Status)</th></tr></thead>
+            <tbody>
+              <tr><td class="rn">2</td><td>Ana</td><td>SP</td><td>4</td><td>600</td><td>Pago</td></tr>
+              <tr><td class="rn">3</td><td>Bruno</td><td>RJ</td><td>2</td><td>250</td><td>Pago</td></tr>
+              <tr><td class="rn">4</td><td>Carla</td><td>SP</td><td>5</td><td>800</td><td>Pendente</td></tr>
+              <tr><td class="rn">5</td><td>Diego</td><td>MG</td><td>3</td><td>450</td><td>Pago</td></tr>
+            </tbody>
+          </table>
+        </div>`;
+        return { html, caption: 'Toda fórmula é digitada na barra fx começando sempre com o sinal de igual (=).' };
+      }
+    };
+
+    // 3. Explicar — Anatomia da fórmula (: vs ;)
+    const s03 = {
+      id: 'explicar-anatomia', kind: 'explicar', kicker: 'Base obrigatória',
+      title: 'Dois pontos (:) significa ATÉ · Ponto e vírgula (;) significa E',
+      sources: ['ms-fn'],
+      steps: [{ id: 'p1', label: '', duration: 0.6 }, { id: 'p2', label: '', duration: 0.6 }, { id: 'p3', label: '', duration: 0.6 }],
+      render({ state, time }) {
+        return {
+          html: K.split({
+            say: 'Trocar <span class="sc-term">:</span> por <span class="sc-term">;</span> muda completamente o resultado da fórmula.',
+            points: [
+              { lead: 'Dois pontos (:) = intervalo contínuo (ATÉ):', text: 'pega todas as células do início ao fim.', ex: '=SOMA(D2:D5) → soma D2 + D3 + D4 + D5' },
+              { lead: 'Ponto e vírgula (;) = células separadas (E):', text: 'pega SOMENTE as células citadas.', ex: '=SOMA(D2;D5) → soma só D2 + D5', warn: true },
+              { lead: 'Precedência matemática:', text: '1º Parênteses () → 2º Potência (^) → 3º Multiplicação/Divisão (* /) → 4º Soma/Subtração (+ -).' }
+            ],
+            reveal: state.step + 1,
+            visual: K.diff({ wrong: '=SOMA(D2;D5) achando que soma D2, D3, D4 e D5', right: '=SOMA(D2:D5) usa ":" para somar o intervalo inteiro', why: 'Pegadinha nº 1 de concurso de Excel!', time })
+          }),
+          caption: state.step === 0 ? '":" (dois pontos) = ATÉ.' : state.step === 1 ? '";" (ponto e vírgula) = E (separa argumentos ou células avulsas).' : 'Na dúvida de precedência, use parênteses: =(A1+A2)/2.'
+        };
+      }
+    };
+
+    // 4. CodeFill 1 — SOMA com intervalo
+    const s04 = K.codeFill({
+      id: 'code-soma', kicker: 'Prática 1 · Fórmula',
+      title: 'Escreva a fórmula para somar todos os valores de D2 até D5',
+      prompt: 'Digite a fórmula completa (começando com =) que soma o intervalo contínuo de D2 até D5:',
+      before: 'fx  ',
+      after: '',
+      placeholder: '=SOMA(D2:D5)',
+      accept: ['=SOMA(D2:D5)', '=SOMA(D2:D5 )'],
+      hint: 'Use =SOMA(...) com dois pontos (:) para pegar de D2 até D5.',
+      okFeedback: 'Exato! =SOMA(D2:D5) soma D2+D3+D4+D5 = 2.100.',
+      badFeedback: 'Lembre: comece com =, nome da função SOMA e intervalo com dois pontos (D2:D5).'
+    });
+
+    // 4b. Explicar — Fixar Célula com $ (Relativa, Absoluta e Mista)
+    const s04b = {
+      id: 'explicar-fixar', kind: 'explicar', kicker: 'Fixar célula ($)',
+      title: 'Como travar linha e coluna com o cifrão ($)',
+      sources: ['ms-fn'],
+      steps: [{ id: 'p1', label: '', duration: 0.6 }, { id: 'p2', label: '', duration: 0.6 }, { id: 'p3', label: '', duration: 0.6 }],
+      render({ state, time }) {
+        return {
+          html: K.split({
+            say: 'O <span class="sc-term">$</span> trava o que vem logo depois dele: antes da letra trava a <span class="sc-term">coluna</span>, antes do número trava a <span class="sc-term">linha</span>.',
+            points: [
+              { lead: 'Relativa (F1) — sem $:', text: 'muda livremente quando você arrasta a fórmula (F1 vira F2, F3... ou G1, H1...).' },
+              { lead: 'Absoluta ($F$1) — dois $:', text: 'trava coluna F E linha 1. Nunca muda, para qualquer lado que você arrastar (atalho: F4!).', ex: '=D2*$F$1 (taxa fixa em F1)', warn: true },
+              { lead: 'Mistas (F$1 ou $F1) — um $:', text: 'F$1 trava só a linha 1 (ideal para cabeçalho no topo); $F1 trava só a coluna F (ideal para tabela de preços na esquerda).' }
+            ],
+            reveal: state.step + 1,
+            visual: K.compare([
+              { txt: '$F$1 → Absoluta (trava tudo)', cls: 'ok', sub: 'não muda ao arrastar' },
+              { txt: 'F$1 → Mista (trava linha 1)', cls: 'accent', sub: 'coluna anda, linha 1 fica' },
+              { txt: '$F1 → Mista (trava coluna F)', cls: 'warm', sub: 'linha anda, coluna F fica' }
+            ], time)
+          }),
+          caption: 'Dica: clique em cima de F1 na barra de fórmulas e aperte F4 para girar o $ automaticamente.'
+        };
+      }
+    };
+
+    // 4c. Mecanismo — Simulador de Arrastar Fórmula com $
+    const s04c = {
+      id: 'mec-arrastar', kind: 'diagrama', kicker: 'Simulador · Fixar $',
+      title: 'Veja o que acontece ao arrastar =D2*F1 para baixo',
+      sources: ['ms-fn'],
+      initialInputs: { trava: 'sem' },
+      controls: [{
+        key: 'trava', type: 'choice', label: 'Fórmula em E2 (taxa de 10% está em F1)',
+        options: [
+          { value: 'sem', label: 'Sem travar (=D2*F1)' },
+          { value: 'abs', label: 'Travada (=D2*$F$1)' }
+        ]
+      }],
+      auditCases: [{ id: 'sem', inputs: { trava: 'sem' } }, { id: 'abs', inputs: { trava: 'abs' } }],
+      steps: [{ id: 'ver', label: '', duration: 0.5 }],
+      render({ state }) {
+        const ok = state.inputs.trava === 'abs';
+        const rows = ok
+          ? [
+              { r: 2, f: '=D2*$F$1', res: '60 (600 × 10%)', cls: 'hit' },
+              { r: 3, f: '=D3*$F$1', res: '25 (250 × 10%)', cls: 'hit' },
+              { r: 4, f: '=D4*$F$1', res: '80 (800 × 10%)', cls: 'hit' }
+            ]
+          : [
+              { r: 2, f: '=D2*F1', res: '60 (ok só na 1ª!)', cls: 'hit' },
+              { r: 3, f: '=D3*F2', res: '0 (F2 está vazia!)', cls: 'dim' },
+              { r: 4, f: '=D4*F3', res: '0 (F3 está vazia!)', cls: 'dim' }
+            ];
+        const html = `<div class="sc-center">
+          <div class="xl-fx" data-qa-text="afx">F1 = 10% (taxa fixa) · Arrastando E2 até E4:</div>
+          <table class="xl-tbl" data-qa-text="at"><thead><tr><th>Célula</th><th>Fórmula gerada ao arrastar</th><th>Resultado</th></tr></thead><tbody>
+            ${rows.map(x => `<tr class="${x.cls}"><td class="rn">E${x.r}</td><td>${x.f}</td><td>${x.res}</td></tr>`).join('')}
+          </tbody></table>
+        </div>`;
+        return { html, caption: ok ? 'Com $F$1, D2 avança para D3 e D4, mas a taxa F1 fica travada em todas as linhas!' : 'Sem $, F1 escorrega para F2 e F3 (células vazias) e zera todos os cálculos abaixo!' };
+      }
+    };
+
+    // 4d. CodeFill — Fixar célula com $
+    const s04d = K.codeFill({
+      id: 'code-fixar', kicker: 'Prática · Fixar $',
+      title: 'Trave a célula F1 para poder arrastar a fórmula',
+      prompt: 'Multiplique D2 (relativa) pela taxa fixa em F1 (absoluta — travando coluna e linha com $):',
+      before: 'fx  ',
+      after: '',
+      placeholder: '=D2*$F$1',
+      accept: ['=D2*$F$1', '=$F$1*D2', '=D2*F$1'],
+      hint: 'Coloque $ antes da letra F e $ antes do número 1 ($F$1).',
+      okFeedback: 'Perfeito! =D2*$F$1 permite arrastar para todas as linhas mantendo F1 travada.',
+      badFeedback: 'Use =D2*$F$1 (com cifrão antes do F e antes do 1 para travar totalmente).'
+    });
+
+    // 5. Explicar — Estatísticas (MÁXIMO vs MAIOR)
+    const s05 = {
+      id: 'explicar-estatisticas', kind: 'explicar', kicker: 'Estatísticas',
+      title: 'MÁXIMO pega o 1º · MAIOR pega qualquer posição (k)',
+      sources: ['ms-fn'],
+      steps: [{ id: 'p1', label: '', duration: 0.6 }, { id: 'p2', label: '', duration: 0.6 }, { id: 'p3', label: '', duration: 0.6 }],
+      render({ state, time }) {
+        return {
+          html: K.split({
+            say: 'Use <span class="sc-term">MAIOR(intervalo; k)</span> quando quiser o 2º ou 3º maior valor.',
+            points: [
+              { lead: 'MÉDIA(D2:D5):', text: 'soma só os números e divide pela quantidade de números (ignora texto e células vazias, mas CONTA zero!).', ex: '=MÉDIA(D2:D5) → 525' },
+              { lead: 'MÁXIMO / MÍNIMO:', text: 'retornam o maior (800) ou menor (250) valor do intervalo.' },
+              { lead: 'MAIOR(int; k) e MENOR(int; k):', text: 'exigem 2 argumentos! k é a posição no ranking.', ex: '=MAIOR(D2:D5;2) → 600 (2º maior)', warn: true }
+            ],
+            reveal: state.step + 1,
+            visual: K.compare([
+              { txt: '=MÁXIMO(D2:D5) → 800', cls: 'accent', sub: 'sempre o 1º (1 argumento)' },
+              { txt: '=MAIOR(D2:D5; 2) → 600', cls: 'ok', sub: 'escolhe o ranking k (2 arg.)' },
+              { txt: '=MÉDIA(D2:D5) → 525', cls: 'warm', sub: 'ignora vazias, mas conta 0!' }
+            ], time)
+          }),
+          caption: 'Atenção: se uma célula tiver o número 0, ela entra na MÉDIA; se estiver vazia, é ignorada.'
+        };
+      }
+    };
+
+    // 6. Explicar — Contagens (CONT.NÚM vs CONT.VALORES vs CONTAR.VAZIO)
+    const s06 = {
+      id: 'explicar-contagens', kind: 'explicar', kicker: 'Contagens',
+      title: 'CONT.NÚM conta números · CONT.VALORES conta tudo preenchido',
+      sources: ['ms-fn'],
+      steps: [{ id: 's0', label: '', duration: 0.8 }],
+      render({ time }) {
+        return {
+          html: K.split({
+            say: 'O trio de contagem responde perguntas diferentes sobre o mesmo intervalo.',
+            points: [
+              { lead: 'CONT.NÚM(intervalo):', text: 'conta SOMENTE células com números (ou datas, que são números no Excel). Ignora textos!', ex: '=CONT.NÚM(A2:A5) → 0 (são nomes!)' },
+              { lead: 'CONT.VALORES(intervalo):', text: 'conta TODA célula não vazia (textos, números, erros).', ex: '=CONT.VALORES(A2:A5) → 4' },
+              { lead: 'CONTAR.VAZIO(intervalo):', text: 'conta apenas as células em branco.', warn: true }
+            ],
+            visual: K.decision({ q: 'A célula tem texto (ex.: "Ana")?', yes: 'CONT.VALORES conta', yesSub: 'qualquer preenchida', no: 'CONT.NÚM conta', noSub: 'apenas números/datas', noCls: 'accent', time })
+          }),
+          caption: 'Clássica de prova: aplicar CONT.NÚM numa coluna de nomes sempre devolve 0!'
+        };
+      }
+    };
+
+    // 7. Prática 2 — Contagens
+    const s07 = K.quiz({
+      id: 'pratica-cont', kicker: 'Sua vez',
+      title: 'Teste o trio de contagem',
+      question: 'No intervalo A1:A5 temos: "Ana", 10, (vazia), "Bia", 25. Qual será o resultado de =CONT.NÚM(A1:A5) e =CONT.VALORES(A1:A5)?',
+      hint: 'Conte quantos são números puros vs quantas células não estão vazias.',
+      correct: 'b',
+      options: [
+        { value: 'a', label: 'CONT.NÚM = 4 · CONT.VALORES = 2' },
+        { value: 'b', label: 'CONT.NÚM = 2 · CONT.VALORES = 4' },
+        { value: 'c', label: 'CONT.NÚM = 2 · CONT.VALORES = 5' }
+      ],
+      feedback: {
+        b: 'Correto: há 2 números (10 e 25 → CONT.NÚM = 2) e 4 células preenchidas ao todo (CONT.VALORES = 4; a vazia não entra).',
+        a: 'Inverteu as duas funções: CONT.NÚM só conta números (2), e CONT.VALORES conta todas as preenchidas (4).',
+        c: 'CONT.VALORES ignora a célula vazia, por isso dá 4 e não 5.'
+      }
+    });
+
+    // 8. Explicar — Função SE
+    const s08 = {
+      id: 'explicar-se', kind: 'explicar', kicker: 'Lógica · SE',
+      title: 'SE toma decisões com 3 argumentos obrigatórios',
+      sources: ['ms-fn'],
+      steps: [{ id: 'p1', label: '', duration: 0.6 }, { id: 'p2', label: '', duration: 0.6 }, { id: 'p3', label: '', duration: 0.6 }],
+      render({ state, time }) {
+        return {
+          html: K.split({
+            say: '<span class="sc-term">=SE(teste; se_verdadeiro; se_falso)</span> escolhe entre dois caminhos.',
+            points: [
+              { lead: '1º argumento (Teste lógico):', text: 'uma comparação usando =, >, <, >=, <= ou <> (diferente).', ex: 'D2>=500' },
+              { lead: '2º e 3º argumentos (Resultados):', text: 'o que mostrar se for VERDADEIRO e se for FALSO.' },
+              { lead: 'Regra de aspas:', text: 'textos vão SEMPRE entre aspas duplas ("Meta"); números e fórmulas vão SEM aspas.', ex: '=SE(D2>=500;"Meta";"Abaixo")', warn: true }
+            ],
+            reveal: state.step + 1,
+            visual: K.decision({ q: 'D2 >= 500 ?', yes: '"Meta"', yesSub: '2º argumento (Verdadeiro)', no: '"Abaixo"', noSub: '3º argumento (Falso)', time })
+          }),
+          caption: 'No Excel, o operador "diferente" é <> (menor e maior juntos), nunca !=.'
+        };
+      }
+    };
+
+    // 9. CodeFill 2 — Função SE
+    const s09 = K.codeFill({
+      id: 'code-se', kicker: 'Prática 2 · Fórmula',
+      title: 'Monte a função SE para bater a meta de 500',
+      prompt: 'Complete a fórmula para retornar "Meta" quando D2>=500 e "Abaixo" caso contrário:',
+      before: 'fx  =SE(D2>=500;',
+      after: ')',
+      placeholder: '"Meta";"Abaixo"',
+      accept: ['"Meta";"Abaixo"', '"Meta"; "Abaixo"'],
+      hint: 'Separe os dois textos com ponto e vírgula (;) e coloque aspas duplas em cada texto.',
+      okFeedback: 'Perfeito! =SE(D2>=500;"Meta";"Abaixo") devolve "Meta" para Ana (600) e "Abaixo" para Bruno (250).',
+      badFeedback: 'Use aspas duplas nos dois textos separados por ponto e vírgula: "Meta";"Abaixo".'
+    });
+
+    // 10. Explicar — CONT.SE e SOMASE
+    const s10 = {
+      id: 'explicar-condicionais', kind: 'explicar', kicker: 'Condicionais',
+      title: 'CONT.SE conta com filtro · SOMASE soma com filtro',
+      sources: ['ms-fn'],
+      steps: [{ id: 's0', label: '', duration: 0.8 }],
+      render({ time }) {
+        return {
+          html: K.split({
+            say: '<span class="sc-term">CONT.SE</span> tem 2 argumentos; <span class="sc-term">SOMASE</span> tem 3.',
+            points: [
+              { lead: 'CONT.SE(intervalo; critério):', text: 'conta quantas linhas batem com a condição.', ex: '=CONT.SE(B2:B5;"SP") → 2' },
+              { lead: 'SOMASE(int_critério; critério; int_soma):', text: 'procura o critério na 1ª coluna e soma os números correspondentes da 3ª coluna.', ex: '=SOMASE(B2:B5;"SP";D2:D5) → 1400' },
+              { lead: 'Pegadinha dos operadores:', text: 'critérios com >, < ou >= precisam de ASPAS DUPLAS! Ex.: ">300" (nunca >300 sem aspas).', warn: true }
+            ],
+            visual: K.diff({ wrong: '=SOMASE(D2:D5; >300)', right: '=SOMASE(D2:D5; ">300")', why: 'Operadores de comparação no critério vão sempre entre aspas!', time })
+          }),
+          caption: 'Precisa de 2 ou mais critérios ao mesmo tempo? Use CONT.SES ou SOMASES (com S no final).'
+        };
+      }
+    };
+
+    // 11. Mecanismo — Simulador SOMASE / CONT.SE
+    const s11 = {
+      id: 'mec-somase', kind: 'diagrama', kicker: 'Simulador · SOMASE',
+      title: 'Teste critérios diferentes na planilha de vendas',
+      sources: ['ms-fn'],
+      initialInputs: { crit: 'sp' },
+      controls: [{
+        key: 'crit', type: 'choice', label: 'Critério',
+        options: [
+          { value: 'sp', label: 'Região = "SP"' },
+          { value: 'pago', label: 'Status = "Pago"' },
+          { value: 'gt400', label: 'Valor > 400' }
+        ]
+      }],
+      auditCases: [{ id: 'sp', inputs: { crit: 'sp' } }, { id: 'gt', inputs: { crit: 'gt400' } }],
+      steps: [{ id: 'ver', label: '', duration: 0.5 }],
+      render({ state }) {
+        const rows = [
+          { r: 2, v: 'Ana', reg: 'SP', val: 600, st: 'Pago' },
+          { r: 3, v: 'Bruno', reg: 'RJ', val: 250, st: 'Pago' },
+          { r: 4, v: 'Carla', reg: 'SP', val: 800, st: 'Pendente' },
+          { r: 5, v: 'Diego', reg: 'MG', val: 450, st: 'Pago' }
+        ];
+        const c = state.inputs.crit;
+        const ok = x => c === 'sp' ? x.reg === 'SP' : c === 'pago' ? x.st === 'Pago' : x.val > 400;
+        const hits = rows.filter(ok), soma = hits.reduce((a, b) => a + b.val, 0);
+        const fx = c === 'sp' ? '=SOMASE(B2:B5;"SP";D2:D5)' : c === 'pago' ? '=SOMASE(E2:E5;"Pago";D2:D5)' : '=SOMASE(D2:D5;">400")';
+        const html = `<div class="sc-center">
+          <div class="xl-fx" data-qa-text="sfx">${fx}  →  <b>${soma}</b>  (${hits.length} linhas)</div>
+          <table class="xl-tbl" data-qa-text="st"><thead><tr><th></th><th>A</th><th>B (Região)</th><th>D (Valor)</th><th>E (Status)</th></tr></thead><tbody>
+            ${rows.map(x => `<tr class="${ok(x) ? 'hit' : 'dim'}"><td class="rn">${x.r}</td><td>${x.v}</td><td>${x.reg}</td><td>${x.val}</td><td>${x.st}</td></tr>`).join('')}
+          </tbody></table>
+        </div>`;
+        return { html, caption: `Apenas as ${hits.length} linhas verdes atendem ao critério, somando ${soma}.` };
+      }
+    };
+
+    // 12. CodeFill 3 — CONT.SE
+    const s12 = K.codeFill({
+      id: 'code-somase', kicker: 'Prática 3 · Fórmula',
+      title: 'Conte quantas vendas foram feitas em SP',
+      prompt: 'Escreva a fórmula CONT.SE para contar quantas vezes "SP" aparece no intervalo B2:B5:',
+      before: 'fx  ',
+      after: '',
+      placeholder: '=CONT.SE(B2:B5;"SP")',
+      accept: ['=CONT.SE(B2:B5;"SP")', '=CONT.SE(B2:B5; "SP")'],
+      hint: 'Sintaxe: =CONT.SE(intervalo; "critério").',
+      okFeedback: 'Correto! =CONT.SE(B2:B5;"SP") retorna 2 (Ana e Carla).',
+      badFeedback: 'Use =CONT.SE(B2:B5;"SP") com ponto e vírgula e aspas duplas em "SP".'
+    });
+
+    // 13. Explicar — PROCV e PROCX
+    const s13 = {
+      id: 'explicar-procv', kind: 'explicar', kicker: 'Procura e Referência',
+      title: 'PROCV busca na 1ª coluna · PROCX busca em qualquer direção',
+      sources: ['ms-fn'],
+      steps: [{ id: 'p1', label: '', duration: 0.6 }, { id: 'p2', label: '', duration: 0.6 }, { id: 'p3', label: '', duration: 0.6 }],
+      render({ state, time }) {
+        return {
+          html: K.split({
+            say: '<span class="sc-term">PROCV</span> tem 4 argumentos — e o 4º (<span class="sc-term">FALSO / 0</span>) evita resultados errados.',
+            points: [
+              { lead: '=PROCV(o_que_busca; tabela; nº_coluna; FALSO):', text: 'procura o valor na 1ª coluna da tabela e devolve o dado da coluna nº X na mesma linha.', ex: '=PROCV("Carla";A2:E5;4;0) → 800' },
+              { lead: 'Por que usar 0 (FALSO) no final?', text: 'FALSO/0 exige correspondência EXATA. Se omitir, o Excel assume VERDADEIRO (aproximada) e pode trazer o valor errado!', warn: true },
+              { lead: 'Limitação do PROCV → PROCX:', text: 'PROCV só olha da esquerda para a direita. No Excel 365, =PROCX(busca; col_busca; col_retorno) busca em qualquer direção e já é exato por padrão!' }
+            ],
+            reveal: state.step + 1,
+            visual: K.compare([
+              { txt: 'PROCV → só esquerda → direita', cls: 'warm', sub: 'sempre coloque 0 ou FALSO no fim!' },
+              { txt: 'PROCX → qualquer direção', cls: 'ok', sub: 'exato por padrão (Excel 365)' }
+            ], time)
+          }),
+          caption: 'Na prática e em provas: PROCV sem o 4º argumento FALSO/0 é uma das maiores fontes de erro.'
+        };
+      }
+    };
+
+    // 14. CodeFill 4 — PROCV
+    const s14 = K.codeFill({
+      id: 'code-procv', kicker: 'Prática 4 · Fórmula',
+      title: 'Complete o PROCV com correspondência exata',
+      prompt: 'Queremos buscar "Carla" na tabela A2:E5, trazer a 4ª coluna (Valor) e exigir correspondência EXATA (0 ou FALSO):',
+      before: 'fx  =PROCV("Carla";A2:E5;',
+      after: ')',
+      placeholder: '4;0  ou  4;FALSO',
+      accept: ['4;0', '4; 0', '4;FALSO', '4; FALSO'],
+      hint: 'Faltam os 2 últimos argumentos: número da coluna (4) e correspondência exata (0 ou FALSO).',
+      okFeedback: 'Exato! =PROCV("Carla";A2:E5;4;0) procura "Carla" na coluna A e devolve 800 da 4ª coluna (D).',
+      badFeedback: 'Faltou o número da coluna (4) seguido de ponto e vírgula e 0 (ou FALSO) para busca exata.'
+    });
+
+    // 15. Explicar — Os 5 Erros Clássicos do Excel
+    const s15 = {
+      id: 'explicar-erros', kind: 'explicar', kicker: 'Diagnóstico',
+      title: 'O que cada mensagem de erro está tentando te dizer',
+      sources: ['ms-fn'],
+      steps: [{ id: 'p1', label: '', duration: 0.6 }, { id: 'p2', label: '', duration: 0.6 }, { id: 'p3', label: '', duration: 0.6 }],
+      render({ state, time }) {
+        return {
+          html: K.split({
+            say: 'Cada código <span class="sc-term">#ERRO</span> aponta exatamente o que quebrou na fórmula.',
+            points: [
+              { lead: '#NOME? e #VALOR!:', text: '#NOME? = nome da função escrito errado (ex.: =SOMAA) ou texto sem aspas. #VALOR! = conta com texto (ex.: ="Ana"+5).' },
+              { lead: '#DIV/0! e #REF!:', text: '#DIV/0! = divisão por zero ou célula vazia. #REF! = você excluiu uma linha/coluna usada pela fórmula.' },
+              { lead: '#N/D (Não Disponível):', text: 'o valor procurado no PROCV/PROCX não foi encontrado! Use =SEERRO(fórmula;"Não encontrado") para tratar.', warn: true }
+            ],
+            reveal: state.step + 1,
+            visual: K.compare([
+              { txt: '#NOME? → digitou função errado', cls: 'warm', sub: 'ou esqueceu aspas no texto' },
+              { txt: '#N/D → PROCV não achou o valor', cls: 'accent', sub: 'trate com =SEERRO(...)' },
+              { txt: '#REF! → apagou célula usada', cls: 'bad', sub: 'referência perdida' }
+            ], time)
+          }),
+          caption: 'Lembre também: #### não é erro de fórmula — é só coluna estreita demais.'
+        };
+      }
+    };
+
+    // 16. Prova real — Planilha final calculando
+    const s16 = {
+      id: 'prova-real', kind: 'mock', kicker: 'Prova real',
+      title: 'A planilha de vendas inteira automatizada',
+      sources: ['ms-fn'],
+      steps: [{ id: 'fim', label: '', duration: 0.8 }],
+      render({ time }) {
+        const e = M.enter(time, 0.08, 0.45);
+        const body = `
+          <div class="app-row"><span>=SOMA(D2:D5)</span><b>2.100</b></div>
+          <div class="app-row"><span>=SOMASE(B2:B5;"SP";D2:D5)</span><b>1.400</b></div>
+          <div class="app-row"><span>=SE(D2>=500;"Meta";"Abaixo")</span><b>Meta</b></div>
+          <div class="app-row"><span>=PROCV("Carla";A2:E5;4;0)</span><b>800</b></div>
+          <div class="app-toast" style="${e.style}">Todas as fórmulas atualizam automaticamente se qualquer venda mudar</div>`;
+        return { html: K.app({ title: 'Painel de fórmulas · vendas.xlsx', body, badge: 'simulação' }), caption: 'Com essas fórmulas, você nunca mais recalcula nada na mão.' };
+      }
+    };
+
+    // 17. Revisão Ativa 1/3 (retomando início: : vs ;)
+    const s17 = K.quiz({
+      id: 'rev-ativa-1', kicker: 'Revisão ativa · 1/3',
+      title: 'Puxe da memória: ":" vs ";"',
+      question: 'Se A1=10, A2=20, A3=30 e A4=40, qual é a diferença entre =SOMA(A1:A4) e =SOMA(A1;A4)?',
+      hint: '":" = ATÉ; ";" = E.',
+      correct: 'a',
+      options: [
+        { value: 'a', label: '=SOMA(A1:A4) dá 100 · =SOMA(A1;A4) dá 50' },
+        { value: 'b', label: 'Ambas dão 100 (são equivalentes no Excel PT-BR)' },
+        { value: 'c', label: '=SOMA(A1;A4) retorna #VALOR!' }
+      ],
+      feedback: {
+        a: 'Correto: A1:A4 soma o intervalo todo (10+20+30+40 = 100), enquanto A1;A4 soma apenas A1 e A4 (10+40 = 50).',
+        b: 'Nunca são equivalentes! Trocar ":" por ";" é uma das pegadinhas mais clássicas de prova.',
+        c: 'Não dá erro: ponto e vírgula é válido e apenas separa células avulsas.'
+      }
+    });
+
+    // 18. Revisão Ativa 2/3 (retomando meio: MAIOR vs MÁXIMO)
+    const s18 = K.quiz({
+      id: 'rev-ativa-2', kicker: 'Revisão ativa · 2/3',
+      title: 'Puxe da memória: ranking e contagem',
+      question: 'No intervalo D2:D5 temos os valores 600, 250, 800 e 450. Qual fórmula retorna o SEGUNDO maior valor (600)?',
+      hint: 'MÁXIMO só pega o 1º; qual função aceita a posição k?',
+      correct: 'c',
+      options: [
+        { value: 'a', label: '=MÁXIMO(D2:D5;2)' },
+        { value: 'b', label: '=MENOR(D2:D5;2)' },
+        { value: 'c', label: '=MAIOR(D2:D5;2)' }
+      ],
+      feedback: {
+        c: 'Correto: =MAIOR(D2:D5;2) ordena do maior para o menor e retorna o 2º valor (600).',
+        a: 'MÁXIMO pega o maior número entre todos os argumentos (entre o intervalo e o número 2, retornaria 800!).',
+        b: 'MENOR(D2:D5;2) retorna o 2º MENOR valor (450), não o 2º maior.'
+      }
+    });
+
+    // 19. Revisão Ativa 3/3 (estilo banca: Erros + PROCV)
+    const s19 = K.quiz({
+      id: 'rev-ativa-3', kicker: 'Revisão ativa · 3/3',
+      title: 'Questão estilo banca: diagnóstico de erro',
+      question: 'Você digitou =PROCV("Marcos";A2:E5;4;0), mas "Marcos" não existe na coluna A. Qual erro o Excel exibe na célula?',
+      hint: 'É o erro específico de "valor não disponível / não encontrado".',
+      correct: 'b',
+      options: [
+        { value: 'a', label: '#NOME?' },
+        { value: 'b', label: '#N/D' },
+        { value: 'c', label: '#REF!' }
+      ],
+      feedback: {
+        b: 'Correto: #N/D (Não Disponível) significa que a função de procura (PROCV/PROCX) não encontrou o valor buscado.',
+        a: '#NOME? acontece quando o nome da função está escrito errado (ex.: =PROCVV) ou falta aspas num texto.',
+        c: '#REF! acontece quando uma linha ou coluna usada na fórmula foi excluída.'
+      }
+    });
+
+    // 20. Resumo Completo Enxuto (Cola Rápida)
+    const s20 = {
+      id: 'resumo-completo', kind: 'resumo', kicker: 'Resumo completo',
+      title: 'Cola rápida: fórmulas essenciais do Excel (PT-BR)',
+      steps: [{ id: 'sheet', label: '', duration: 0.9 }],
+      render({ time }) {
+        return {
+          html: K.cheatsheet([
+            { n: '1. : vs ; e Fixar $', t: 'Base', p: '":" = ATÉ; ";" = E. $ trava o que vem depois ($A$1 absoluta, A$1 linha, $A1 col.).', ex: '=SOMA(A1:A4) · =D2*$F$1 (F4)' },
+            { n: '2. SOMA / MÉDIA', t: 'Básicas', p: 'MÉDIA ignora texto e vazia, mas CONTA o número zero (0).', ex: '=MÉDIA(D2:D5)' },
+            { n: '3. MÁXIMO vs MAIOR', t: 'Ranking', p: 'MÁXIMO/MÍNIMO = extremos; MAIOR/MENOR(int;k) = posição k.', ex: '=MAIOR(D2:D5;2)' },
+            { n: '4. Contagens', t: 'Trio CONT', p: 'CONT.NÚM (números), CONT.VALORES (preenchidas), CONTAR.VAZIO.', ex: '=CONT.VALORES(A2:A5)' },
+            { n: '5. Função SE', t: 'Lógica', p: '3 argumentos: teste; verdadeiro; falso. Textos entre "aspas".', ex: '=SE(D2>=500;"Meta";"Abaixo")' },
+            { n: '6. CONT.SE / SOMASE', t: 'Com filtro', p: 'Operadores no critério vão entre aspas (">300"). Plural = vários.', ex: '=SOMASE(B2:B5;"SP";D2:D5)' },
+            { n: '7. PROCV / PROCX', t: 'Busca', p: 'PROCV(val;tab;col;0) só esq→dir. PROCX busca em qualquer direção.', ex: '=PROCV("Carla";A2:E5;4;0)' },
+            { n: '8. Erros Clássicos', t: 'Diagnóstico', p: '#NOME?(digitação), #VALOR!(texto+num), #DIV/0!, #REF!(apagou), #N/D(PROCV).', ex: '=SEERRO(fórmula;"-")' }
+          ], time),
+          caption: 'Guarde esta tela: as fórmulas e pegadinhas que resolvem praticamente qualquer planilha ou prova.'
+        };
+      }
+    };
+
+    window.lesson = LessonPlayer.create({
+      root: '#lesson',
+      title: 'Fórmulas Essenciais do Excel (PT-BR)',
+      lang: 'pt-BR',
+      sources: SOURCES,
+      slides: [s01, s02, s03, s04, s04b, s04c, s04d, s05, s06, s07, s08, s09, s10, s11, s12, s13, s14, s15, s16, s17, s18, s19, s20]
+    });
+  </script>
+</body>
+</html>
