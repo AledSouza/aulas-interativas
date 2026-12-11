@@ -1151,7 +1151,7 @@ svg .qmark { font-size:44px; font-weight:760; fill:var(--warm); text-anchor:midd
               { lead: 'Prática 5 (A maior pegadinha de prova!):', text: 'deixe SÓ as colunas importantes — no Power BI, o que deixa lento é a quantidade de COLUNAS, e NÃO a quantidade de linhas!', warn: true }
             ],
             reveal: state.step + 1,
-            visual: K.decision({ q: 'O que mais pesa no Power BI?', yes: 'Muitas COLUNAS', yesSub: 'remova toda coluna inútil!', no: 'Muitas linhas', noSub: 'o motor comprime linhas bem', noCls: 'accent', time })
+            visual: K.decision({ q: 'O que mais pesa no Power BI?', yes: 'Muitas COLUNAS', yesSub: 'corte colunas inúteis!', no: 'Muitas linhas', noSub: 'comprime bem linhas', noCls: 'accent', time })
           }),
           caption: 'De nada adianta um dashboard lindo se ele trava por excesso de colunas desnecessárias.'
         };
