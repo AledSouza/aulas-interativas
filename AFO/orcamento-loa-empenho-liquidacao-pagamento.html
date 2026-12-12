@@ -1002,7 +1002,7 @@ svg .qmark { font-size:44px; font-weight:760; fill:var(--warm); text-anchor:midd
               { lead: 'Nota de Empenho (NE):', text: 'documento formal (pode ser dispensado em casos especiais; o EMPENHO, nunca!).' }
             ],
             reveal: state.step + 1,
-            visual: K.decision({ q: 'Pode fazer despesa sem empenho?', yes: 'NUNCA! (Art. 60)', yesSub: 'empenho é sempre prévio', no: 'Nota de Empenho (NE)', noSub: 'esta sim pode ser dispensada', noCls: 'accent', time })
+            visual: K.decision({ q: 'O empenho prévio é obrigatório?', yes: 'SEMPRE! (Art. 60)', yesSub: 'vedada despesa sem empenho', no: 'Só a Nota (NE)', noSub: 'pode ser dispensada por lei', noCls: 'accent', time })
           }),
           caption: 'Cuidado na prova: a NOTA de empenho pode ser dispensada em casos especiais; o EMPENHO prévio, nunca!'
         };
