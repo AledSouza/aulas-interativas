@@ -277,7 +277,7 @@ svg .qmark { font-size:44px; font-weight:760; fill:var(--warm); text-anchor:midd
   </style>
 </head>
 <body>
-  <div id="root"></div>
+  <div id="lesson"></div>
   <script>
 /* Pure motion helpers. No clocks, timers, DOM reads or hidden random state. */
 (function (global) {
@@ -1217,30 +1217,37 @@ svg .qmark { font-size:44px; font-weight:760; fill:var(--warm); text-anchor:midd
     });
 
     // 16. Resumo Completo — Cola Rápida
-    const s16 = K.cheatsheet({
-      id: 'resumo-completo', kicker: 'Resumo Completo · Módulo 3',
+    const s16 = {
+      id: 'resumo-completo', kind: 'resumo', kicker: 'Resumo Completo · Módulo 3',
       title: 'Cola rápida: Modelagem dos Dados no Power BI',
-      caption: 'Guarde esta tela: todo o Módulo 3 (Modelagem e Relacionamentos) revisado em 1 minuto.',
-      items: [
-        { title: '1. Tabela Fato (f)', tag: 'TRANSAÇÕES', desc: 'Dados quantificáveis e históricos para contas (soma, média, divisão). Muitas linhas.', ex: 'fBase Completa · Licitações · Servidores' },
-        { title: '2. Tabela Dimensão (d)', tag: 'CLASSIFICAÇÃO', desc: 'Registros ÚNICOS (sem repetição). Classifica/filtra e pode atender várias Fatos.', ex: 'dCalendário (1 linha/dia) · dNDD' },
-        { title: '3. Relacionamentos', tag: 'PROCV / PROCH', desc: 'Liga tabelas por um código em comum para uma filtrar a outra.', ex: 'Substitui PROCV e PROCH do Excel' },
-        { title: '4. Regra Proibida', tag: 'ATENÇÃO', desc: 'Em hipótese alguma relacione duas Tabelas Fato entre si.', ex: 'Causa erro nos números dos visuais' },
-        { title: '5. Direção do Filtro', tag: 'ÚNICO vs AMBOS', desc: 'Único (1 sentido) ou Ambos (ida e volta). Regra: SEMPRE Dimensão → Fato.', ex: 'Seta aponta p/ fBase Completa' },
-        { title: '6. Esquema Estrela', tag: 'PADRÃO IDEAL', desc: '1 Fato no centro cercada diretamente por tabelas Dimensão.', ex: 'dCalendário + dNDD → fBase Completa' },
-        { title: '7. Floco de Neve', tag: 'SNOWFLAKE', desc: 'Dimensão ligada em outra Dimensão ligada à Fato.', ex: 'Mesclar no Power Query → vira Estrela!' },
-        { title: '8. Cardinalidade', tag: '1 e *', desc: '1:* (Dim → Fato, ideal) · 1:1 (Dim ↔ Dim) · *:* (checar duplicatas e evitar!).', ex: '1 = único · * = muitos' }
-      ]
-    });
+      sources: ['enap-m3', 'ms-pbi'],
+      steps: [{ id: 'sheet', label: '', duration: 0.8 }],
+      render({ time }) {
+        return {
+          html: K.cheatsheet([
+            { n: '1. Tabela Fato (f)', t: 'TRANSAÇÕES', p: 'Dados quantificáveis e históricos para contas (soma, média, divisão). Muitas linhas.', ex: 'fBase Completa · Licitações · Servidores' },
+            { n: '2. Tabela Dimensão (d)', t: 'CLASSIFICAÇÃO', p: 'Registros ÚNICOS (sem repetição). Classifica/filtra e pode atender várias Fatos.', ex: 'dCalendário (1 linha/dia) · dNDD' },
+            { n: '3. Relacionamentos', t: 'PROCV / PROCH', p: 'Liga tabelas por um código em comum para uma filtrar a outra.', ex: 'Substitui PROCV e PROCH do Excel' },
+            { n: '4. Regra Proibida', t: 'ATENÇÃO', p: 'Em hipótese alguma relacione duas Tabelas Fato entre si.', ex: 'Causa erro nos números dos visuais' },
+            { n: '5. Direção do Filtro', t: 'ÚNICO vs AMBOS', p: 'Único (1 sentido) ou Ambos (ida e volta). Regra: SEMPRE Dimensão → Fato.', ex: 'Seta aponta p/ fBase Completa' },
+            { n: '6. Esquema Estrela', t: 'PADRÃO IDEAL', p: '1 Fato no centro cercada diretamente por tabelas Dimensão.', ex: 'dCalendário + dNDD → fBase Completa' },
+            { n: '7. Floco de Neve', t: 'SNOWFLAKE', p: 'Dimensão ligada em outra Dimensão ligada à Fato.', ex: 'Mesclar no Power Query → vira Estrela!' },
+            { n: '8. Cardinalidade', t: '1 e *', p: '1:* (Dim → Fato, ideal) · 1:1 (Dim ↔ Dim) · *:* (checar duplicatas e evitar!).', ex: '1 = único · * = muitos' }
+          ], time),
+          caption: 'Guarde esta tela: todo o Módulo 3 (Modelagem e Relacionamentos) revisado em 1 minuto.'
+        };
+      }
+    };
 
     const slides = [
       s01, s02, s03, s04, s05, s06, s07, s08,
       s09, s10, s11, s12, s13, s14, s15, s16
     ];
 
-    window.LessonPlayer.mount(document.getElementById('root'), {
+    window.lesson = LessonPlayer.create({
+      root: '#lesson',
       title: 'Power BI — Módulo 3: Modelagem dos Dados',
-      subtitle: 'Tabelas Fato, Dimensão, Esquema Estrela, Direção do Filtro e Cardinalidade',
+      lang: 'pt-BR',
       sources: SOURCES,
       slides
     });
