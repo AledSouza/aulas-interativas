@@ -888,11 +888,11 @@ svg .qmark { font-size:44px; font-weight:760; fill:var(--warm); text-anchor:midd
       render({ state, time }) {
         return {
           html: K.split({
-            say: 'Antes de empenhar 1 real, o gasto nasce no trio <span class="sc-term">PPA → LDO → LOA</span> (todos de iniciativa do Executivo).',
+            say: 'O gasto nasce no trio <span class="sc-term">PPA → LDO → LOA</span> (iniciativa do Executivo).',
             points: [
-              { lead: 'PPA (Plano Plurianual — 4 anos):', text: 'planejamento de médio prazo: define Diretrizes, Objetivos e Metas (DOM). Vai do 2º ano de um mandato até o 1º ano do mandato seguinte!' },
-              { lead: 'LDO (Lei de Diretrizes Orçamentárias — anual):', text: 'é a PONTE entre PPA e LOA. Define metas/prioridades do ano seguinte, orienta a LOA e trata de alterações tributárias.' },
-              { lead: 'LOA (Lei Orçamentária Anual — anual):', text: 'o orçamento na prática! ESTIMA as receitas e FIXA as despesas do ano (1º jan a 31 dez). É daqui que sai a dotação dos R$ 50.000!', warn: true }
+              { lead: 'PPA (4 anos):', text: 'médio prazo — Diretrizes, Objetivos e Metas (DOM). Vai do 2º ano de um mandato ao 1º do seguinte.' },
+              { lead: 'LDO (anual):', text: 'PONTE entre PPA e LOA. Define metas/prioridades do ano seguinte e orienta a LOA.' },
+              { lead: 'LOA (anual):', text: 'ESTIMA receitas e FIXA despesas (1º jan a 31 dez). Daqui sai a dotação dos R$ 50.000!', warn: true }
             ],
             reveal: state.step + 1,
             visual: K.compare([
@@ -909,7 +909,7 @@ svg .qmark { font-size:44px; font-weight:760; fill:var(--warm); text-anchor:midd
     // 3b. Por dentro da LOA + Créditos Adicionais
     const s03b = {
       id: 'explicar-loa-detalhe', kind: 'explicar', kicker: 'LOA e Créditos Adicionais',
-      title: 'Os 3 orçamentos da LOA — e o que fazer se o dinheiro acabar',
+      title: 'Os 3 orçamentos da LOA e os Créditos Adicionais',
       sources: ['cf-165', 'lei-4320'],
       steps: [{ id: 'p1', label: '', duration: 0.6 }, { id: 'p2', label: '', duration: 0.6 }, { id: 'p3', label: '', duration: 0.6 }],
       render({ state, time }) {
@@ -995,11 +995,11 @@ svg .qmark { font-size:44px; font-weight:760; fill:var(--warm); text-anchor:midd
       render({ state, time }) {
         return {
           html: K.split({
-            say: 'O <span class="sc-term">Empenho</span> é o ato da autoridade competente que cria para o Estado obrigação de pagamento.',
+            say: 'O <span class="sc-term">Empenho</span> cria para o Estado obrigação de pagamento.',
             points: [
-              { lead: 'O que faz na prática:', text: 'deduz R$ 50.000 da dotação disponível no orçamento (garante que aquele dinheiro não será gasto em outra coisa).' },
-              { lead: 'Regra de ouro (art. 60):', text: 'é VEDADA a realização de despesa sem prévio empenho! E o empenho não pode exceder o limite dos créditos concedidos.', warn: true },
-              { lead: 'Nota de Empenho (NE):', text: 'documento que formaliza o empenho (pode ser dispensada em casos especiais previstos em lei, mas o EMPENHO nunca é dispensado!).' }
+              { lead: 'Na prática:', text: 'deduz R$ 50.000 da dotação disponível (reserva o dinheiro p/ o fornecedor).' },
+              { lead: 'Regra de ouro (art. 60):', text: 'é VEDADA despesa sem prévio empenho, que não pode exceder o crédito.', warn: true },
+              { lead: 'Nota de Empenho (NE):', text: 'documento formal (pode ser dispensado em casos especiais; o EMPENHO, nunca!).' }
             ],
             reveal: state.step + 1,
             visual: K.decision({ q: 'Pode fazer despesa sem empenho?', yes: 'NUNCA! (Art. 60)', yesSub: 'empenho é sempre prévio', no: 'Nota de Empenho (NE)', noSub: 'esta sim pode ser dispensada', noCls: 'accent', time })
@@ -1064,11 +1064,11 @@ svg .qmark { font-size:44px; font-weight:760; fill:var(--warm); text-anchor:midd
       render({ state, time }) {
         return {
           html: K.split({
-            say: 'A <span class="sc-term">Liquidação</span> verifica o <span class="sc-term">direito adquirido pelo credor</span> com base nos documentos comprobatórios.',
+            say: 'A <span class="sc-term">Liquidação</span> verifica o <span class="sc-term">direito adquirido do credor</span>.',
             points: [
-              { lead: 'O que a liquidação apura (3 itens do art. 63):', text: '1) a origem e o objeto do que se deve pagar; 2) a importância exata a pagar; 3) a quem se deve pagar.' },
-              { lead: 'Documentos usados:', text: 'contrato/ajuste + Nota de Empenho + comprovantes da entrega do material ou prestação do serviço (Nota Fiscal atestada!).' },
-              { lead: 'Efeito prático:', text: 'nos 10 notebooks, só depois que o fiscal confere as máquinas funcionando e "atesta" a nota fiscal é que a despesa está liquidada!', warn: true }
+              { lead: '3 itens apurados (art. 63):', text: '1) origem e objeto; 2) importância exata a pagar; 3) a quem pagar.' },
+              { lead: 'Documentos usados:', text: 'contrato + Nota de Empenho + comprovante da entrega (Nota Fiscal atestada).' },
+              { lead: 'Nos 10 notebooks:', text: 'só após o fiscal conferir as máquinas e atestar a NF a despesa está liquidada!', warn: true }
             ],
             reveal: state.step + 1,
             visual: K.diff({ wrong: 'Achar que "liquidar" significa "pagar a conta" (senso comum)', right: 'Em AFO, Liquidar = CONFERIR a entrega e reconhecer a dívida', why: 'O dinheiro só sai da conta no 3º estágio (Pagamento)!', time })
