@@ -1243,12 +1243,12 @@ svg .qmark { font-size:44px; font-weight:760; fill:var(--warm); text-anchor:midd
       render({ state, time }) {
         return {
           html: K.split({
-            say: 'Quatro <span class="sc-term">pegadinhas de vocabulário</span> que derrubam na hora de marcar V ou F:',
+            say: 'Quatro <span class="sc-term">pegadinhas</span> reais dos exercícios ENAP:',
             points: [
-              { lead: '1. Características do BI:', text: '"Manipulação dos dados" é VERDADEIRA (tratar/cruzar); "Realização de auditorias" é FALSA.' },
-              { lead: '2. Fontes de importação:', text: 'Power BI importa PDF, Excel, Texto/CSV e Web — mas NÃO importa arquivo PowerPoint (.pptx)!', warn: true },
-              { lead: '3. Power Query vs DAX:', text: 'Power Query cria COLUNAS, mescla consultas, exclui erros e remove linhas; MEDIDAS calculadas são em DAX no Desktop!' },
-              { lead: '4. Boas práticas no Power Query:', text: 'manter colunas essenciais e evitar etapas repetidas é V; "Criar tabelas" NÃO é boa prática de transformação!', warn: true }
+              { lead: '1. BI:', text: 'Manipulação dos dados = V (tratar); Auditorias = F.' },
+              { lead: '2. Fontes:', text: 'Importa PDF, Excel, Texto e Web — PowerPoint (.pptx) NÃO!', warn: true },
+              { lead: '3. Power Query:', text: 'Cria colunas e limpa; Medidas são em DAX no Desktop.' },
+              { lead: '4. Boas práticas:', text: 'Corte colunas/consultas; Criar tabelas NÃO é boa prática.', warn: true }
             ],
             reveal: state.step + 1,
             visual: K.diff({ wrong: 'Importar PowerPoint · Criar medidas no Power Query · Criar tabelas extras', right: 'Importar PDF/Web/Excel · Medidas só em DAX · Cortar colunas/consultas inúteis', why: 'Revise esses 4 pontos antes de fechar o módulo!', time })
