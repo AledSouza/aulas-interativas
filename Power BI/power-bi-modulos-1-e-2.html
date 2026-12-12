@@ -1234,6 +1234,68 @@ svg .qmark { font-size:44px; font-weight:760; fill:var(--warm); text-anchor:midd
       }
     });
 
+    // 18b. Explicar — Pegadinhas Reais da Prova ENAP (focada nos 4 erros)
+    const s18b = {
+      id: 'explicar-pegadinhas-enap', kind: 'explicar', kicker: 'Foco nos seus erros',
+      title: 'As 4 pegadinhas exatas que caem nos exercícios ENAP',
+      sources: ['enap-pbi', 'turban'],
+      steps: [{ id: 'p1', label: '', duration: 0.6 }, { id: 'p2', label: '', duration: 0.6 }, { id: 'p3', label: '', duration: 0.6 }, { id: 'p4', label: '', duration: 0.6 }],
+      render({ state, time }) {
+        return {
+          html: K.split({
+            say: 'Quatro <span class="sc-term">pegadinhas de vocabulário</span> que derrubam na hora de marcar V ou F:',
+            points: [
+              { lead: '1. Características do BI:', text: '"Manipulação dos dados" é VERDADEIRA (tratar/cruzar); "Realização de auditorias" é FALSA.' },
+              { lead: '2. Fontes de importação:', text: 'Power BI importa PDF, Excel, Texto/CSV e Web — mas NÃO importa arquivo PowerPoint (.pptx)!', warn: true },
+              { lead: '3. Power Query vs DAX:', text: 'Power Query cria COLUNAS, mescla consultas, exclui erros e remove linhas; MEDIDAS calculadas são em DAX no Desktop!' },
+              { lead: '4. Boas práticas no Power Query:', text: 'manter colunas essenciais e evitar etapas repetidas é V; "Criar tabelas" NÃO é boa prática de transformação!', warn: true }
+            ],
+            reveal: state.step + 1,
+            visual: K.diff({ wrong: 'Importar PowerPoint · Criar medidas no Power Query · Criar tabelas extras', right: 'Importar PDF/Web/Excel · Medidas só em DAX · Cortar colunas/consultas inúteis', why: 'Revise esses 4 pontos antes de fechar o módulo!', time })
+          }),
+          caption: 'Cada clique revela uma das 4 pegadinhas reais dos exercícios avaliativos da ENAP.'
+        };
+      }
+    };
+
+    // 18c. Prática — Fontes de Importação (PowerPoint vs PDF/Web)
+    const s18c = K.quiz({
+      id: 'pratica-erro-fontes', kicker: 'Fixação · Erro comum',
+      title: 'Qual arquivo NÃO pode ser importado como fonte de dados?',
+      question: 'Você precisa carregar dados para dentro do Power BI Desktop. Qual dessas opções NÃO é uma origem de importação de dados?',
+      hint: 'PDF e Página da Web têm conector nativo; qual é apenas um formato de apresentação de slides?',
+      correct: 'ppt',
+      options: [
+        { value: 'pdf', label: 'Arquivo em PDF (tabelas dentro de relatórios)' },
+        { value: 'ppt', label: 'Arquivo PowerPoint (.pptx)' },
+        { value: 'web', label: 'Página da Web (tabelas HTML)' }
+      ],
+      feedback: {
+        ppt: 'Correto: o Power BI NÃO importa dados de PowerPoint (.pptx). Você pode levar painéis do Power BI para o PowerPoint, mas não o inverso.',
+        pdf: 'O Power BI possui conector nativo para extrair tabelas de arquivos PDF.',
+        web: 'O Power BI possui conector nativo para extrair dados de páginas da Web.'
+      }
+    });
+
+    // 18d. Prática — Power Query vs Medidas DAX e Boas Práticas
+    const s18d = K.quiz({
+      id: 'pratica-erro-pq', kicker: 'Fixação · Erro comum',
+      title: 'O que NÃO pertence ao Power Query?',
+      question: 'Qual ação abaixo NÃO é feita no Power Query (etapa de transformação/boas práticas), pois pertence ao Power BI Desktop ou fere a eficiência?',
+      hint: 'Separe o que é ETL (colunas, linhas, erros) do que é cálculo DAX ou criação de tabelas extras.',
+      correct: 'medida',
+      options: [
+        { value: 'medida', label: 'Criar medidas calculadas (DAX) e criar tabelas extras sem necessidade' },
+        { value: 'mesclar', label: 'Mesclar consultas, excluir erros e remover linhas em branco' },
+        { value: 'colunas', label: 'Adicionar colunas condicionais e manter apenas as colunas essenciais' }
+      ],
+      feedback: {
+        medida: 'Correto: Medidas calculadas são criadas em DAX no Power BI Desktop (não no Power Query), e criar tabelas extras foge das boas práticas de enxugar consultas.',
+        mesclar: 'Todas essas (mesclar, excluir erros, remover linhas) são funções clássicas do Power Query.',
+        colunas: 'Adicionar colunas condicionais e cortar colunas inúteis fazem parte do Power Query e das suas boas práticas.'
+      }
+    });
+
     // 19. Resumo Completo Enxuto (Cola Rápida)
     const s19 = {
       id: 'resumo-completo', kind: 'resumo', kicker: 'Resumo completo',
@@ -1246,10 +1308,10 @@ svg .qmark { font-size:44px; font-weight:760; fill:var(--warm); text-anchor:midd
             { n: '2. 5 Etapas do BI', t: 'Módulo 1', p: 'Extração → Transformação (ETL) → Armazenamento (DW opcional) → Análise → Divulgação.', ex: 'Criação de dados NÃO é etapa do BI' },
             { n: '3. Power BI & Excel', t: 'Self-Service', p: 'Evita sobrecarga da TI; Office 365 + updates mensais. Nasceu de 3 extensões.', ex: 'Power Query + Power Pivot + Power View' },
             { n: '4. Utilidades PBI', t: 'Módulo 1', p: '1 arquivo único, visuais interativos, nuvem, atualização programada, web e automação.', ex: 'Substitui planilhas repetidas todo dia' },
-            { n: '5. Formas de Importar', t: 'Módulo 2', p: 'Documento (1 arq.), Pasta (vários) ou SharePoint (equipes em redes distintas).', ex: 'SharePoint/Nuvem dispensa Gateway!' },
-            { n: '6. Power Query & M', t: 'Camada ETL', p: 'Limpe aqui (nunca no original!). Etapas salvas rodam sozinhas. Mouse gera Linguagem M.', ex: 'No fim: "Fechar e Aplicar"' },
+            { n: '5. Formas de Importar', t: 'Módulo 2', p: 'Doc (PDF, Excel, Texto, Web), Pasta ou SharePoint. PowerPoint (.pptx) NÃO importa!', ex: 'SharePoint/Nuvem dispensa Gateway!' },
+            { n: '6. Power Query & M', t: 'Camada ETL', p: 'Mescla, remove linhas/erros e cria COLUNAS (Medidas = DAX no Desktop!).', ex: 'No fim: "Fechar e Aplicar"' },
             { n: '7. Otimizar Etapas', t: 'Módulo 2', p: 'Mais etapas = mais lento. Exclua "Tipo Alterado" automático; tipe/renomeie 1× no fim.', ex: 'fBase 2018 + 2019 → fBase Completa' },
-            { n: '8. 5 Boas Práticas', t: 'Performance', p: 'Planeje no papel, não repita etapas, não carregue consultas inúteis e corte colunas.', ex: 'COLUNAS pesam mais que LINHAS!' }
+            { n: '8. 5 Boas Práticas', t: 'Performance', p: 'Planeje, não repita etapas, não crie/carregue tabelas extras e corte colunas.', ex: 'COLUNAS pesam mais que LINHAS!' }
           ], time),
           caption: 'Guarde esta tela: todo o conteúdo essencial dos Módulos 1 e 2 da ENAP em 1 minuto de revisão.'
         };
@@ -1261,7 +1323,7 @@ svg .qmark { font-size:44px; font-weight:760; fill:var(--warm); text-anchor:midd
       title: 'Power BI na Gestão — Módulos 1 e 2 (ENAP)',
       lang: 'pt-BR',
       sources: SOURCES,
-      slides: [s01, s02, s03, s04, s05, s06, s07, s08, s09, s10, s11, s12, s13, s14, s15, s16, s17, s18, s19]
+      slides: [s01, s02, s03, s04, s05, s06, s07, s08, s09, s10, s11, s12, s13, s14, s15, s16, s17, s18, s18b, s18c, s18d, s19]
     });
   </script>
 </body>
