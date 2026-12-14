@@ -119,8 +119,10 @@ button:disabled { cursor:default }
 .sc-diff-arrow { font-size:18px; font-weight:700; color:var(--muted); line-height:1 }
 .sc-diff-why { margin:4px 0 0; font-size:14.5px; color:var(--muted); text-align:center }
 .sc-spot { width:100%; display:flex; flex-direction:column; align-items:center; gap:8px }
-.sc-spot-frame { position:relative; width:100%; border-radius:12px; overflow:hidden; border:1px solid #cbd5e1; background:#fff; box-shadow:0 8px 24px rgba(20,22,27,.08) }
+.sc-spot-frame { position:relative; width:100%; border-radius:12px; overflow:hidden; border:1px solid #cbd5e1; background:#fff; box-shadow:0 8px 24px rgba(20,22,27,.08); cursor:zoom-in }
+.sc-spot-frame::after { content:"⤢ Ampliar"; position:absolute; right:8px; bottom:8px; padding:4px 9px; border-radius:99px; background:rgba(15,23,42,.78); color:#fff; font:650 11.5px var(--font); letter-spacing:.01em; pointer-events:none; box-shadow:0 2px 8px rgba(0,0,0,.22) }
 .sc-spot-frame img { display:block; width:100%; height:auto }
+.lp-scene img { cursor:zoom-in }
 .sc-split .sc-spot-frame { width:fit-content; max-width:100% }
 .sc-split .sc-spot-frame img { max-height:175px; width:auto; max-width:100%; margin:0 auto }
 .sc-spot-box { position:absolute; border:3px solid #dc2626; border-radius:8px; background:rgba(220,38,38,.09); box-shadow:0 0 0 9999px rgba(15,23,42,.38); pointer-events:none }
@@ -269,6 +271,27 @@ svg .qmark { font-size:44px; font-weight:760; fill:var(--warm); text-anchor:midd
   .sc-wide > svg { width:760px!important; height:auto!important; flex:none }
   .mock { font-size:13px }
 }
+/* Fullscreen image lightbox (mobile & desktop zoom) */
+.lp-lb { position:fixed; inset:0; z-index:9999; background:rgba(12,16,24,.94); display:flex; flex-direction:column; color:#f8fafc; backdrop-filter:blur(4px) }
+.lp-lb[hidden] { display:none }
+.lp-lb-bar { flex:none; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 14px; background:rgba(15,23,42,.92); border-bottom:1px solid rgba(255,255,255,.12) }
+.lp-lb-cap { margin:0; font-size:13.5px; color:#cbd5e1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; flex:1 }
+.lp-lb-actions { display:flex; align-items:center; gap:6px; flex:none }
+.lp-lb-btn { min-width:38px; height:38px; padding:0 12px; border-radius:10px; border:1px solid rgba(255,255,255,.22); background:rgba(255,255,255,.1); color:#fff; font:650 14px var(--font); cursor:pointer; display:inline-flex; align-items:center; justify-content:center }
+.lp-lb-btn:hover { background:rgba(255,255,255,.2) }
+.lp-lb-close { background:#dc2626; border-color:#ef4444 }
+.lp-lb-close:hover { background:#b91c1c }
+.lp-lb-body { flex:1; overflow:auto; -webkit-overflow-scrolling:touch; touch-action:pan-x pan-y pinch-zoom; display:grid; place-items:center; padding:14px }
+.lp-lb-body.zoomed { place-items:start }
+.lp-lb-img { display:block; max-width:96vw; max-height:calc(100dvh - 88px); width:auto; height:auto; border-radius:8px; background:#fff; box-shadow:0 16px 48px rgba(0,0,0,.5); cursor:zoom-in; transition:transform .15s ease }
+.lp-lb-body.zoomed .lp-lb-img { max-width:none; max-height:none; cursor:zoom-out }
+.lp-lb-hint { flex:none; text-align:center; padding:6px 12px 10px; font-size:12px; color:#94a3b8 }
+@media (max-width:760px) {
+  .lp-lb-cap { display:none }
+  .lp-lb-bar { justify-content:flex-end }
+  .lp-lb-btn { min-width:42px; height:42px; font-size:15px }
+}
+
 @media (prefers-reduced-motion:reduce) { * { transition:none!important; scroll-behavior:auto!important } }
 
 </style>
@@ -769,8 +792,56 @@ svg .qmark { font-size:44px; font-weight:760; fill:var(--warm); text-anchor:midd
       drawer.hidden = !open;
       root.querySelectorAll('[data-command="sources"]')[0].setAttribute('aria-expanded', String(open));
     }
+    // Fullscreen image lightbox (click/tap any lesson image to inspect with zoom)
+    const lb = document.createElement('div');
+    lb.className = 'lp-lb';
+    lb.hidden = true;
+    lb.setAttribute('role', 'dialog');
+    lb.setAttribute('aria-modal', 'true');
+    lb.setAttribute('aria-label', 'Imagem ampliada');
+    lb.innerHTML = `<div class="lp-lb-bar"><p class="lp-lb-cap"></p><div class="lp-lb-actions"><button type="button" class="lp-lb-btn" data-lb="out" aria-label="Diminuir zoom">−</button><button type="button" class="lp-lb-btn" data-lb="reset" aria-label="Resetar zoom">100%</button><button type="button" class="lp-lb-btn" data-lb="in" aria-label="Aumentar zoom">+</button><button type="button" class="lp-lb-btn lp-lb-close" data-lb="close" aria-label="Fechar">✕ Fechar</button></div></div><div class="lp-lb-body"><img class="lp-lb-img" alt=""></div><div class="lp-lb-hint">Toque na imagem para dar zoom 2× · arraste para mover · Esc fecha</div>`;
+    document.body.appendChild(lb);
+    const lbImg = lb.querySelector('.lp-lb-img'), lbBody = lb.querySelector('.lp-lb-body'), lbCap = lb.querySelector('.lp-lb-cap'), lbReset = lb.querySelector('[data-lb="reset"]');
+    let lbZoom = 1;
+    function applyZoom(z) {
+      lbZoom = Math.max(1, Math.min(3, Math.round(z * 10) / 10));
+      lbReset.textContent = `${Math.round(lbZoom * 100)}%`;
+      lbBody.classList.toggle('zoomed', lbZoom > 1);
+      if (lbZoom <= 1) { lbImg.style.width = ''; }
+      else {
+        const baseW = Math.min(window.innerWidth * 0.94, lbImg.naturalWidth || 1000);
+        lbImg.style.width = `${Math.round(baseW * lbZoom)}px`;
+      }
+    }
+    function openLightbox(imgEl) {
+      lbImg.src = imgEl.currentSrc || imgEl.src;
+      lbImg.alt = imgEl.alt || '';
+      const spot = imgEl.closest('.sc-spot');
+      const capEl = spot && spot.querySelector('.sc-spot-cap');
+      lbCap.textContent = (capEl && capEl.textContent) || imgEl.alt || '';
+      applyZoom(1);
+      lb.hidden = false;
+    }
+    function closeLightbox() { lb.hidden = true; applyZoom(1); }
+    lb.addEventListener('click', event => {
+      const act = event.target.closest('[data-lb]');
+      if (act) {
+        const k = act.dataset.lb;
+        if (k === 'close') closeLightbox();
+        else if (k === 'in') applyZoom(lbZoom + 0.5);
+        else if (k === 'out') applyZoom(lbZoom - 0.5);
+        else if (k === 'reset') applyZoom(1);
+        return;
+      }
+      if (event.target === lbImg) { applyZoom(lbZoom > 1 ? 1 : 2); return; }
+      if (event.target === lbBody) closeLightbox();
+    });
     const commands = { continue: proceed, back, replay, sources: () => toggleSources(), nextStep, previousStep, reset, play, pause, previousSlide: () => goToSlide(state.slide - 1), nextSlide: () => goToSlide(state.slide + 1) };
     root.addEventListener('click', event => {
+      const img = event.target.closest('.lp-scene img');
+      if (img && root.contains(img)) { openLightbox(img); return; }
+      const frame = event.target.closest('.sc-spot-frame');
+      if (frame && root.contains(frame)) { const fImg = frame.querySelector('img'); if (fImg) { openLightbox(fImg); return; } }
       const button = event.target.closest('button');
       if (!button || !root.contains(button) || button.disabled) return;
       if (button.dataset.slide !== undefined) goToSlide(Number(button.dataset.slide));
@@ -793,6 +864,13 @@ svg .qmark { font-size:44px; font-weight:760; fill:var(--warm); text-anchor:midd
       return parts.join('+');
     }
     document.addEventListener('keydown', event => {
+      if (!lb.hidden) {
+        if (event.key === 'Escape') { event.preventDefault(); closeLightbox(); }
+        else if (event.key === '+' || event.key === '=') { event.preventDefault(); applyZoom(lbZoom + 0.5); }
+        else if (event.key === '-') { event.preventDefault(); applyZoom(lbZoom - 0.5); }
+        else if (event.key === '0') { event.preventDefault(); applyZoom(1); }
+        return;
+      }
       if (event.key === 'Escape' && !$('drawer').hidden) { toggleSources(false); return; }
       if (event.defaultPrevented || document.querySelector('dialog[open]') || event.target.closest('input,textarea,select,[contenteditable="true"]')) return;
       const hk = (slides[state.slide].controls || []).find(c => c.type === 'hotkey');
